@@ -49,8 +49,7 @@ window.CONFIG = {
   CROSS_PROMO_LINKS: [
     { emoji: "🎿", title: "Hakuba Snow Compass", desc: "Snow, resorts and rentals in Hakuba, Japan Alps", url: "https://hakuba-snow-compass.pages.dev/" },
     { emoji: "🆕", title: "Gacha Navi (Japanese)", desc: "The latest new capsule toy releases, updated in Japanese", url: "https://gacha-navi.pages.dev/" }
-    // Add the tattoo-friendly onsen app here once it has a URL:
-    // { emoji: "♨️", title: "Tattoo-Friendly Onsen Finder", desc: "Hot springs that welcome tattoos", url: "https://..." }
+    ,{ emoji: "♨️", title: "Inked Onsen", desc: "Tattoo-friendly hot springs in Japan", url: "https://inked-onsen.gundamd-planeta-geek-k.workers.dev/" }
   ],
 
   DISCLOSURE: "Some links on this site are affiliate links. If you book or buy through them we may earn a small commission at no extra cost to you."
