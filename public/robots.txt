@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gachapon-finder.gundamd-planeta-geek-k.workers.dev/sitemap.xml
+Sitemap: https://gachapon-finder.japan-travel-lab.workers.dev/sitemap.xml

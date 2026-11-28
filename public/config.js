@@ -4,7 +4,7 @@
    ============================================================= */
 window.CONFIG = {
   SITE_NAME: "Gachapon Spot & Rare Item Finder",
-  SITE_URL: "https://gachapon-finder.gundamd-planeta-geek-k.workers.dev",   // your live domain (no trailing slash)
+  SITE_URL: "https://gachapon-finder.japan-travel-lab.workers.dev",   // your live domain (no trailing slash)
   LAST_UPDATED: "2026-11-27",
 
   AFFILIATE: {
@@ -49,7 +49,7 @@ window.CONFIG = {
   CROSS_PROMO_LINKS: [
     { emoji: "🎿", title: "Hakuba Snow Compass", desc: "Snow, resorts and rentals in Hakuba, Japan Alps", url: "https://hakuba-snow-compass.pages.dev/" },
     { emoji: "🆕", title: "Gacha Navi (Japanese)", desc: "The latest new capsule toy releases, updated in Japanese", url: "https://gacha-navi.pages.dev/" }
-    ,{ emoji: "♨️", title: "Inked Onsen", desc: "Tattoo-friendly hot springs in Japan", url: "https://inked-onsen.gundamd-planeta-geek-k.workers.dev/" }
+    ,{ emoji: "♨️", title: "Inked Onsen", desc: "Tattoo-friendly hot springs in Japan", url: "https://inked-onsen.japan-travel-lab.workers.dev/" }
   ],
 
   DISCLOSURE: "Some links on this site are affiliate links. If you book or buy through them we may earn a small commission at no extra cost to you."
