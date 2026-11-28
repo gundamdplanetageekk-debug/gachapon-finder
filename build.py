@@ -35,6 +35,12 @@ CITY = {
     "Tokyo":   {"slug": "tokyo",    "name": "Tokyo",   "emoji": "🗼", "title": "Best Gachapon Stores in Tokyo"},
     "Osaka":   {"slug": "osaka",    "name": "Osaka",   "emoji": "🏯", "title": "Best Gachapon Stores in Osaka"},
     "Kyoto":   {"slug": "kyoto",    "name": "Kyoto",   "emoji": "⛩️", "title": "Best Gachapon Stores in Kyoto"},
+    "Yokohama":  {"slug": "yokohama",  "name": "Yokohama",  "emoji": "⚓", "title": "Best Gachapon Stores in Yokohama"},
+    "Nagoya":    {"slug": "nagoya",    "name": "Nagoya",    "emoji": "🏯", "title": "Best Gachapon Stores in Nagoya"},
+    "Fukuoka":   {"slug": "fukuoka",   "name": "Fukuoka",   "emoji": "🍜", "title": "Best Gachapon Stores in Fukuoka"},
+    "Sapporo":   {"slug": "sapporo",   "name": "Sapporo",   "emoji": "❄️", "title": "Best Gachapon Stores in Sapporo"},
+    "Hiroshima": {"slug": "hiroshima", "name": "Hiroshima", "emoji": "🕊️", "title": "Best Gachapon Stores in Hiroshima"},
+    "Okinawa":   {"slug": "okinawa",   "name": "Okinawa",   "emoji": "🌺", "title": "Best Gachapon Stores in Okinawa (Naha)"},
     "Airport": {"slug": "airports", "name": "Japan's Airports", "emoji": "✈️", "title": "Gachapon at Japan's Airports"},
 }
 CITY_INTRO = {
@@ -44,6 +50,12 @@ CITY_INTRO = {
              "and Namba and Shinsaibashi put big stores right on the main tourist routes from Kansai Airport.",
     "Kyoto": "Kyoto's best gachapon stores sit around Shijo-Kawaramachi, the city's main shopping crossroads, so you can work them in between temples, "
              "Nishiki Market and dinner in Gion.",
+    "Yokohama": "Yokohama, a short train ride from Tokyo, has big Gashapon Department Stores both on the Minato Mirai waterfront and around the west exit of Yokohama Station.",
+    "Nagoya": "Nagoya's gacha scene centers on Osu, the city's otaku and street-shopping district, and on downtown Sakae. Look out for Tokai-only local exclusives.",
+    "Fukuoka": "Fukuoka packs Kyushu's biggest capsule toy stores into Hakata and Tenjin, many right next to stations and open late. Perfect for a quick spin between ramen stalls.",
+    "Sapporo": "Sapporo's best gacha stores sit in the covered Tanukikoji arcade, so you can shop out of the snow. Hunt for Hokkaido-only miniatures as souvenirs.",
+    "Hiroshima": "Downtown Hiroshima has a late-opening Gashapon Department Store, easy to visit after Peace Memorial Park and an okonomiyaki dinner.",
+    "Okinawa": "Naha's capsule toy stores are a short walk from Kokusai-dori and in the Shintoshin mall area, handy on rainy island days.",
     "Airport": "Japan's major airports have dedicated capsule toy corners, built so travelers can turn leftover yen coins into one last souvenir. "
                "Some are before security and some, like Kansai T2, even sit past passport control.",
 }
@@ -316,13 +328,13 @@ def area_page(key):
 def index_page():
     path = "/"
     title = f"{NAME} — Japan's Biggest Capsule Toy Stores"
-    desc = ("Find Japan's biggest gachapon (capsule toy) stores in Tokyo, Osaka, Kyoto and major airports. "
+    desc = ("Find Japan's biggest gachapon (capsule toy) stores in Tokyo, Osaka, Kyoto, Yokohama, Nagoya, Fukuoka, Sapporo, Hiroshima, Okinawa and major airports. "
             "Machine counts, top genres, coin tips, packing advice and Google Maps links.")
     ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": SITE + "/"}]
     all_links = "".join(f'<li><a href="/spots/{e(s["id"])}/">{e(s["name_en"])}</a> <small>({e(s["district"])})</small></li>'
                         for s in by_size(SPOTS))
     body = f"""{head(title, desc, path, ld)}
-{hero("Find Japan's best gachapon stores — fast.", "Mega capsule toy shops in Tokyo, Osaka, Kyoto and the airports, with machine counts, top genres and one-tap directions.", slim=False)}
+{hero("Find Japan's best gachapon stores — fast.", "Mega capsule toy shops in Tokyo, Osaka, Kyoto, Fukuoka, Sapporo, Nagoya and more, with machine counts, top genres and one-tap directions.", slim=False)}
 <main class="wrap">
   <div class="search-box">
     <label for="q" class="sr-only">Search stores</label>

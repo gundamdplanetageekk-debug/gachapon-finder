@@ -6,7 +6,10 @@
 
   const AREAS = [
     { key: "all", label: "All Japan" }, { key: "Tokyo", label: "🗼 Tokyo" }, { key: "Osaka", label: "🏯 Osaka" },
-    { key: "Kyoto", label: "⛩️ Kyoto" }, { key: "Airport", label: "✈️ Airports" }
+    { key: "Kyoto", label: "⛩️ Kyoto" },
+    { key: "Yokohama", label: "⚓ Yokohama" }, { key: "Nagoya", label: "🏯 Nagoya" }, { key: "Fukuoka", label: "🍜 Fukuoka" },
+    { key: "Sapporo", label: "❄️ Sapporo" }, { key: "Hiroshima", label: "🕊️ Hiroshima" }, { key: "Okinawa", label: "🌺 Okinawa" },
+    { key: "Airport", label: "✈️ Airports" }
   ];
   const GENRES = [
     { key: "all", label: "All genres" }, { key: "anime", label: "Anime & Games" }, { key: "miniature", label: "Miniatures" },

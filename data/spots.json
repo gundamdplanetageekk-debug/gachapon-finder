@@ -572,5 +572,359 @@
   "access": "T2 corners: departure lobby & post-security waiting area",
   "address_ja": null,
   "hours": null
+ },
+ {
+  "id": "yokohama-worldporters-gashapon",
+  "city": "Yokohama",
+  "district": "Minato Mirai",
+  "name_en": "Gashapon Department Store Yokohama World Porters",
+  "name_ja": "ガシャポンのデパート 横浜ワールドポーターズ店",
+  "machines": 2200,
+  "machines_note": "2,200 machines at its 2020 opening",
+  "location": "Yokohama World Porters, Minato Mirai waterfront",
+  "genres": [
+   "anime",
+   "kawaii",
+   "miniature"
+  ],
+  "highlights": "One of the first Gashapon Department Stores, opened with 2,200 machines. It's on the Minato Mirai waterfront, so it pairs well with the Cup Noodles Museum and Red Brick Warehouse.",
+  "tags": [
+   "Bandai official",
+   "Waterfront"
+  ],
+  "access": "About 5 min from Unga Park (Yokohama Air Cabin)",
+  "maps_query": "ガシャポンのデパート 横浜ワールドポーターズ店",
+  "address_ja": null,
+  "hours": null
+ },
+ {
+  "id": "yokohama-vivre-gashapon",
+  "city": "Yokohama",
+  "district": "Yokohama Station",
+  "name_en": "Gashapon Department Store Yokohama Vivre",
+  "name_ja": "ガシャポンのデパート 横浜ビブレ店",
+  "machines": 580,
+  "machines_note": "About 580 machines, plus a Bandai official shop on the same floor",
+  "location": "Yokohama Vivre 7F, west side of Yokohama Station",
+  "genres": [
+   "anime",
+   "kawaii"
+  ],
+  "highlights": "A big store on the 7th floor of Yokohama Vivre, with a Bandai official shop on the same floor. The west exit of Yokohama Station is packed with capsule toy shops, so it's an easy place to hop between several.",
+  "tags": [
+   "Bandai official",
+   "Near Yokohama Sta."
+  ],
+  "access": "Yokohama Station west exit",
+  "maps_query": "ガシャポンのデパート 横浜ビブレ店",
+  "address_ja": null,
+  "hours": null
+ },
+ {
+  "id": "nagoya-cpla-osu",
+  "city": "Nagoya",
+  "district": "Osu",
+  "name_en": "#C-pla Nagoya Osu",
+  "name_ja": "#C-pla 名古屋大須店",
+  "machines": 1400,
+  "machines_note": "About 1,400 capsule toy lines",
+  "location": "Osu shopping district",
+  "genres": [
+   "japanese",
+   "kawaii",
+   "anime"
+  ],
+  "highlights": "A café-themed store inspired by Nagoya's famous morning-set coffee culture, with retro melon soda and ogura toast decor. Osu is Nagoya's otaku and street-shopping district, so it's easy to make a day of it.",
+  "tags": [
+   "Nagoya café theme",
+   "Otaku district"
+  ],
+  "address_ja": "愛知県名古屋市中区大須3-26-26 クレスト大須3A",
+  "hours": "10:00–21:00",
+  "access": "About 6 min from Kamimaezu Sta.",
+  "maps_query": "#C-pla 名古屋大須店"
+ },
+ {
+  "id": "nagoya-sakae-gashapon",
+  "city": "Nagoya",
+  "district": "Sakae",
+  "name_en": "Gashapon Department Store Apina Nagoya Sakae",
+  "name_ja": "ガシャポンのデパート アピナ名古屋栄店",
+  "machines": 450,
+  "machines_note": "450 machines",
+  "location": "Sakae Nanairo Bldg B1F",
+  "genres": [
+   "anime",
+   "kawaii"
+  ],
+  "highlights": "A central Sakae store open late, inside an amusement arcade. Handy for an evening spin after dinner downtown.",
+  "tags": [
+   "Open late",
+   "Bandai lineup"
+  ],
+  "address_ja": "愛知県名古屋市中区錦3-17-15 栄ナナイロビルB1F",
+  "hours": "10:00–23:00",
+  "access": "Sakae Station area",
+  "maps_query": "ガシャポンのデパート アピナ名古屋栄店"
+ },
+ {
+  "id": "nagoya-minato-gashapon",
+  "city": "Nagoya",
+  "district": "Minato / Nagoya Port",
+  "name_en": "Gashapon Department Store LaLaport Nagoya Minato AQULS",
+  "name_ja": "ガシャポンのデパート ららぽーと名古屋みなとアクルス店",
+  "machines": 1000,
+  "machines_note": "1,000 machines at its 2020 opening",
+  "location": "LaLaport Nagoya Minato AQULS 3F (inside namco)",
+  "genres": [
+   "anime",
+   "kawaii",
+   "japanese"
+  ],
+  "highlights": "The biggest Gashapon Department Store in the Nagoya area, with a Bandai official shop inside. At opening it carried Tokai-only Sugakiya ramen goods, so watch for local exclusives.",
+  "tags": [
+   "Bandai official",
+   "Local exclusives"
+  ],
+  "address_ja": "愛知県名古屋市港区港明2-3-2 ららぽーと名古屋みなとアクルス3F namco内",
+  "hours": "10:00–21:00",
+  "access": "Near Minato-ku Yakusho Sta.",
+  "maps_query": "ガシャポンのデパート ららぽーと名古屋みなとアクルス店"
+ },
+ {
+  "id": "fukuoka-canalcity-gashapon",
+  "city": "Fukuoka",
+  "district": "Hakata",
+  "name_en": "Gashapon Department Store & Bandai Official Shop Canal City Hakata",
+  "name_ja": "ガシャポンのデパート／ガシャポンバンダイオフィシャルショップ キャナルシティ博多店",
+  "machines": 2000,
+  "machines_note": "2,000+ machines across both shops",
+  "location": "Canal City Hakata South Bldg B1F",
+  "genres": [
+   "anime",
+   "kawaii",
+   "miniature"
+  ],
+  "highlights": "Kyushu's capsule toy giant. The Bandai official shop carries every new Bandai release, and it has an empty-capsule recycling machine and a big-logo photo spot.",
+  "tags": [
+   "Bandai official",
+   "Photo spot"
+  ],
+  "address_ja": "福岡県福岡市博多区住吉1-2-74 キャナルシティ博多サウスビルB1F",
+  "hours": "10:00–21:00",
+  "access": "10 min from JR Hakata Sta. / 7 min from Gion Sta.",
+  "maps_query": "ガシャポンのデパート キャナルシティ博多店"
+ },
+ {
+  "id": "fukuoka-busterminal-gashapon",
+  "city": "Fukuoka",
+  "district": "Hakata Station",
+  "name_en": "Gashapon Department Store Hakata Bus Terminal",
+  "name_ja": "ガシャポンのデパート 博多バスターミナル店",
+  "machines": 1005,
+  "machines_note": "About 1,005 machines (with the official shop on the same floor)",
+  "location": "Hakata Bus Terminal 7F",
+  "genres": [
+   "anime",
+   "kawaii"
+  ],
+  "highlights": "Right next to JR Hakata Station's Hakata exit, so it's perfect before a train or bus. It stocks every new Bandai release, posts new arrivals on X, and has a photo area.",
+  "tags": [
+   "Next to Hakata Sta.",
+   "Bandai official"
+  ],
+  "address_ja": "福岡県福岡市博多区博多駅中央街2-1 博多バスターミナル7F",
+  "hours": "10:00–22:00",
+  "access": "Next to JR Hakata Sta. (Hakata exit)",
+  "maps_query": "ガシャポンのデパート 博多バスターミナル店"
+ },
+ {
+  "id": "fukuoka-gachamori-tenjin",
+  "city": "Fukuoka",
+  "district": "Tenjin",
+  "name_en": "Gachagacha no Mori Tenjin Nishidori",
+  "name_ja": "ガチャガチャの森 天神西通り店",
+  "machines": 880,
+  "machines_note": "About 880 machines",
+  "location": "Ichigo Tenjin City Bldg 1F",
+  "genres": [
+   "kawaii",
+   "miniature",
+   "animals",
+   "anime"
+  ],
+  "highlights": "Around 500 new items rotate in every month: Chiikawa, Sanrio, Disney, animals, anime, plus mini cosmetics and designer-bag replicas. It's busiest in the evening with locals and visitors.",
+  "tags": [
+   "~500 new items/month",
+   "Evening hotspot"
+  ],
+  "address_ja": "福岡県福岡市中央区天神2-7-14 イチゴ天神シティビル1F",
+  "hours": "10:00–22:00",
+  "access": "Tenjin, on Nishidori street",
+  "maps_query": "ガチャガチャの森 天神西通り店"
+ },
+ {
+  "id": "fukuoka-cpla-tenjin",
+  "city": "Fukuoka",
+  "district": "Tenjin",
+  "name_en": "#C-pla Tenjin Nishidori",
+  "name_ja": "#C-pla 天神西通り店",
+  "machines": 610,
+  "machines_note": "About 610+ capsule toy lines",
+  "location": "Fukuoka Tenjin TEN Bldg 1F–2F",
+  "genres": [
+   "japanese",
+   "anime",
+   "miniature"
+  ],
+  "highlights": "A street-level store that changes its stock often. Sanrio and Gundam are on the ground floor, food miniatures and Japan-themed items upstairs. Open until 23:00.",
+  "tags": [
+   "Open until 23:00",
+   "Japan-themed floor"
+  ],
+  "address_ja": "福岡県福岡市中央区大名1-12 福岡天神TENビル1F・2F",
+  "hours": "10:00–23:00",
+  "access": "Tenjin Nishidori",
+  "maps_query": "#C-pla 天神西通り店"
+ },
+ {
+  "id": "fukuoka-cpla-hakata-sta",
+  "city": "Fukuoka",
+  "district": "Hakata Station",
+  "name_en": "#C-pla Hakata Station (Hakata Exit)",
+  "name_ja": "#C-pla 博多駅博多口店",
+  "machines": 560,
+  "machines_note": "About 560+ capsule toy lines",
+  "location": "Inside Fukuoka subway Hakata Station, by the ticket gates",
+  "genres": [
+   "anime",
+   "kawaii",
+   "japanese"
+  ],
+  "highlights": "A pastel, mentaiko-themed store right by the subway ticket gates. Stock turns over fast and some hits sell out in a day, so it's worth a peek every time you pass through.",
+  "tags": [
+   "By the ticket gates",
+   "Mentaiko theme"
+  ],
+  "hours": "10:00–23:00",
+  "access": "Fukuoka subway Hakata Sta., Hakata exit",
+  "maps_query": "#C-pla 博多駅博多口店",
+  "address_ja": null
+ },
+ {
+  "id": "sapporo-cpla-tanukikoji2",
+  "city": "Sapporo",
+  "district": "Tanukikoji",
+  "name_en": "#C-pla+ Tanukikoji 2-chome",
+  "name_ja": "#C-pla+ 狸小路2丁目店",
+  "machines": 1200,
+  "machines_note": "1,200 machines (Hokkaido's largest at opening)",
+  "location": "Tanukikoji shopping arcade, block 2",
+  "genres": [
+   "kawaii",
+   "anime",
+   "japanese"
+  ],
+  "highlights": "Hokkaido's biggest capsule toy store when it opened, inside the covered Tanukikoji arcade, so you can shop out of the snow.",
+  "tags": [
+   "Covered arcade",
+   "Snow-proof"
+  ],
+  "access": "Near Odori & Susukino stations",
+  "maps_query": "#C-pla 狸小路2丁目店",
+  "address_ja": null,
+  "hours": null
+ },
+ {
+  "id": "sapporo-cpla-tanukikoji4",
+  "city": "Sapporo",
+  "district": "Tanukikoji",
+  "name_en": "#C-pla Tanukikoji 4-chome",
+  "name_ja": "#C-pla 狸小路4丁目店",
+  "machines": 1000,
+  "machines_note": "About 1,000 capsule toy lines over 2 floors",
+  "location": "Tanukikoji shopping arcade, block 4",
+  "genres": [
+   "japanese",
+   "miniature"
+  ],
+  "highlights": "Two floors packed wall to wall. Look for Hokkaido-only miniatures like local food and Hokkaido wine keychains, sold exclusively at #C-pla. It's a great Sapporo souvenir stop.",
+  "tags": [
+   "Hokkaido-only items",
+   "Covered arcade"
+  ],
+  "access": "Near Odori & Susukino stations",
+  "maps_query": "#C-pla 狸小路4丁目店",
+  "address_ja": null,
+  "hours": null
+ },
+ {
+  "id": "naha-gashapon-okiei",
+  "city": "Okinawa",
+  "district": "Naha (Kokusai-dori area)",
+  "name_en": "Gashapon Department Store Surugaya Naha Okiei-dori",
+  "name_ja": "ガシャポンのデパート 駿河屋 那覇沖映通り店",
+  "machines": 400,
+  "machines_note": "About 400 machines",
+  "location": "D-naha B1F (inside Junkudo Books), off Kokusai-dori",
+  "genres": [
+   "anime",
+   "kawaii"
+  ],
+  "highlights": "A short walk from Kokusai-dori, Naha's main tourist street, so it's easy to fit in between souvenir shops.",
+  "tags": [
+   "Near Kokusai-dori",
+   "Bandai lineup"
+  ],
+  "address_ja": "沖縄県那覇市牧志1-19-29 D-naha B1F",
+  "hours": "10:00–21:00",
+  "access": "Near Makishi / Miebashi (Yui Rail)",
+  "maps_query": "ガシャポンのデパート 駿河屋 那覇沖映通り店"
+ },
+ {
+  "id": "naha-mainplace-bandai",
+  "city": "Okinawa",
+  "district": "Naha Shintoshin",
+  "name_en": "Bandai Gashapon Official Shop Naha Main Place",
+  "name_ja": "ガシャポンバンダイオフィシャルショップ 那覇メインプレイス店",
+  "machines": 310,
+  "machines_note": "310 machines",
+  "location": "San-A Naha Main Place 2F",
+  "genres": [
+   "anime",
+   "kawaii"
+  ],
+  "highlights": "Bandai's first official gacha shop in Okinawa, inside a big mall with long opening hours. Good for a rainy-day stop.",
+  "tags": [
+   "Bandai official",
+   "Long hours"
+  ],
+  "address_ja": "沖縄県那覇市おもろまち4-4-9 サンエー那覇メインプレイス2F",
+  "hours": "9:00–22:00",
+  "access": "Near Omoromachi Sta. (Yui Rail)",
+  "maps_query": "ガシャポンバンダイオフィシャルショップ 那覇メインプレイス店"
+ },
+ {
+  "id": "hiroshima-hatchobori-gashapon",
+  "city": "Hiroshima",
+  "district": "Hatchobori",
+  "name_en": "Gashapon Department Store Apina Hiroshima Hatchobori West",
+  "name_ja": "ガシャポンのデパート アピナ広島八丁堀西店",
+  "machines": 410,
+  "machines_note": "410 machines",
+  "location": "Don Quijote Hiroshima Hatchobori West 7F",
+  "genres": [
+   "anime",
+   "kawaii"
+  ],
+  "highlights": "Opened in December 2025 in downtown Hiroshima, open until 23:00. An easy stop after the Peace Memorial Park and an okonomiyaki dinner.",
+  "tags": [
+   "Open late",
+   "Opened 2025"
+  ],
+  "address_ja": "広島県広島市中区八丁堀16-10 ドン・キホーテ広島八丁堀西店7F",
+  "hours": "10:00–23:00",
+  "access": "Near Hatchobori tram stop",
+  "maps_query": "ガシャポンのデパート アピナ広島八丁堀西店"
  }
 ]
