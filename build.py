@@ -11,11 +11,12 @@ import json, html, os, re, shutil, subprocess, urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+OUT = ROOT / "public"
 SPOTS = json.loads((ROOT / "data/spots.json").read_text(encoding="utf-8"))
 
 
 def load_config():
-    js = "global.window={};require('./config.js');process.stdout.write(JSON.stringify(window.CONFIG))"
+    js = "global.window={};require('./public/config.js');process.stdout.write(JSON.stringify(window.CONFIG))"
     try:
         out = subprocess.run(["node", "-e", js], cwd=ROOT, capture_output=True, text=True, check=True).stdout
         return json.loads(out)
@@ -175,7 +176,7 @@ def related_links(items):
 
 
 def write(path, content):
-    p = ROOT / path.lstrip("/")
+    p = OUT / path.lstrip("/")
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(content, encoding="utf-8")
 
@@ -396,7 +397,7 @@ def extras():
 
 
 if __name__ == "__main__":
-    shutil.rmtree(ROOT / "spots", ignore_errors=True)
+    shutil.rmtree(OUT / "spots", ignore_errors=True)
     for s in SPOTS:
         spot_page(s)
     for k in CITY:
