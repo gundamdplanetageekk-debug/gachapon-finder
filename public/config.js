@@ -4,7 +4,7 @@
    ============================================================= */
 window.CONFIG = {
   SITE_NAME: "Gachapon Spot & Rare Item Finder",
-  SITE_URL: "https://gachapon-finder.pages.dev",   // your live domain (no trailing slash)
+  SITE_URL: "https://gachapon-finder.gundamd-planeta-geek-k.workers.dev",   // your live domain (no trailing slash)
   LAST_UPDATED: "2026-11-27",
 
   AFFILIATE: {
