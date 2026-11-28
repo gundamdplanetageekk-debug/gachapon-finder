@@ -8,7 +8,7 @@ window.CONFIG = {
   LAST_UPDATED: "2026-11-27",
 
   AFFILIATE: {
-    // Klook: added as ?aid= to every klook.com link
+    // Klook: every klook.com link is wrapped in affiliate.klook.com/redirect?aid=...
     KLOOK_AID: "145487",
     // Viator: added as ?pid=&mcid=&medium=link to every viator.com link
     VIATOR_PID: "YOUR_VIATOR_PID",

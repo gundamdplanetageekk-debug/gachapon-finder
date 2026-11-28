@@ -8,7 +8,9 @@
   function affiliateUrl(raw) {
     try {
       const u = new URL(raw), A = C.AFFILIATE;
-      if (u.hostname.endsWith("klook.com") && isSet(A.KLOOK_AID)) u.searchParams.set("aid", A.KLOOK_AID);
+      // Klook: official 30-day tracking redirect (same format as Klook's link generator)
+      if (u.hostname.endsWith("klook.com") && u.hostname !== "affiliate.klook.com" && isSet(A.KLOOK_AID))
+        return `https://affiliate.klook.com/redirect?aid=${encodeURIComponent(A.KLOOK_AID)}&k_site=${encodeURIComponent(raw)}`;
       if (u.hostname.endsWith("viator.com") && isSet(A.VIATOR_PID)) {
         u.searchParams.set("pid", A.VIATOR_PID);
         if (isSet(A.VIATOR_MCID)) u.searchParams.set("mcid", A.VIATOR_MCID);

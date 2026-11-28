@@ -81,8 +81,9 @@ def aff_url(raw):
     ok = lambda v: v and not re.match(r"^YOUR_|^yourtag|.*X{6,}", v)
     u = urllib.parse.urlparse(raw)
     q = dict(urllib.parse.parse_qsl(u.query))
-    if u.netloc.endswith("klook.com") and ok(A.get("KLOOK_AID")):
-        q["aid"] = A["KLOOK_AID"]
+    if u.netloc.endswith("klook.com") and u.netloc != "affiliate.klook.com" and ok(A.get("KLOOK_AID")):
+        return ("https://affiliate.klook.com/redirect?aid=" + urllib.parse.quote(A["KLOOK_AID"])
+                + "&k_site=" + urllib.parse.quote(raw, safe=""))
     if u.netloc.endswith("viator.com") and ok(A.get("VIATOR_PID")):
         q.update(pid=A["VIATOR_PID"], medium="link")
         if ok(A.get("VIATOR_MCID")):
