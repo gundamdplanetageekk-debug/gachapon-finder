@@ -49,12 +49,44 @@
   const adsLive = C.ADS.ENABLED && isSet(C.ADS.ADSENSE_CLIENT);
   if (adsLive) loadScript(`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${C.ADS.ADSENSE_CLIENT}`, { crossorigin: "anonymous" });
 
-  /** Responsive ad slot. Shows a placeholder box until ads are enabled. */
+  /* House ads: until AdSense is live, ad slots show our own affiliate offers & sister sites. */
+  let houseIdx = 0;
+  function pageCity() {
+    const m = document.querySelector("main[data-city]");
+    return m ? m.dataset.city : "Tokyo";
+  }
+  function houseAds() {
+    const A = C.AFFILIATE, city = pageCity(), tour = A.TOURS[city] || A.TOURS.Tokyo, list = [];
+    list.push({ kind: "esim", tone: "blue", emoji: "📶", label: "Sponsored", title: "Stay online in Japan", sub: "Get a Japan eSIM in minutes for maps & translation", cta: "Get eSIM", href: affiliateUrl(A.ESIM.url), sponsored: true });
+    list.push({ kind: "tour", tone: "pink", emoji: city === "Airport" ? "🚐" : "🎌", label: "Sponsored", title: tour.label, sub: tour.sub, cta: "See tours", href: affiliateUrl(tour.url), sponsored: true });
+    if (!location.pathname.startsWith("/new-releases")) list.push({ kind: "new", tone: "yellow", emoji: "🆕", label: "On this site", title: "New gachapon this month", sub: "The latest capsule toys, translated and updated daily", cta: "See list", href: "/new-releases/", sponsored: false });
+    (C.CROSS_PROMO_LINKS || []).forEach(p => list.push({ kind: "promo", tone: "green", emoji: p.emoji, label: "From our network", title: p.title, sub: p.desc, cta: "Visit", href: p.url, sponsored: false }));
+    return list;
+  }
+  function houseAd(box, position) {
+    const ads = houseAds();
+    const pick = position === "header" ? ads[0] : position === "footer" ? ads[ads.length - 1] : ads[1 + (houseIdx++ % (ads.length - 1))];
+    box.classList.add("house");
+    const a = document.createElement("a");
+    a.className = `house-ad tone-${pick.tone}`;
+    a.href = pick.href;
+    a.target = pick.href.startsWith("/") ? "_self" : "_blank";
+    a.rel = pick.sponsored ? "sponsored noopener" : "noopener";
+    a.dataset.cta = `house_${pick.kind}`;
+    a.dataset.spot = position;
+    a.innerHTML = `<span class="ha-emoji" aria-hidden="true">${esc(pick.emoji)}</span>
+      <span class="ha-text"><small>${esc(pick.label)}</small><b>${esc(pick.title)}</b><span>${esc(pick.sub)}</span></span>
+      <span class="ha-cta">${esc(pick.cta)} →</span>`;
+    box.appendChild(a);
+    return box;
+  }
+
+  /** Responsive ad slot. Shows a house ad until AdSense is enabled. */
   function createAdSlot(position) {
     const box = document.createElement("div");
     box.className = "ad-slot";
     box.dataset.position = position;
-    if (!adsLive) { box.classList.add("placeholder"); box.textContent = `Ad space · ${position}`; return box; }
+    if (!adsLive) return houseAd(box, position);
     const ins = document.createElement("ins");
     ins.className = "adsbygoogle";
     ins.setAttribute("data-ad-client", C.ADS.ADSENSE_CLIENT);

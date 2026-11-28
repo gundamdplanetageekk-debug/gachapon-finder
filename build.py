@@ -246,7 +246,7 @@ def spot_page(s):
 
     body = f"""{head(title, desc, path, ld)}
 {hero(e(s["name_en"]), f'<span lang="ja">{e(s["name_ja"])}</span> · {e(place)}')}
-<main class="wrap">
+<main class="wrap" data-city="{e(s["city"])}">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/{city["slug"]}/">{e(city["name"])}</a> › {e(s["name_en"])}</nav>
   <div data-ad="header"></div>
   <div class="facts"><dl>{"".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts)}</dl></div>
@@ -310,7 +310,7 @@ def area_page(key):
     </div></article>""" for i, s in enumerate(items))
     body = f"""{head(title, desc, path, ld)}
 {hero(f'{c["emoji"]} {e(c["title"])}', e(CITY_INTRO[key]))}
-<main class="wrap">
+<main class="wrap" data-city="{e(key)}">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › {e(c["name"])}</nav>
   <div data-ad="header"></div>
   <div class="cta-box">{cta_block(key)}</div>
