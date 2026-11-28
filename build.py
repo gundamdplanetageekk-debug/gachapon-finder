@@ -1,0 +1,405 @@
+#!/usr/bin/env python3
+"""Static site generator for Gachapon Finder.
+
+Source of truth:  data/spots.json  +  config.js
+Generates:        index.html, spots/<id>/index.html, tokyo|osaka|kyoto|airports/index.html,
+                  sitemap.xml, robots.txt, 404.html
+
+Run:  python3 build.py        (needs Node.js only to read config.js; falls back to defaults)
+"""
+import json, html, os, re, shutil, subprocess, urllib.parse
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+SPOTS = json.loads((ROOT / "data/spots.json").read_text(encoding="utf-8"))
+
+
+def load_config():
+    js = "global.window={};require('./config.js');process.stdout.write(JSON.stringify(window.CONFIG))"
+    try:
+        out = subprocess.run(["node", "-e", js], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+        return json.loads(out)
+    except Exception as e:  # noqa
+        print("! could not read config.js via node, using defaults:", e)
+        return {"SITE_NAME": "Gachapon Spot & Rare Item Finder", "SITE_URL": "https://example.com", "LAST_UPDATED": ""}
+
+
+C = load_config()
+SITE, NAME, UPDATED = C["SITE_URL"].rstrip("/"), C["SITE_NAME"], C.get("LAST_UPDATED", "")
+e = lambda s: html.escape(str(s if s is not None else ""), quote=True)
+
+CITY = {
+    "Tokyo":   {"slug": "tokyo",    "name": "Tokyo",   "emoji": "🗼", "title": "Best Gachapon Stores in Tokyo"},
+    "Osaka":   {"slug": "osaka",    "name": "Osaka",   "emoji": "🏯", "title": "Best Gachapon Stores in Osaka"},
+    "Kyoto":   {"slug": "kyoto",    "name": "Kyoto",   "emoji": "⛩️", "title": "Best Gachapon Stores in Kyoto"},
+    "Airport": {"slug": "airports", "name": "Japan's Airports", "emoji": "✈️", "title": "Gachapon at Japan's Airports"},
+}
+CITY_INTRO = {
+    "Tokyo": "Tokyo has the densest cluster of mega capsule toy stores on the planet, including the Guinness-certified world's largest in Ikebukuro. "
+             "Akihabara is the place for anime and quirky grown-up gacha, Harajuku and Shibuya lean kawaii and Japan-themed, and Ueno is panda country.",
+    "Osaka": "Osaka rivals Tokyo for sheer machine count. Umeda is home to West Japan's largest store, Nipponbashi's Otaroad is the otaku hub, "
+             "and Namba and Shinsaibashi put big stores right on the main tourist routes from Kansai Airport.",
+    "Kyoto": "Kyoto's best gachapon stores sit around Shijo-Kawaramachi, the city's main shopping crossroads, so you can work them in between temples, "
+             "Nishiki Market and dinner in Gion.",
+    "Airport": "Japan's major airports have dedicated capsule toy corners, built so travelers can turn leftover yen coins into one last souvenir. "
+               "Some are before security and some, like Kansai T2, even sit past passport control.",
+}
+GENRE_LABEL = {"anime": "Anime & Games", "miniature": "Miniatures", "japanese": "Japanese Culture",
+               "kawaii": "Kawaii Characters", "animals": "Animals", "premium": "Premium ¥500+"}
+GENRE_TEXT = {
+    "anime": "anime and game characters, often grouped by series so you can zero in on your fandom",
+    "miniature": "impossibly detailed miniatures, from tiny food replicas to mini brand bags and furniture",
+    "japanese": "only-in-Japan themes like sushi, ramen, omikuji fortunes and local souvenirs",
+    "kawaii": "kawaii character lines such as Sanrio and Chiikawa, plus charms you can clip to a bag",
+    "animals": "animal figures and sea creatures, a hit with kids and collectors alike",
+    "premium": "premium capsules at ¥500 and up, with larger, higher-quality figures",
+}
+
+
+def maps_url(q):
+    return "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(q)
+
+
+def aff_url(raw):
+    """Bake affiliate params at build time (common.js re-applies them at runtime too)."""
+    A = C.get("AFFILIATE", {})
+    ok = lambda v: v and not re.match(r"^YOUR_|^yourtag|.*X{6,}", v)
+    u = urllib.parse.urlparse(raw)
+    q = dict(urllib.parse.parse_qsl(u.query))
+    if u.netloc.endswith("klook.com") and ok(A.get("KLOOK_AID")):
+        q["aid"] = A["KLOOK_AID"]
+    if u.netloc.endswith("viator.com") and ok(A.get("VIATOR_PID")):
+        q.update(pid=A["VIATOR_PID"], medium="link")
+        if ok(A.get("VIATOR_MCID")):
+            q["mcid"] = A["VIATOR_MCID"]
+    return urllib.parse.urlunparse(u._replace(query=urllib.parse.urlencode(q)))
+
+
+def amazon_url(kind="card"):
+    A = C.get("AFFILIATE", {}).get("AMAZON", {})
+    q = A.get("PACKING_QUERY" if kind == "packing" else "CARD_QUERY", "japanese gachapon")
+    url = f"https://{A.get('DOMAIN', 'www.amazon.com')}/s?k={urllib.parse.quote(q)}"
+    tag = A.get("TAG", "")
+    if tag and not tag.startswith("yourtag"):
+        url += f"&tag={urllib.parse.quote(tag)}"
+    return url
+
+
+def cta_block(s_or_city):
+    city = s_or_city if isinstance(s_or_city, str) else s_or_city["city"]
+    sid = "" if isinstance(s_or_city, str) else s_or_city["id"]
+    A = C["AFFILIATE"]
+    tour = A["TOURS"].get(city, A["TOURS"]["Tokyo"])
+
+    def a(kind, cls, label, sub, href, extra=""):
+        return (f'<a class="cta {cls}" href="{e(href)}" data-aff="{kind}" data-city="{e(city)}" {extra}target="_blank" '
+                f'rel="sponsored noopener" data-cta="{kind}" data-spot="{e(sid)}"><span>{e(label)}<small>{e(sub)}</small></span>'
+                f'<span class="arrow" aria-hidden="true">→</span></a>')
+    t = a("tour", "", f"{tour['label']} ({tour['provider']})", tour["sub"], aff_url(tour["url"]))
+    s = a("esim", "", A["ESIM"]["label"], A["ESIM"]["sub"], aff_url(A["ESIM"]["url"]))
+    m = a("amazon", "cta-secondary", "Shop Gachapon Sets", "on Amazon", amazon_url(), 'data-q="card" ')
+    if city == "Airport":
+        first, second = s.replace('class="cta "', 'class="cta cta-primary"'), t.replace('class="cta "', 'class="cta cta-secondary"')
+    else:
+        first, second = t.replace('class="cta "', 'class="cta cta-primary"'), s.replace('class="cta "', 'class="cta cta-secondary"')
+    return f'<div class="cta-row"><div class="cta-head">Plan your visit</div>{first}<div class="cta-grid">{second}{m}</div></div>'
+
+
+HEAD_COMMON = """<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FF4D6D">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%23FF4D6D'/><path d='M6 50h88a44 44 0 0 1-88 0z' fill='%23FFF'/><circle cx='50' cy='50' r='10' fill='%231B1B3A'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/config.js"></script>"""
+
+
+def head(title, desc, path, jsonld=()):
+    url = SITE + path
+    ld = "".join(f'\n<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in jsonld)
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+{HEAD_COMMON}
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{e(url)}">
+<meta property="og:type" content="website"><meta property="og:url" content="{e(url)}">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
+<meta property="og:site_name" content="{e(NAME)}"><meta name="twitter:card" content="summary">{ld}
+</head>
+<body>"""
+
+
+def hero(h1, lead="", slim=True):
+    return f"""
+<header class="hero{' slim' if slim else ''}">
+  <div class="wrap">
+    <div class="brand"><a href="/"><span class="capsule-logo" aria-hidden="true"></span><span data-site-name>{e(NAME)}</span></a></div>
+    <h1>{h1}</h1>
+    {f'<p class="lead">{lead}</p>' if lead else ''}
+  </div>
+</header>"""
+
+
+def footer():
+    return f"""
+<footer>
+  <div class="wrap">
+    <h3>Browse by area</h3>
+    <div class="area-links">{''.join(f'<a class="chip" href="/{c["slug"]}/">{c["emoji"]} {e(c["name"])}</a>' for c in CITY.values())}</div>
+    <h3>More Japan travel tools</h3>
+    <div class="promo" id="promo"></div>
+    <div class="fine">
+      <p id="disclosure"></p>
+      <p>Store info comes from public sources and was last checked on <span id="updated">{e(UPDATED)}</span>. Machine counts are approximate and change often. Check hours and details with each store before you go.</p>
+      <p>© <span id="year"></span> <span data-site-name>{e(NAME)}</span>. Not affiliated with Bandai Namco, #C-pla, Gachagacha no Mori or any store listed.</p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/common.js"></script>"""
+
+
+def by_size(lst):
+    return sorted(lst, key=lambda s: -(s["machines"] or -1))
+
+
+def related_links(items):
+    out = []
+    for r in items:
+        n = f'{r["machines"]:,}' if r["machines"] else "—"
+        out.append(f'<a href="/spots/{e(r["id"])}/"><span><b>{e(r["name_en"])}</b><small>{e(r["district"])}</small></span>'
+                   f'<span class="n">{n}</span></a>')
+    return '<div class="related">' + "".join(out) + "</div>"
+
+
+def write(path, content):
+    p = ROOT / path.lstrip("/")
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(content, encoding="utf-8")
+
+
+# ---------------------------------------------------------------- store pages
+def spot_page(s):
+    city = CITY[s["city"]]
+    n = s["machines"]
+    n_txt = f"{n:,}" if n else "Varies"
+    place = s["district"] if s["city"] == "Airport" else f'{s["district"]}, {s["city"]}'
+    title = (f'{s["name_en"]}: {n_txt} Gachapon Machines in {place}' if n else f'{s["name_en"]} — Gachapon in {place}') + f" | {NAME}"
+    desc = (f'{s["name_en"]} ({s["name_ja"]}) in {place}: ' + (f"about {n:,} capsule toy machines. " if n else "")
+            + "Address, hours, access and tips for visitors, plus nearby gachapon stores.")[:300]
+    path = f'/spots/{s["id"]}/'
+
+    genres_sentence = ", ".join(GENRE_TEXT[g] for g in s["genres"][:3])
+    size_sentence = ("It's one of the biggest capsule toy stores anywhere, so budget at least an hour." if n and n >= 2000 else
+                     "With over a thousand machines, plan on 30–60 minutes to see everything." if n and n >= 1000 else
+                     "It's big enough for a proper browse but quick to cover in 20–30 minutes." if n and n >= 400 else
+                     "It's a quick stop, perfect for spending spare coins.")
+
+    faq = [
+        (f'How many gachapon machines does {s["name_en"]} have?', s["machines_note"] + "."),
+        (f'Where is {s["name_en"]}?', (s["location"] + ". ") + (f'Japanese address: {s["address_ja"]}.' if s["address_ja"] else "Search the Japanese name in Google Maps for exact directions.")),
+        (f'What are the opening hours of {s["name_en"]}?', (f'{s["hours"]} (as listed; hours can change on holidays).' if s["hours"] else "Hours aren't published in one reliable place; check Google Maps or the store's social account before visiting.")),
+        ("Do I need ¥100 coins?", "Most machines take ¥100 coins only. Large specialty stores usually have change machines for ¥1,000 notes, and some offer cashless machines."
+            + (" This store has a foreign currency exchanger." if "Foreign currency exchanger" in s["tags"] else "")
+            + (" This store has cashless Smart Gashapon machines." if "Cashless machines" in s["tags"] else "")),
+    ]
+
+    same = [x for x in by_size(SPOTS) if x["city"] == s["city"] and x["id"] != s["id"]]
+    near = [x for x in same if x["district"] == s["district"]] + [x for x in same if x["district"] != s["district"]]
+
+    ld = [
+        {"@context": "https://schema.org", "@type": "Store", "name": s["name_en"], "alternateName": s["name_ja"], "url": SITE + path,
+         "description": s["highlights"],
+         "address": {"@type": "PostalAddress", "streetAddress": s["address_ja"] or s["location"],
+                     "addressLocality": s["district"], "addressCountry": "JP"},
+         "hasMap": maps_url(s["maps_query"])},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": city["name"], "item": f'{SITE}/{city["slug"]}/'},
+            {"@type": "ListItem", "position": 3, "name": s["name_en"], "item": SITE + path}]},
+        {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
+    ]
+
+    facts = [("Machines", e(s["machines_note"])), ("Area", f'{e(city["emoji"])} {e(place)}'), ("Location", e(s["location"]))]
+    if s["address_ja"]: facts.append(("Address", f'<span lang="ja">{e(s["address_ja"])}</span>'))
+    facts.append(("Hours", e(s["hours"] or "Check before visiting")))
+    if s["access"]: facts.append(("Access", e(s["access"])))
+    facts.append(("Genres", ", ".join(e(GENRE_LABEL[g]) for g in s["genres"])))
+
+    body = f"""{head(title, desc, path, ld)}
+{hero(e(s["name_en"]), f'<span lang="ja">{e(s["name_ja"])}</span> · {e(place)}')}
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/{city["slug"]}/">{e(city["name"])}</a> › {e(s["name_en"])}</nav>
+  <div data-ad="header"></div>
+  <div class="facts"><dl>{"".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts)}</dl></div>
+  <a class="map-btn" href="{e(maps_url(s["maps_query"]))}" target="_blank" rel="noopener" data-cta="maps" data-spot="{e(s["id"])}">🗺️ Get directions in Google Maps</a>
+
+  <article class="prose">
+    <h2>Why visit</h2>
+    <p>{e(s["highlights"])}</p>
+    <p>Expect {e(genres_sentence)}. {e(size_sentence)}</p>
+    <div class="tags">{"".join(f'<span class="tag">{e(t)}</span>' for t in s["tags"])}</div>
+  </article>
+
+  <div class="cta-box">{cta_block(s)}</div>
+
+  <article class="prose">
+    <h2>Tips for your visit</h2>
+    <ul>
+      <li>Bring ¥100 coins, or break a ¥1,000 note at the store's change machine.</li>
+      <li>Open capsules away from the machines and drop the empties in the recycling box.</li>
+      <li>{"Airport corners are perfect for using up leftover coins, so empty your pockets before you fly." if s["city"] == "Airport" else "Weekday mornings mean fuller machines and shorter lines."}</li>
+      <li>Keep fragile figures in their capsules and pack them in your carry-on. <a href="{e(amazon_url("packing"))}" data-aff="amazon" data-q="packing" data-cta="amazon_packing" target="_blank" rel="sponsored noopener">Storage cases on Amazon</a></li>
+    </ul>
+
+    <h2>Map</h2>
+    <iframe class="map-embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of {e(s["name_en"])}"
+      src="https://www.google.com/maps?q={e(urllib.parse.quote(s["maps_query"]))}&output=embed"></iframe>
+
+    <h2>FAQ</h2>
+    {"".join(f"<details><summary>{e(q)}</summary><div class='guide-body'><p>{e(a)}</p></div></details>" for q, a in faq)}
+
+    <h2>More gachapon {"at Japan's airports" if s["city"] == "Airport" else "in " + e(s["city"])}</h2>
+  </article>
+  {related_links(near[:4])}
+  <p><a class="detail-link" style="margin-left:0" href="/{city["slug"]}/">See all {e(city["name"])} stores →</a></p>
+  <p class="updated-note">Last checked {e(UPDATED)}. Machine counts and hours change. Confirm with the store before a special trip.</p>
+  <div data-ad="footer"></div>
+</main>
+{footer()}
+</body>
+</html>"""
+    write(path + "index.html", body)
+
+
+# ---------------------------------------------------------------- area pages
+def area_page(key):
+    c = CITY[key]
+    items = by_size([s for s in SPOTS if s["city"] == key])
+    path = f'/{c["slug"]}/'
+    title = f'{c["title"]} ({len(items)} Mega Capsule Toy Shops, {UPDATED[:4]}) | {NAME}'
+    desc = f'The {len(items)} biggest gachapon (capsule toy) stores in {c["name"]}, ranked by machine count, with hours, access and tips.'
+    ld = [{"@context": "https://schema.org", "@type": "ItemList", "name": c["title"], "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "url": f'{SITE}/spots/{s["id"]}/', "name": s["name_en"]} for i, s in enumerate(items)]}]
+    rows = "".join(f"""
+    <article class="card"><div class="card-body">
+      <span class="badge b-{e(key)}">#{i + 1} · {e(s["district"])}</span>
+      <h2><a href="/spots/{e(s["id"])}/" style="text-decoration:none">{e(s["name_en"])}</a></h2>
+      <p class="ja" lang="ja">{e(s["name_ja"])}</p>
+      <p class="meter-note" style="margin-top:6px">{e(s["machines_note"])}</p>
+      <p class="desc">{e(s["highlights"])}</p>
+      <a class="detail-link" style="margin-left:0" href="/spots/{e(s["id"])}/">Hours, address & tips →</a>
+    </div></article>""" for i, s in enumerate(items))
+    body = f"""{head(title, desc, path, ld)}
+{hero(f'{c["emoji"]} {e(c["title"])}', e(CITY_INTRO[key]))}
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › {e(c["name"])}</nav>
+  <div data-ad="header"></div>
+  <div class="cta-box">{cta_block(key)}</div>
+  <div class="list">{rows}</div>
+  <p style="margin-top:20px"><a class="btn-reset" style="text-decoration:none" href="/?area={e(key)}">Search & filter all stores →</a></p>
+  <div data-ad="footer"></div>
+</main>
+{footer()}
+</body>
+</html>"""
+    write(path + "index.html", body)
+
+
+# ---------------------------------------------------------------- top page
+def index_page():
+    path = "/"
+    title = f"{NAME} — Japan's Biggest Capsule Toy Stores"
+    desc = ("Find Japan's biggest gachapon (capsule toy) stores in Tokyo, Osaka, Kyoto and major airports. "
+            "Machine counts, top genres, coin tips, packing advice and Google Maps links.")
+    ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": SITE + "/"}]
+    all_links = "".join(f'<li><a href="/spots/{e(s["id"])}/">{e(s["name_en"])}</a> <small>({e(s["district"])})</small></li>'
+                        for s in by_size(SPOTS))
+    body = f"""{head(title, desc, path, ld)}
+{hero("Find Japan's best gachapon stores — fast.", "Mega capsule toy shops in Tokyo, Osaka, Kyoto and the airports, with machine counts, top genres and one-tap directions.", slim=False)}
+<main class="wrap">
+  <div class="search-box">
+    <label for="q" class="sr-only">Search stores</label>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Try “Akihabara”, “anime”, “miniature”…" autocomplete="off" enterkeyhint="search">
+  </div>
+  <div data-ad="header"></div>
+  <div class="filters">
+    <div class="filter-label" id="areaLabel">Area</div>
+    <div class="chips" id="areaChips" role="group" aria-labelledby="areaLabel"></div>
+    <div class="filter-label" id="genreLabel">Genre</div>
+    <div class="chips" id="genreChips" role="group" aria-labelledby="genreLabel"></div>
+  </div>
+  <div class="toolbar">
+    <span id="count" aria-live="polite"></span>
+    <label><span class="sr-only">Sort</span>
+      <select id="sort"><option value="size">Most machines</option><option value="az">Name A–Z</option></select></label>
+  </div>
+  <div class="list" id="list"></div>
+
+  <section class="guide" id="guide" aria-labelledby="guideTitle">
+    <h2 class="sec-title" id="guideTitle">Gacha 101 for travelers</h2>
+    <p class="sec-sub">Quick tips so your first spin goes smoothly.</p>
+    <details open><summary><span class="emoji">🪙</span> Coins & change machines</summary><div class="guide-body"><ul>
+      <li>Most machines take <b>¥100 coins only</b>. Prices usually run ¥300–¥500; premium capsules can cost more.</li>
+      <li>Big stores have <b>change machines (両替機)</b> that turn ¥1,000 notes into ¥100 coins. Some take only ¥1,000 notes, so carry a few.</li>
+      <li>Some stores offer <b>cashless machines</b> (QR pay or IC cards like Suica/PASMO). Look for the touchscreen units.</li>
+      <li>Don't use change machines just to break cash for other shopping — they're for customers.</li></ul>
+      <div class="phrase"><b>Ryōgaeki wa doko desu ka?</b>Where is the change machine? (両替機はどこですか？)</div></div></details>
+    <details><summary><span class="emoji">🙇</span> Gacha manners</summary><div class="guide-body"><ul>
+      <li>Step aside to open capsules so others can reach the machines.</li>
+      <li>Drop empty capsules in the <b>recycling boxes</b> — never leave them on top of machines.</li>
+      <li>If a machine jams or eats your coin, don't shake it. Find staff or call the number on the machine.</li>
+      <li>Doing a big run on one machine? Let people waiting behind you take a turn now and then.</li>
+      <li>Many shops ban photos of other customers. Snap the machines and your haul, not people.</li></ul></div></details>
+    <details><summary><span class="emoji">🧳</span> Packing your haul for the flight</summary><div class="guide-body"><ul>
+      <li>Keep fragile miniatures <b>inside their capsules</b>. The capsule is free bubble armor.</li>
+      <li>Group small parts in zip bags and keep the paper insert (it shows the full set).</li>
+      <li>Put delicate figures in your <b>carry-on</b>, padded with socks or a scarf.</li>
+      <li>Buying a lot? A hard-shell case or a small foldable bin keeps everything crush-free.</li></ul>
+      <a class="inline-cta" href="{e(amazon_url("packing"))}" data-aff="amazon" data-q="packing" data-cta="amazon_packing" target="_blank" rel="sponsored noopener">Shop storage cases & display boxes on Amazon →</a></div></details>
+    <details><summary><span class="emoji">🔍</span> How to hunt rare items</summary><div class="guide-body"><ul>
+      <li>New series drop all the time. Large stores restock almost daily, so check the "NEW" corners first.</li>
+      <li>Bandai stores (Gashapon Department Store) let you <b>check stock online</b> before you go.</li>
+      <li>Weekday mornings mean fuller machines and shorter lines.</li>
+      <li>Want a specific design? Ask staff whether a machine was restocked recently. Fuller machines don't change your odds, but they mean more of the set is still inside.</li>
+      <li>Missed one? Secondhand shops in Akihabara and Nipponbashi often sell single pieces.</li></ul></div></details>
+  </section>
+
+  <section class="guide" aria-labelledby="allTitle">
+    <h2 class="sec-title" id="allTitle">All store guides</h2>
+    <ul class="prose">{all_links}</ul>
+  </section>
+  <div data-ad="footer"></div>
+</main>
+{footer()}
+<script type="application/json" id="spots-data">{json.dumps(SPOTS, ensure_ascii=False).replace("</", "<\\/")}</script>
+<script src="/assets/app.js"></script>
+</body>
+</html>"""
+    write("/index.html", body)
+
+
+def extras():
+    urls = ["/"] + [f'/{c["slug"]}/' for c in CITY.values()] + [f'/spots/{s["id"]}/' for s in SPOTS]
+    write("/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+          + "".join(f"  <url><loc>{e(SITE + u)}</loc><lastmod>{e(UPDATED)}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+    write("/robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    write("/404.html", f"""{head("Page not found | " + NAME, "Page not found.", "/404.html")}
+{hero("Oops — this capsule was empty.", '<a href="/" style="color:#fff">Back to all gachapon stores →</a>')}
+{footer()}
+</body></html>""")
+    return len(urls)
+
+
+if __name__ == "__main__":
+    shutil.rmtree(ROOT / "spots", ignore_errors=True)
+    for s in SPOTS:
+        spot_page(s)
+    for k in CITY:
+        area_page(k)
+    index_page()
+    print(f"Built {extras()} pages for {SITE}")

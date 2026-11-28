@@ -1,0 +1,576 @@
+[
+ {
+  "id": "ikebukuro-gashapon-dept",
+  "city": "Tokyo",
+  "district": "Ikebukuro",
+  "name_en": "Gashapon Department Store Ikebukuro Main Store",
+  "name_ja": "ガシャポンのデパート 池袋総本店",
+  "machines": 3000,
+  "machines_note": "3,000+ machines (Guinness World Record, 2021)",
+  "location": "Sunshine City, World Import Mart Bldg 3F",
+  "genres": [
+   "anime",
+   "kawaii",
+   "premium",
+   "miniature"
+  ],
+  "highlights": "The world's largest gachapon store, with Bandai's official shop inside. Anime lines are grouped by series, so you can find your fandom fast.",
+  "tags": [
+   "World's largest",
+   "Bandai official",
+   "Online stock check"
+  ],
+  "maps_query": "ガシャポンのデパート 池袋総本店",
+  "address_ja": "東京都豊島区東池袋3-1-3 サンシャインシティ ワールドインポートマートビル3F",
+  "hours": "10:00–22:00",
+  "access": "3 min from Higashi-Ikebukuro Sta. / 8 min from Ikebukuro Sta."
+ },
+ {
+  "id": "ikebukuro-gachamori",
+  "city": "Tokyo",
+  "district": "Ikebukuro",
+  "name_en": "Gachagacha no Mori Ikebukuro Sunshine City Alta",
+  "name_ja": "ガチャガチャの森 池袋サンシャインシティアルタ店",
+  "machines": 1240,
+  "machines_note": "About 1,240 machines",
+  "location": "Sunshine City Alta 1F",
+  "genres": [
+   "kawaii",
+   "miniature",
+   "animals"
+  ],
+  "highlights": "Machines are stacked into a maze-like forest, and the store has the chain's biggest machine count in the Kanto area. It's in the same complex as the Gashapon Department Store.",
+  "tags": [
+   "Same complex as Gashapon Dept.",
+   "Huge variety"
+  ],
+  "maps_query": "ガチャガチャの森 池袋サンシャインシティアルタ店",
+  "address_ja": "東京都豊島区東池袋3-1-3 サンシャインシティアルタ1F",
+  "hours": "11:00–20:00",
+  "access": "7 min from Higashi-Ikebukuro Sta."
+ },
+ {
+  "id": "akiba-gashapon-dept",
+  "city": "Tokyo",
+  "district": "Akihabara",
+  "name_en": "Gashapon Department Store Akihabara",
+  "name_ja": "ガシャポンのデパート 秋葉原店",
+  "machines": 500,
+  "machines_note": "About 500 machines",
+  "location": "namco Akihabara 4F, 1 min from Akihabara Sta.",
+  "genres": [
+   "anime",
+   "premium"
+  ],
+  "highlights": "Bandai's official shop, with showcases of hot new lines, an empty-capsule recycling station and fan events. Right next to the station.",
+  "tags": [
+   "Bandai official",
+   "Open late",
+   "Station 1 min"
+  ],
+  "maps_query": "ガシャポンのデパート 秋葉原店",
+  "address_ja": "東京都千代田区外神田1-15-9 namco秋葉原店4F",
+  "hours": "10:00–23:00",
+  "access": "1 min from JR Akihabara Sta."
+ },
+ {
+  "id": "akiba-gachapon-kaikan",
+  "city": "Tokyo",
+  "district": "Akihabara",
+  "name_en": "Akihabara Gachapon Kaikan",
+  "name_ja": "秋葉原ガチャポン会館",
+  "machines": 500,
+  "machines_note": "About 500 machines",
+  "location": "Near Suehirocho Sta., Akihabara",
+  "genres": [
+   "japanese",
+   "anime",
+   "miniature"
+  ],
+  "highlights": "Akihabara's long-running gachapon mecca. Around 50 new titles arrive each month, many of them quirky toys for grown-ups. The owner speaks English.",
+  "tags": [
+   "Quirky picks",
+   "English-friendly"
+  ],
+  "maps_query": "秋葉原ガチャポン会館",
+  "address_ja": "東京都千代田区外神田3-15-5 MNビル1F",
+  "hours": "11:00–20:00 (Sun & holidays until 19:00)",
+  "access": "2 min from Suehirocho Sta. Exit 3 / 6 min from JR Akihabara Sta."
+ },
+ {
+  "id": "asakusa-hanayashiki",
+  "city": "Tokyo",
+  "district": "Asakusa",
+  "name_en": "Gashapon Department Store Asakusa Hanayashiki",
+  "name_ja": "ガシャポンのデパート 浅草花やしき店",
+  "machines": 750,
+  "machines_note": "About 750 machines",
+  "location": "Hanayashiki free-entry zone, near Senso-ji",
+  "genres": [
+   "japanese",
+   "kawaii",
+   "anime"
+  ],
+  "highlights": "In the free-entry zone of Japan's oldest amusement park, so you don't need a park ticket. An easy add-on after visiting Senso-ji.",
+  "tags": [
+   "Free entry",
+   "Near Senso-ji",
+   "Bandai official"
+  ],
+  "maps_query": "ガシャポンのデパート 浅草花やしき店",
+  "address_ja": "東京都台東区浅草2-28-1 浅草花やしき（園外・入園無料エリア）",
+  "access": "5 min from Asakusa Sta. (Tsukuba Express)",
+  "hours": null
+ },
+ {
+  "id": "shibuya-cpla",
+  "city": "Tokyo",
+  "district": "Shibuya",
+  "name_en": "#C-pla Shibuya Center-gai",
+  "name_ja": "#C-pla 渋谷センター街店",
+  "machines": 2238,
+  "machines_note": "2,238 machines over 3 floors",
+  "location": "Center-gai, steps from Scramble Crossing (B1–2F)",
+  "genres": [
+   "japanese",
+   "miniature",
+   "anime",
+   "kawaii"
+  ],
+  "highlights": "#C-pla's flagship has three themed floors packed with Japan-themed capsules like sushi, ramen and omikuji. Hot new releases are on 1F and character lines on 2F.",
+  "tags": [
+   "Foreign currency exchanger",
+   "Flagship store"
+  ],
+  "maps_query": "#C-pla 渋谷センター街店",
+  "address_ja": "東京都渋谷区宇田川町21-8 渋谷平和ビル B1F–2F",
+  "access": "2 min from Shibuya Sta. (Scramble Crossing side)",
+  "hours": null
+ },
+ {
+  "id": "harajuku-cpla",
+  "city": "Tokyo",
+  "district": "Harajuku",
+  "name_en": "#C-pla+ Harajuku Takeshita-dori",
+  "name_ja": "#C-pla+ 原宿竹下通り店",
+  "machines": 1002,
+  "machines_note": "1,002 machines",
+  "location": "Takeshita-dori, Jingumae",
+  "genres": [
+   "kawaii",
+   "miniature"
+  ],
+  "highlights": "A pop storefront with a giant screen on Takeshita Street. Characters and miniatures sell best, and new items arrive almost every day.",
+  "tags": [
+   "New items almost daily",
+   "Kawaii central"
+  ],
+  "maps_query": "#C-pla 原宿竹下通り店",
+  "address_ja": "東京都渋谷区神宮前1-16-3",
+  "access": "Near JR Harajuku Sta. Takeshita Exit",
+  "hours": null
+ },
+ {
+  "id": "shinjuku-gachamori",
+  "city": "Tokyo",
+  "district": "Shinjuku",
+  "name_en": "Gachagacha no Mori Shinjuku Subnade",
+  "name_ja": "ガチャガチャの森 新宿サブナード店",
+  "machines": 1050,
+  "machines_note": "About 1,050 machines",
+  "location": "Subnade underground mall, Kabukicho",
+  "genres": [
+   "kawaii",
+   "miniature"
+  ],
+  "highlights": "Sanrio, Disney and Chiikawa lines, plus tiny brand-bag and cosmetics miniatures. Many guests from nearby hotels stop by, and it's a great rainy-day option.",
+  "tags": [
+   "Rain-proof",
+   "Near hotels"
+  ],
+  "maps_query": "ガチャガチャの森 新宿サブナード店",
+  "address_ja": "東京都新宿区歌舞伎町1丁目 靖国通り地下 新宿サブナード 401区画",
+  "hours": "10:30–21:00",
+  "access": "Connected to Seibu-Shinjuku & Shinjuku-sanchome stations"
+ },
+ {
+  "id": "odaiba-cpla",
+  "city": "Tokyo",
+  "district": "Odaiba",
+  "name_en": "#C-pla Aqua City Odaiba",
+  "name_ja": "#C-pla アクアシティお台場店",
+  "machines": 766,
+  "machines_note": "766 machines",
+  "location": "Aqua City Odaiba 3F",
+  "genres": [
+   "anime",
+   "kawaii",
+   "miniature"
+  ],
+  "highlights": "An aqua-planet themed store with store-only original capsules. Family-friendly, and easy to pair with an afternoon on the Odaiba waterfront.",
+  "tags": [
+   "Store-only originals",
+   "Family-friendly"
+  ],
+  "maps_query": "#C-pla アクアシティお台場店",
+  "address_ja": "東京都港区台場1-7-1 アクアシティお台場3F",
+  "access": "1 min from Daiba Sta. (Yurikamome)",
+  "hours": null
+ },
+ {
+  "id": "ueno-dream-capsule",
+  "city": "Tokyo",
+  "district": "Ueno",
+  "name_en": "Dream Capsule Ueno Marui",
+  "name_ja": "ドリームカプセル 上野マルイ店",
+  "machines": 613,
+  "machines_note": "613 machines",
+  "location": "Ueno Marui 2F",
+  "genres": [
+   "animals",
+   "kawaii",
+   "anime"
+  ],
+  "highlights": "Panda capsules are always in stock, which makes them a perfect Ueno Zoo souvenir. On a typical day about 70% of shoppers are visitors from overseas.",
+  "tags": [
+   "Panda specials",
+   "Visitor favorite"
+  ],
+  "maps_query": "ドリームカプセル 上野マルイ",
+  "address_ja": "東京都台東区上野6-15-1 上野マルイ2F",
+  "access": "Next to JR Ueno Sta. / Okachimachi",
+  "hours": null
+ },
+ {
+  "id": "ginza-cpla-premium",
+  "city": "Tokyo",
+  "district": "Ginza",
+  "name_en": "#C-pla premium Marronnier Gate Ginza 1",
+  "name_ja": "#C-pla premium マロニエゲート銀座1店",
+  "machines": 1000,
+  "machines_note": "About 1,000 machines",
+  "location": "Marronnier Gate Ginza 1, 4F",
+  "genres": [
+   "premium",
+   "miniature",
+   "anime"
+  ],
+  "highlights": "An upscale take on gacha, with ¥500+ premium capsules alongside the usual ones. Miniatures and anime are the bestsellers.",
+  "tags": [
+   "¥500+ premium",
+   "Opened 2024"
+  ],
+  "maps_query": "#C-pla premium マロニエゲート銀座1",
+  "address_ja": "東京都中央区銀座2-2-14 マロニエゲート銀座1 4F",
+  "access": "Near Ginza-itchome & Yurakucho stations",
+  "hours": null
+ },
+ {
+  "id": "umeda-gachamori",
+  "city": "Osaka",
+  "district": "Umeda",
+  "name_en": "Gachagacha no Mori Umeda Chayamachi",
+  "name_ja": "ガチャガチャの森 梅田茶屋町店",
+  "machines": 2400,
+  "machines_note": "2,400+ machines over 2 floors",
+  "location": "Chayamachi, 5 min from Hankyu Osaka-umeda Sta.",
+  "genres": [
+   "kawaii",
+   "miniature",
+   "animals",
+   "anime"
+  ],
+  "highlights": "West Japan's largest store: two full floors and around 500 new items a month. The 2F may hide rarities other branches don't carry, and staff are always on hand.",
+  "tags": [
+   "West Japan's largest",
+   "Staff support"
+  ],
+  "maps_query": "ガチャガチャの森 梅田茶屋町店",
+  "address_ja": "大阪府大阪市北区茶屋町15-34",
+  "hours": "Sun–Thu 10:00–21:00, Fri–Sat 10:00–22:00",
+  "access": "5 min from Hankyu Osaka-umeda Sta."
+ },
+ {
+  "id": "umeda-hepfive",
+  "city": "Osaka",
+  "district": "Umeda",
+  "name_en": "Gashapon Department Store HEP FIVE",
+  "name_ja": "ガシャポンのデパート HEP FIVE店",
+  "machines": 600,
+  "machines_note": "About 600 machines (1,000 at opening)",
+  "location": "HEP FIVE 9F (the red Ferris wheel building)",
+  "genres": [
+   "anime",
+   "premium"
+  ],
+  "highlights": "Bandai's Kansai showcase, with premium anime figures. It has bill-to-coin changers and cashless Smart Gashapon machines (QR pay / IC card).",
+  "tags": [
+   "Change machine",
+   "Cashless machines",
+   "Bandai official"
+  ],
+  "maps_query": "ガシャポンのデパート HEP FIVE店",
+  "address_ja": "大阪府大阪市北区角田町5-15 HEP FIVE 9F",
+  "access": "Near Umeda / JR Osaka Sta.",
+  "hours": null
+ },
+ {
+  "id": "nipponbashi-gachamori",
+  "city": "Osaka",
+  "district": "Nipponbashi",
+  "name_en": "Gachagacha no Mori Nipponbashi Otaroad",
+  "name_ja": "ガチャガチャの森 日本橋オタロード店",
+  "machines": 1030,
+  "machines_note": "About 1,030 machines",
+  "location": "Otaroad, Den Den Town (Nipponbashi)",
+  "genres": [
+   "anime",
+   "miniature"
+  ],
+  "highlights": "About 1,030 machines in Osaka's otaku district: anime and game characters, miniatures and the odd rare series. A must for collectors.",
+  "tags": [
+   "Otaku district",
+   "Collector picks"
+  ],
+  "maps_query": "ガチャガチャの森 日本橋オタロード店",
+  "address_ja": "大阪府大阪市浪速区日本橋3-7-22",
+  "hours": "11:00–21:00",
+  "access": "3–4 min from Nankai Namba Sta."
+ },
+ {
+  "id": "namba-cpla",
+  "city": "Osaka",
+  "district": "Namba",
+  "name_en": "#C-pla Namba CITY",
+  "name_ja": "#C-pla なんばCITY店",
+  "machines": 650,
+  "machines_note": "About 650 machines",
+  "location": "Namba CITY Main Bldg B2",
+  "genres": [
+   "anime",
+   "japanese"
+  ],
+  "highlights": "A lion-themed store with plenty of gimmick toys and a popular Osaka torii-gate magnet souvenir. It's right next to the tax-free counter.",
+  "tags": [
+   "Next to tax-free counter",
+   "Osaka souvenirs"
+  ],
+  "maps_query": "#C-pla なんばCITY店",
+  "address_ja": "大阪府大阪市中央区難波5-1-60 なんばCITY本館B2",
+  "access": "Inside Nankai Namba Sta. complex",
+  "hours": null
+ },
+ {
+  "id": "shinsaibashi-cpla",
+  "city": "Osaka",
+  "district": "Shinsaibashi",
+  "name_en": "#C-pla+ Osaka Shinsaibashi-suji",
+  "name_ja": "#C-pla+ 大阪心斎橋筋店",
+  "machines": 1200,
+  "machines_note": "About 1,200 machines",
+  "location": "Shinsaibashi-suji shopping arcade",
+  "genres": [
+   "japanese",
+   "premium",
+   "anime"
+  ],
+  "highlights": "Two floors, with an Osaka corner for local souvenirs and a premium corner for pricier capsules. It's one train ride from Kansai Airport.",
+  "tags": [
+   "Osaka-only items",
+   "Premium zone"
+  ],
+  "maps_query": "#C-pla+ 大阪心斎橋筋店",
+  "access": "Shinsaibashi-suji arcade, near Shinsaibashi Sta.",
+  "address_ja": null,
+  "hours": null
+ },
+ {
+  "id": "abeno-cpla",
+  "city": "Osaka",
+  "district": "Abeno / Tennoji",
+  "name_en": "#C-pla Abeno Q's Mall",
+  "name_ja": "#C-pla あべのキューズモール店",
+  "machines": 1370,
+  "machines_note": "About 1,370 machines",
+  "location": "Abeno Q's Mall 3F, near Tennoji",
+  "genres": [
+   "animals",
+   "kawaii"
+  ],
+  "highlights": "A safari-themed store full of animal capsules, close to Tennoji Zoo. Because it's so big, it sometimes stocks lines other shops lack.",
+  "tags": [
+   "Animal theme",
+   "Near Tennoji Zoo"
+  ],
+  "maps_query": "#C-pla あべのキューズモール店",
+  "address_ja": "大阪府大阪市阿倍野区阿倍野筋1-6-1 あべのキューズモール3F",
+  "hours": "10:00–21:00",
+  "access": "10 min from Tennoji / Osaka-Abenobashi stations"
+ },
+ {
+  "id": "abeno-gashapon-dept",
+  "city": "Osaka",
+  "district": "Abeno / Tennoji",
+  "name_en": "Gashapon Department Store Ito-Yokado Abeno",
+  "name_ja": "ガシャポンのデパート イトーヨーカドー あべの店",
+  "machines": 640,
+  "machines_note": "About 640 machines",
+  "location": "Abeno Q's Mall bldg 2F (Ito-Yokado)",
+  "genres": [
+   "anime",
+   "kawaii"
+  ],
+  "highlights": "In the same building as #C-pla Abeno, so you get two big stores in one stop. Bandai's newest releases often arrive here first.",
+  "tags": [
+   "2 stores, 1 building",
+   "Online stock check"
+  ],
+  "maps_query": "ガシャポンのデパート イトーヨーカドー あべの店",
+  "address_ja": "大阪府大阪市阿倍野区阿倍野筋1-6-1 イトーヨーカドー あべの店2F",
+  "hours": "10:00–21:00",
+  "access": "Direct from Abeno Sta. Exit 2 / 2 min from Tennoji Sta. Exit 12"
+ },
+ {
+  "id": "tempozan-gachamori",
+  "city": "Osaka",
+  "district": "Osaka Bay / Tempozan",
+  "name_en": "Gachagacha no Mori Tempozan Marketplace",
+  "name_ja": "ガチャガチャの森 天保山マーケットプレース店",
+  "machines": 650,
+  "machines_note": "About 650 machines",
+  "location": "Tempozan Marketplace 3F, next to Kaiyukan",
+  "genres": [
+   "animals",
+   "miniature"
+  ],
+  "highlights": "A maze-like layout sorted by genre. Sea-creature capsules are a hit thanks to the Kaiyukan aquarium next door.",
+  "tags": [
+   "Near Kaiyukan",
+   "Cruise port"
+  ],
+  "maps_query": "ガチャガチャの森 天保山マーケットプレース店",
+  "address_ja": "大阪府大阪市港区海岸通1-1-10 天保山マーケットプレース3F",
+  "hours": "Weekdays 11:00–20:00, weekends & holidays 10:30–20:00",
+  "access": "5 min from Osakako Sta."
+ },
+ {
+  "id": "kyoto-edion-gashapon",
+  "city": "Kyoto",
+  "district": "Shijo-Kawaramachi",
+  "name_en": "Gashapon Department Store EDION Kyoto Shijo-Kawaramachi",
+  "name_ja": "ガシャポンのデパート エディオン京都四条河原町店",
+  "machines": 800,
+  "machines_note": "About 800 machines",
+  "location": "EDION B1, direct from Hankyu Kyoto-kawaramachi Exit 2",
+  "genres": [
+   "anime",
+   "kawaii",
+   "japanese"
+  ],
+  "highlights": "Opened in July 2024 at Kyoto's main shopping crossroads, with direct station access that keeps you dry on rainy days. A favorite with overseas visitors.",
+  "tags": [
+   "Station direct",
+   "Bandai official"
+  ],
+  "maps_query": "ガシャポンのデパート エディオン京都四条河原町店",
+  "address_ja": "京都府京都市下京区四条通河原町東入真町68 エディオン京都四条河原町店B1F",
+  "hours": "Weekdays 10:30–21:00, weekends & holidays 10:00–21:00",
+  "access": "Direct from Hankyu Kyoto-kawaramachi Sta. Exit 2"
+ },
+ {
+  "id": "kyoto-cpla-teramachi",
+  "city": "Kyoto",
+  "district": "Teramachi / Shinkyogoku",
+  "name_en": "#C-pla Kyoto Teramachi Kyogoku",
+  "name_ja": "#C-pla 京都寺町京極店",
+  "machines": 843,
+  "machines_note": "843 machines, ~800 product lines",
+  "location": "Between Shinkyogoku and Teramachi arcades",
+  "genres": [
+   "japanese",
+   "kawaii",
+   "miniature"
+  ],
+  "highlights": "About 800 product lines tucked between Kyoto's two covered shopping arcades. Easy to combine with a stroll through Nishiki Market.",
+  "tags": [
+   "Near Nishiki Market",
+   "Kyoto souvenirs"
+  ],
+  "maps_query": "#C-pla 京都寺町京極店",
+  "hours": "10:00–22:00",
+  "access": "Between Shinkyogoku & Teramachi arcades, near Kyoto-kawaramachi Sta.",
+  "address_ja": null
+ },
+ {
+  "id": "narita-t2",
+  "city": "Airport",
+  "district": "Narita (NRT)",
+  "name_en": "Narita Airport Capsule Toy Corners (T1 & T2)",
+  "name_ja": "成田空港 ガチャコーナー（第1・第2ターミナル）",
+  "machines": 171,
+  "machines_note": "171 machines at T2 (as reported), plus a big corner on T1 5F",
+  "location": "T1: 5F shopping area / T2: B1 by the Keisei & JR gates",
+  "genres": [
+   "japanese",
+   "anime"
+  ],
+  "highlights": "Takara Tomy Arts opened its 'JAPANESE CAPSULE TOY GACHA' corner here in 2016 so visitors could turn leftover coins into toys. T1 and T2 each carry 100+ designs, and T3 (LCC) has a smaller set.",
+  "tags": [
+   "Use leftover coins",
+   "Before security",
+   "All terminals"
+  ],
+  "maps_query": "成田空港 ガチャ",
+  "access": "T2 corner is on your way from the train gates to departures",
+  "address_ja": null,
+  "hours": null
+ },
+ {
+  "id": "haneda-airport",
+  "city": "Airport",
+  "district": "Haneda (HND)",
+  "name_en": "Gacha World — Haneda Airport Terminal 3",
+  "name_ja": "ガチャワールド 羽田空港第3ターミナル",
+  "machines": 500,
+  "machines_note": "About 500 machines (airport official listing)",
+  "location": "T3 5F, TOKYO POPTOWN (before security)",
+  "genres": [
+   "japanese",
+   "anime"
+  ],
+  "highlights": "A Japanese-style capsule toy shop run by Penny, the first company in Japan to sell capsule toys. Expect around 500 machines of souvenirs, stationery and toys. There are smaller gacha corners in the T3 Keikyu station (3F) and on T2 2F.",
+  "tags": [
+   "Before security",
+   "Japanese 'wa' design",
+   "Use leftover coins"
+  ],
+  "maps_query": "ガチャワールド 羽田空港",
+  "address_ja": "東京都大田区羽田空港2-6-5 羽田空港第3ターミナル5F TOKYO POPTOWN",
+  "hours": "10:00–21:00",
+  "access": "T3 5F, before the security check"
+ },
+ {
+  "id": "kix-airport",
+  "city": "Airport",
+  "district": "Kansai (KIX)",
+  "name_en": "Kansai Airport Capsule Toy Zones (T1 & T2)",
+  "name_ja": "関西国際空港 ガチャコーナー",
+  "machines": 263,
+  "machines_note": "About 263 machines across T1 & T2 (2017 launch figures)",
+  "location": "T1 + T2: departure lobby by security (96) and airside gate area (22)",
+  "genres": [
+   "japanese",
+   "anime"
+  ],
+  "highlights": "Gacha corners in both terminals. T2 even has machines past passport control, so you can spend your last coins at the gate. These airport corners sell 3–5x more than ordinary spots.",
+  "tags": [
+   "Airside machines (T2)",
+   "Use leftover coins",
+   "Both terminals"
+  ],
+  "maps_query": "関西国際空港 ガチャ",
+  "access": "T2 corners: departure lobby & post-security waiting area",
+  "address_ja": null,
+  "hours": null
+ }
+]
