@@ -9,7 +9,7 @@ window.CONFIG = {
 
   AFFILIATE: {
     // Klook: added as ?aid= to every klook.com link
-    KLOOK_AID: "YOUR_KLOOK_AID",
+    KLOOK_AID: "145487",
     // Viator: added as ?pid=&mcid=&medium=link to every viator.com link
     VIATOR_PID: "YOUR_VIATOR_PID",
     VIATOR_MCID: "YOUR_VIATOR_MCID",
