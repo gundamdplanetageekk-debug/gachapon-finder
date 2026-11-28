@@ -13,6 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "public"
 SPOTS = json.loads((ROOT / "data/spots.json").read_text(encoding="utf-8"))
+_rel = ROOT / "data/releases.json"
+RELEASES = json.loads(_rel.read_text(encoding="utf-8"))["items"] if _rel.exists() else []
 
 
 def load_config():
@@ -149,7 +151,7 @@ def footer():
 <footer>
   <div class="wrap">
     <h3>Browse by area</h3>
-    <div class="area-links">{''.join(f'<a class="chip" href="/{c["slug"]}/">{c["emoji"]} {e(c["name"])}</a>' for c in CITY.values())}</div>
+    <div class="area-links">{''.join(f'<a class="chip" href="/{c["slug"]}/">{c["emoji"]} {e(c["name"])}</a>' for c in CITY.values())}<a class="chip" href="/new-releases/">🆕 New releases</a></div>
     <h3>More Japan travel tools</h3>
     <div class="promo" id="promo"></div>
     <div class="fine">
@@ -370,6 +372,7 @@ def index_page():
       <li>Missed one? Secondhand shops in Akihabara and Nipponbashi often sell single pieces.</li></ul></div></details>
   </section>
 
+{releases_teaser()}
   <section class="guide" aria-labelledby="allTitle">
     <h2 class="sec-title" id="allTitle">All store guides</h2>
     <ul class="prose">{all_links}</ul>
@@ -384,8 +387,111 @@ def index_page():
     write("/index.html", body)
 
 
+
+# ---------------------------------------------------------------- new releases (from gacha-navi)
+def release_months():
+    return sorted({r["release"] for r in RELEASES if r.get("release")}, reverse=True)
+
+
+def month_name(ym):
+    import datetime as _dt
+    try:
+        return _dt.date(int(ym[:4]), int(ym[5:7]), 1).strftime("%B %Y")
+    except Exception:
+        return ym
+
+
+def where_to_find(r):
+    if r["maker"] == "Bandai":
+        ids = ["ikebukuro-gashapon-dept", "akiba-gashapon-dept", "umeda-hepfive", "kyoto-edion-gashapon"]
+        lead = "Bandai's newest releases often arrive first at Gashapon Department Stores:"
+    else:
+        ids = ["shibuya-cpla", "ikebukuro-gachamori", "umeda-gachamori", "kyoto-cpla-teramachi"]
+        lead = "Your best bet is a big multi-brand store:"
+    by_id = {x["id"]: x for x in SPOTS}
+    links = ", ".join(f'<a href="/spots/{i}/">{e(by_id[i]["name_en"])}</a>' for i in ids if i in by_id)
+    return f"{lead} {links}."
+
+
+def release_card(r):
+    meta = [e(r["maker"]), e(r["genre"])]
+    if r.get("price"): meta.append(f'¥{r["price"]} per spin')
+    if r.get("kinds"): meta.append(f'{r["kinds"]} designs')
+    lineup = f'<p class="meter-note">Lineup: {e(", ".join(r["lineup"]))}</p>' if r.get("lineup") else ""
+    src = (f' <a href="{e(r["source_url"])}" target="_blank" rel="nofollow noopener" style="color:var(--muted)">Source (Japanese)</a>'
+           if r.get("source_url") else "")
+    return f"""
+    <article class="card" id="{e(r["id"])}"><div class="card-body">
+      <span class="badge b-Tokyo">🆕 {e(r["release_label"])}</span>
+      <h2>{e(r["name"])}</h2>
+      <p class="ja" lang="ja">{e(r["name_ja"])}</p>
+      <p class="meter-note" style="margin-top:6px">{" · ".join(meta)}</p>
+      <p class="desc">{e(r["description"])}</p>
+      {lineup}
+      <p class="meter-note">📍 {where_to_find(r)}{src}</p>
+    </div></article>"""
+
+
+def releases_teaser():
+    if not RELEASES:
+        return ""
+    top = RELEASES[:4]
+    items = "".join(f'<a href="/new-releases/#{e(r["id"])}"><span><b>{e(r["name"])}</b><small>{e(r["maker"])} · {e(r["release_label"])}</small></span>'
+                    f'<span class="n">{"¥" + str(r["price"]) if r.get("price") else "NEW"}</span></a>' for r in top)
+    return f"""
+  <section class="guide" aria-labelledby="newTitle">
+    <h2 class="sec-title" id="newTitle">🆕 New gachapon releases</h2>
+    <p class="sec-sub">What's landing in the machines soon. Updated daily.</p>
+    <div class="related">{items}</div>
+    <p><a class="detail-link" style="margin-left:0" href="/new-releases/">See all new releases →</a></p>
+  </section>"""
+
+
+def releases_pages():
+    if not RELEASES:
+        return
+    months = release_months()
+    month_nav = '<div class="area-links">' + "".join(
+        f'<a class="chip" href="/new-releases/{m}/">{e(month_name(m))}</a>' for m in months) + "</div>"
+    tip = ('<div class="phrase"><b>How to use this list</b>Capsule toys sell out fast, and each store stocks different series. '
+           'Screenshot the Japanese name and show it to staff, or check the stores below.</div>')
+
+    def page(path, title, desc, h1, lead, items, crumbs):
+        ld = [{"@context": "https://schema.org", "@type": "ItemList", "name": h1, "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": r["name"]} for i, r in enumerate(items)]}]
+        body = f"""{head(title, desc, path, ld)}
+{hero(e(h1), e(lead))}
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb">{crumbs}</nav>
+  <div data-ad="header"></div>
+  {month_nav}
+  {tip}
+  <div class="list">{"".join(release_card(r) for r in items)}</div>
+  <div class="cta-box">{cta_block("Tokyo")}</div>
+  <p class="updated-note">Release info comes from manufacturers' announcements via <a href="https://gacha-navi.pages.dev/">Gacha Navi</a> and is refreshed daily. Dates and prices can change.</p>
+  <div data-ad="footer"></div>
+</main>
+{footer()}
+</body>
+</html>"""
+        write(path + "index.html", body)
+
+    page("/new-releases/", f"New Gachapon Releases in Japan (Updated Daily) | {NAME}",
+         f"The newest capsule toys hitting Japan's gachapon machines: {len(RELEASES)} upcoming and recent releases with prices, lineups and where to find them.",
+         "New gachapon releases in Japan", "The newest capsule toys from Bandai, Takara Tomy A.R.T.S, Kenelephant and more, translated into English and updated daily.",
+         RELEASES, '<a href="/">Home</a> › New releases')
+    for m in months:
+        items = [r for r in RELEASES if r["release"] == m]
+        mn = month_name(m)
+        page(f"/new-releases/{m}/", f"New Gachapon in {mn}: {len(items)} Capsule Toy Releases | {NAME}",
+             f"Every new gachapon (capsule toy) release for {mn} in Japan, with prices, lineups and where to find them.",
+             f"New gachapon in {mn}", f"{len(items)} capsule toy releases for {mn}, with prices, lineups and the stores most likely to have them.",
+             items, f'<a href="/">Home</a> › <a href="/new-releases/">New releases</a> › {e(mn)}')
+
+
 def extras():
-    urls = ["/"] + [f'/{c["slug"]}/' for c in CITY.values()] + [f'/spots/{s["id"]}/' for s in SPOTS]
+    urls = (["/"] + [f'/{c["slug"]}/' for c in CITY.values()] + [f'/spots/{s["id"]}/' for s in SPOTS]
+            + (["/new-releases/"] + [f"/new-releases/{m}/" for m in release_months()] if RELEASES else []))
     write("/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{e(SITE + u)}</loc><lastmod>{e(UPDATED)}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     write("/robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
@@ -398,6 +504,8 @@ def extras():
 
 if __name__ == "__main__":
     shutil.rmtree(OUT / "spots", ignore_errors=True)
+    shutil.rmtree(OUT / "new-releases", ignore_errors=True)
+    releases_pages()
     for s in SPOTS:
         spot_page(s)
     for k in CITY:
