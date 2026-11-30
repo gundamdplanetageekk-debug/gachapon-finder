@@ -8,6 +8,7 @@ Generates:        index.html, spots/<id>/index.html, tokyo|osaka|kyoto|airports/
 Run:  python3 build.py        (needs Node.js only to read config.js; falls back to defaults)
 """
 import json, html, os, re, shutil, subprocess, urllib.parse
+from guides import GUIDES, SOURCES as GUIDE_SOURCES
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -164,7 +165,7 @@ def footer():
 <footer>
   <div class="wrap">
     <h3>Browse by area</h3>
-    <div class="area-links">{''.join(f'<a class="chip" href="/{c["slug"]}/">{c["emoji"]} {e(c["name"])}</a>' for c in CITY.values())}<a class="chip" href="/new-releases/">🆕 New releases</a></div>
+    <div class="area-links">{''.join(f'<a class="chip" href="/{c["slug"]}/">{c["emoji"]} {e(c["name"])}</a>' for c in CITY.values())}<a class="chip" href="/new-releases/">🆕 New releases</a><a class="chip" href="/guides/">📖 Gachapon guides</a></div>
     <h3>More Japan travel tools</h3>
     <div class="promo" id="promo"></div>
     <div class="fine">
@@ -282,6 +283,7 @@ def spot_page(s):
   </article>
   {related_links(near[:4])}
   <p><a class="detail-link" style="margin-left:0" href="/{city["slug"]}/">See all {e(city["name"])} stores →</a></p>
+  {guides_box(SPOT_GUIDES)}
   <p class="updated-note">Last checked {e(UPDATED)}. Machine counts and hours change. Confirm with the store before a special trip.</p>
   <div data-ad="footer"></div>
 </main>
@@ -317,6 +319,7 @@ def area_page(key):
   <div class="cta-box">{cta_block(key)}</div>
   <div class="list">{rows}</div>
   <p style="margin-top:20px"><a class="btn-reset" style="text-decoration:none" href="/?area={e(key)}">Search & filter all stores →</a></p>
+  {guides_box(SPOT_GUIDES)}
   <div data-ad="footer"></div>
 </main>
 {footer()}
@@ -383,6 +386,12 @@ def index_page():
       <li>Weekday mornings mean fuller machines and shorter lines.</li>
       <li>Want a specific design? Ask staff whether a machine was restocked recently. Fuller machines don't change your odds, but they mean more of the set is still inside.</li>
       <li>Missed one? Secondhand shops in Akihabara and Nipponbashi often sell single pieces.</li></ul></div></details>
+    <p style="margin-top:14px"><a class="detail-link" style="margin-left:0" href="/guides/">Read the full gachapon guides →</a></p>
+  </section>
+  <section class="guide" aria-labelledby="guidesTitle">
+    <h2 class="sec-title" id="guidesTitle">Gachapon guides</h2>
+    <p class="sec-sub">Everything first-timers ask, answered properly.</p>
+    {guide_links([g["slug"] for g in GUIDES])}
   </section>
 
 {releases_teaser()}
@@ -502,8 +511,110 @@ def releases_pages():
              items, f'<a href="/">Home</a> › <a href="/new-releases/">New releases</a> › {e(mn)}')
 
 
+# ---------------------------------------------------------------- evergreen guides (guides.py)
+GUIDE_BY = {g["slug"]: g for g in GUIDES}
+SPOT_BY = {s["id"]: s for s in SPOTS}
+SPOT_GUIDES = ["how-to-use-gachapon", "gachapon-prices", "cashless-gachapon", "secret-rare-gachapon"]
+
+
+def guide_links(slugs):
+    return '<div class="related">' + "".join(
+        f'<a href="/guides/{g["slug"]}/"><span><b>{e(g["emoji"])} {e(g["h1"][0].upper() + g["h1"][1:])}</b><small>{e(g["lead"])}</small></span>'
+        f'<span class="n">→</span></a>' for g in (GUIDE_BY[x] for x in slugs)) + "</div>"
+
+
+def guides_box(slugs):
+    return f'<section class="prose"><h2>Gachapon guides</h2></section>{guide_links(slugs)}<p><a class="detail-link" style="margin-left:0" href="/guides/">All guides →</a></p>'
+
+
+def expand_links(body):
+    def rep(m):
+        kind, key = m.group(1), m.group(2)
+        if kind == "spot":
+            sp = SPOT_BY[key]  # KeyError = typo in guides.py, fail the build loudly
+            return f'<a href="/spots/{e(key)}/">{e(sp["name_en"])}</a>'
+        if kind == "guide":
+            return f'<a href="/guides/{e(key)}/">{e(GUIDE_BY[key]["h1"][0].upper() + GUIDE_BY[key]["h1"][1:])}</a>'
+        if kind == "area":
+            c = next(c for c in CITY.values() if c["slug"] == key)
+            return f'<a href="/{e(key)}/">{e(c["title"].replace("Best ", "the best ").replace("Gachapon at", "gachapon at"))}</a>'
+        raise KeyError(m.group(0))
+    body = body.replace("{newreleases}", '<a href="/new-releases/">new releases page</a>')
+    return re.sub(r"\{(spot|guide|area):([a-z0-9-]+)\}", rep, body)
+
+
+def guide_page(g):
+    path = f'/guides/{g["slug"]}/'
+    title = f'{g["title"]} | {NAME}'
+    crumbs_ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "Guides", "item": SITE + "/guides/"},
+        {"@type": "ListItem", "position": 3, "name": g["h1"], "item": SITE + path}]}
+    ld = [{"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["desc"],
+           "mainEntityOfPage": SITE + path, "dateModified": UPDATED, "inLanguage": "en",
+           "author": {"@type": "Organization", "name": NAME}, "publisher": {"@type": "Organization", "name": NAME}},
+          crumbs_ld,
+          {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+              {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in g["faq"]]}]
+    h1 = g["h1"][0].upper() + g["h1"][1:]
+    body = f"""{head(title, g["desc"], path, ld)}
+{hero(f'{e(g["emoji"])} {e(h1)}', e(g["lead"]))}
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/guides/">Guides</a> › {e(h1)}</nav>
+  <div data-ad="header"></div>
+  <article class="prose guide-article">
+    {expand_links(g["body"])}
+    <h2>FAQ</h2>
+    {"".join(f"<details><summary>{e(q)}</summary><div class='guide-body'><p>{e(a)}</p></div></details>" for q, a in g["faq"])}
+  </article>
+  <div class="cta-box">{cta_block("Tokyo")}</div>
+  <section class="prose"><h2>Keep reading</h2></section>
+  {guide_links(g["related"])}
+  <section class="prose"><h2>Find a store</h2></section>
+  <div class="area-links">{''.join(f'<a class="chip" href="/{c["slug"]}/">{c["emoji"]} {e(c["name"])}</a>' for c in CITY.values())}</div>
+  <p class="updated-note">Last checked {e(UPDATED)}. Prices, payment options and store details change; confirm on site.
+  Background sources: {", ".join(f'<a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a>' for t, u in GUIDE_SOURCES)}.</p>
+  <div data-ad="footer"></div>
+</main>
+{footer()}
+</body>
+</html>"""
+    write(path + "index.html", body)
+
+
+def guides_hub():
+    path = "/guides/"
+    title = f"Gachapon Guides for Travelers: How It Works, Prices, Tips | {NAME}"
+    desc = "Everything first-time visitors ask about Japan's capsule toys: how gachapon machines work, prices, cashless payment, secret items, store chains, souvenirs and etiquette."
+    ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Gachapon guides", "url": SITE + path, "description": desc,
+           "hasPart": [{"@type": "Article", "headline": g["title"], "url": f'{SITE}/guides/{g["slug"]}/'} for g in GUIDES]}]
+    body = f"""{head(title, desc, path, ld)}
+{hero("📖 Gachapon guides for travelers", "How the machines work, what they cost, how to pay without coins, and how to hunt secret items.")}
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Guides</nav>
+  <div data-ad="header"></div>
+  {guide_links([g["slug"] for g in GUIDES])}
+  <section class="prose"><h2>Ready to spin?</h2><p>Find the biggest capsule toy stores near you:</p></section>
+  <div class="area-links">{''.join(f'<a class="chip" href="/{c["slug"]}/">{c["emoji"]} {e(c["name"])}</a>' for c in CITY.values())}</div>
+  <div data-ad="footer"></div>
+</main>
+{footer()}
+</body>
+</html>"""
+    write(path + "index.html", body)
+
+
+def guides_pages():
+    for g in GUIDES:
+        for r in g["related"]:
+            assert r in GUIDE_BY, r
+        guide_page(g)
+    guides_hub()
+
+
 def extras():
     urls = (["/"] + [f'/{c["slug"]}/' for c in CITY.values()] + [f'/spots/{s["id"]}/' for s in SPOTS]
+            + ["/guides/"] + [f'/guides/{g["slug"]}/' for g in GUIDES]
             + (["/new-releases/"] + [f"/new-releases/{m}/" for m in release_months()] if RELEASES else []))
     write("/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{e(SITE + u)}</loc><lastmod>{e(UPDATED)}</lastmod></url>\n" for u in urls) + "</urlset>\n")
@@ -518,6 +629,8 @@ def extras():
 if __name__ == "__main__":
     shutil.rmtree(OUT / "spots", ignore_errors=True)
     shutil.rmtree(OUT / "new-releases", ignore_errors=True)
+    shutil.rmtree(OUT / "guides", ignore_errors=True)
+    guides_pages()
     releases_pages()
     for s in SPOTS:
         spot_page(s)

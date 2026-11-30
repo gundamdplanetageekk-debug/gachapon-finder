@@ -156,3 +156,5 @@
   .area-links{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 20px}
   .area-links a{text-decoration:none}
   .updated-note{font-size:12.5px;color:var(--muted)}
+  .guide-article h2{margin-top:26px}
+  .guide-article .phrase{margin:12px 0}
