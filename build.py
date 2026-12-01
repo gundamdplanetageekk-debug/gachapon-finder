@@ -122,7 +122,8 @@ def cta_block(s_or_city):
     return f'<div class="cta-row"><div class="cta-head">Plan your visit</div>{first}<div class="cta-grid">{second}{m}</div></div>'
 
 
-HEAD_COMMON = """<meta charset="UTF-8">
+HEAD_COMMON = """<meta name="google-site-verification" content="b9c7XRA2JWBz0IXNcKzrsfeB9pHUiMDdmmQXeKGnfag" />
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FF4D6D">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%23FF4D6D'/><path d='M6 50h88a44 44 0 0 1-88 0z' fill='%23FFF'/><circle cx='50' cy='50' r='10' fill='%231B1B3A'/></svg>">
