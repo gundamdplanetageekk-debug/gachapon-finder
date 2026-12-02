@@ -7,6 +7,8 @@ window.CONFIG = {
   SITE_URL: "https://gacha.japantravellabs.com",   // your live domain (no trailing slash)
   LAST_UPDATED: "2026-12-02",
 
+  // Awin: status only. Do NOT add Awin links (or placeholders) until the owner confirms approval.
+  AWIN: { PUBLISHER_ID: "3174650", STATUS: "pending", TRIP_COM: "pending" },
   AFFILIATE: {
     // Klook: every klook.com link is wrapped in affiliate.klook.com/redirect?aid=...
     KLOOK_AID: "145487",
