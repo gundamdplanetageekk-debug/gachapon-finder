@@ -131,6 +131,7 @@ def cta_block(s_or_city):
 
 
 HEAD_COMMON = """<meta name="google-site-verification" content="b9c7XRA2JWBz0IXNcKzrsfeB9pHUiMDdmmQXeKGnfag" />
+<meta name="google-site-verification" content="GGKspQc_b-qxuitV6atRbqbr2g6L4U82djkk15HHZes" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FF4D6D">
