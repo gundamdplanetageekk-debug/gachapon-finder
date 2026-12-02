@@ -31,6 +31,8 @@
   .filter-label{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:12px 0 8px}
   .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .chips::-webkit-scrollbar{display:none}
+  /* PC/tablet: wrap all chips so nothing needs horizontal scrolling */
+  @media(min-width:720px){.chips{flex-wrap:wrap;overflow-x:visible;padding-bottom:0}}
   .chip{flex:0 0 auto;font:inherit;font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:.15s}
   .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
   .chip:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
