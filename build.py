@@ -582,7 +582,7 @@ def event_badge(stt):
 
 
 def event_card(stt, ev):
-    price = "Free" if ev.get("free") else "Paid"
+    price = ev.get("price_short") or ("Free entry" if ev.get("free") else "Paid")
     return f"""
     <article class="card" id="{e(ev["id"])}"><div class="card-body">
       {event_badge(stt)} <span class="badge b-{e(ev["city"])}">{e(ev["city"])}</span>
