@@ -72,6 +72,12 @@ GENRE_TEXT = {
 }
 
 
+def nice_date(d):
+    import datetime
+    try: return datetime.date.fromisoformat(d).strftime("%b %-d, %Y")
+    except Exception: return d or ""
+
+
 def maps_url(q):
     return "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(q)
 
@@ -246,12 +252,20 @@ def spot_page(s):
     facts.append(("Hours", e(s["hours"] or "Check before visiting")))
     if s["access"]: facts.append(("Access", e(s["access"])))
     facts.append(("Genres", ", ".join(e(GENRE_LABEL[g]) for g in s["genres"])))
+    facts.append(("Verified", f'✅ Confirmed open as of {e(nice_date(s["verified"]))}' if s.get("verified") else "⚠️ Not re-confirmed in 2026"))
+    status_box = (f'<div class="status-note" role="note"><strong>Heads-up:</strong> {e(s["status_note"])}</div>' if s.get("status_note") else "")
+    srcs = s.get("sources") or []
+    sources_html = ("<h2>Sources</h2><p>Details on this page were checked against these public sources"
+                    + (f' on {e(nice_date(s["verified"]))}' if s.get("verified") else "") + ":</p><ul class=\"src-list\">"
+                    + "".join(f'<li><a href="{e(u)}" target="_blank" rel="noopener nofollow">{e(urllib.parse.urlparse(u).netloc.removeprefix("www."))}</a></li>' for u in srcs)
+                    + "</ul>") if srcs else ""
 
     body = f"""{head(title, desc, path, ld)}
 {hero(e(s["name_en"]), f'<span lang="ja">{e(s["name_ja"])}</span> · {e(place)}')}
 <main class="wrap" data-city="{e(s["city"])}">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/{city["slug"]}/">{e(city["name"])}</a> › {e(s["name_en"])}</nav>
   <div data-ad="header"></div>
+  {status_box}
   <div class="facts"><dl>{"".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts)}</dl></div>
   <a class="map-btn" href="{e(maps_url(s["maps_query"]))}" target="_blank" rel="noopener" data-cta="maps" data-spot="{e(s["id"])}">🗺️ Get directions in Google Maps</a>
 
@@ -280,12 +294,14 @@ def spot_page(s):
     <h2>FAQ</h2>
     {"".join(f"<details><summary>{e(q)}</summary><div class='guide-body'><p>{e(a)}</p></div></details>" for q, a in faq)}
 
+    {sources_html}
+
     <h2>More gachapon {"at Japan's airports" if s["city"] == "Airport" else "in " + e(s["city"])}</h2>
   </article>
   {related_links(near[:4])}
   <p><a class="detail-link" style="margin-left:0" href="/{city["slug"]}/">See all {e(city["name"])} stores →</a></p>
   {guides_box(SPOT_GUIDES)}
-  <p class="updated-note">Last checked {e(UPDATED)}. Machine counts and hours change. Confirm with the store before a special trip.</p>
+  <p class="updated-note">Last checked {e(s.get("verified") or UPDATED)}. Machine counts and hours change. Confirm with the store before a special trip.</p>
   <div data-ad="footer"></div>
 </main>
 {footer()}
@@ -403,7 +419,7 @@ def index_page():
   <div data-ad="footer"></div>
 </main>
 {footer()}
-<script type="application/json" id="spots-data">{json.dumps(SPOTS, ensure_ascii=False).replace("</", "<\\/")}</script>
+<script type="application/json" id="spots-data">{json.dumps([{k: v for k, v in x.items() if k not in ("sources", "status_note")} for x in SPOTS], ensure_ascii=False).replace("</", "<\\/")}</script>
 <script src="/assets/app.js"></script>
 </body>
 </html>"""

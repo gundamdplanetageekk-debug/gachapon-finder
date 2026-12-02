@@ -5,7 +5,7 @@
 window.CONFIG = {
   SITE_NAME: "Gachapon Spot & Rare Item Finder",
   SITE_URL: "https://gacha.japantravellabs.com",   // your live domain (no trailing slash)
-  LAST_UPDATED: "2026-11-27",
+  LAST_UPDATED: "2026-12-02",
 
   AFFILIATE: {
     // Klook: every klook.com link is wrapped in affiliate.klook.com/redirect?aid=...

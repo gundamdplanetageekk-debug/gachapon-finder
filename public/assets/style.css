@@ -158,3 +158,5 @@
   .updated-note{font-size:12.5px;color:var(--muted)}
   .guide-article h2{margin-top:26px}
   .guide-article .phrase{margin:12px 0}
+  .status-note{background:#fff7e6;border:1px solid #f0c36d;border-radius:var(--radius);padding:12px 16px;margin:18px 0;font-size:14.5px;color:#5a4000}
+  .src-list{font-size:13.5px;word-break:break-all}

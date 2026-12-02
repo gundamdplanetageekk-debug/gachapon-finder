@@ -257,7 +257,7 @@ GUIDES = [
 """,
         "faq": [
             ("Who makes gachapon?", "Bandai and Takara Tomy Arts are the two biggest makers. Kitan Club and dozens of smaller companies make many of the quirkier adult-oriented series."),
-            ("What is the biggest gachapon store in Japan?", "The Gashapon Department Store in Ikebukuro, Tokyo, with about 3,000 machines, is certified by Guinness as the world's largest."),
+            ("What is the biggest gachapon store in Japan?", "The Gashapon Department Store in Ikebukuro, Tokyo, has over 3,000 machines (about 3,220 per its official page in 2026) and was certified by Guinness as the world's largest in 2021."),
             ("What is #C-pla?", "#C-pla is a large Japanese chain of capsule toy stores that stocks many makers. Its flagship is in Shibuya."),
         ],
         "related": ["what-is-gachapon", "japan-souvenir-gachapon", "secret-rare-gachapon"],
