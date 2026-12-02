@@ -1,6 +1,6 @@
 {
- "source_updated_at": "2026-12-01T04:15:10+09:00",
- "count": 30,
+ "source_updated_at": "2026-12-02T07:52:28+09:00",
+ "count": 35,
  "items": [
   {
    "id": "bandai-shiromofu-neko",
@@ -53,6 +53,38 @@
    "lineup": [],
    "description": "A new brand collabs capsule toy from Kenelephant, out January 2027.",
    "source_url": "https://www.inside-games.jp/release/prtimes/20260925/309232.html",
+   "translated": false
+  },
+  {
+   "id": "kenele-jurassicnas-nuimirror",
+   "name": "ジュラシックナス ぬいミラー フィギュアコレクション",
+   "name_ja": "ジュラシックナス ぬいミラー フィギュアコレクション",
+   "maker": "Kenelephant",
+   "maker_ja": "ケンエレファント",
+   "genre": "Art & Creators",
+   "release": "2027-01",
+   "release_label": "January 2027",
+   "price": null,
+   "kinds": null,
+   "lineup": [],
+   "description": "A new art & creators capsule toy from Kenelephant, out January 2027.",
+   "source_url": "https://prtimes.jp/main/html/rd/p/000000142.000166988.html",
+   "translated": false
+  },
+  {
+   "id": "kenele-goodsleep-figure",
+   "name": "グッドスリープ フィギュアコレクション",
+   "name_ja": "グッドスリープ フィギュアコレクション",
+   "maker": "Kenelephant",
+   "maker_ja": "ケンエレファント",
+   "genre": "Art & Creators",
+   "release": "2027-01",
+   "release_label": "January 2027",
+   "price": null,
+   "kinds": null,
+   "lineup": [],
+   "description": "A new art & creators capsule toy from Kenelephant, out January 2027.",
+   "source_url": "https://prtimes.jp/main/html/rd/p/000000142.000166988.html",
    "translated": false
   },
   {
@@ -129,6 +161,28 @@
    "translated": false
   },
   {
+   "id": "bandai-kimetsu-machibouke-akaza-02",
+   "name": "鬼滅の刃 まちぼうけ『劇場版「鬼滅の刃」無限城編 第一章 猗窩座再来』02",
+   "name_ja": "鬼滅の刃 まちぼうけ『劇場版「鬼滅の刃」無限城編 第一章 猗窩座再来』02",
+   "maker": "Bandai",
+   "maker_ja": "バンダイ",
+   "genre": "Anime & Characters",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 500,
+   "kinds": 5,
+   "lineup": [
+    "我妻善逸",
+    "胡蝶しのぶ",
+    "胡蝶カナエ",
+    "童磨",
+    "獪岳"
+   ],
+   "description": "A new anime & characters capsule toy from Bandai with 5 designs to collect, out December 2026. ¥500 per spin.",
+   "source_url": "https://www.inside-games.jp/article/2026/09/02/187159.html",
+   "translated": false
+  },
+  {
    "id": "auto-b0d2bdd25c",
    "name": "肩ズンFig. トイ・ストーリー5 Part2",
    "name_ja": "肩ズンFig. トイ・ストーリー5 Part2",
@@ -158,6 +212,38 @@
    "lineup": [],
    "description": "A new その他 capsule toy from その他メーカー with 4 designs to collect, out December 2026.",
    "source_url": null,
+   "translated": false
+  },
+  {
+   "id": "bandai-keroro-chibikero-punipuni",
+   "name": "ケロロ軍曹 ちびケロぷにぷにし隊であります",
+   "name_ja": "ケロロ軍曹 ちびケロぷにぷにし隊であります",
+   "maker": "Bandai",
+   "maker_ja": "バンダイ",
+   "genre": "Anime & Characters",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 400,
+   "kinds": null,
+   "lineup": [],
+   "description": "A new anime & characters capsule toy from Bandai, out December 2026. ¥400 per spin.",
+   "source_url": "https://www.toy-people.com/jp/release-date/202612",
+   "translated": false
+  },
+  {
+   "id": "bandai-keion-mejirushi-accessory",
+   "name": "けいおん! めじるしアクセサリー",
+   "name_ja": "けいおん! めじるしアクセサリー",
+   "maker": "Bandai",
+   "maker_ja": "バンダイ",
+   "genre": "Anime & Characters",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 400,
+   "kinds": null,
+   "lineup": [],
+   "description": "A new anime & characters capsule toy from Bandai, out December 2026. ¥400 per spin.",
+   "source_url": "https://www.toy-people.com/jp/release-date/202612",
    "translated": false
   },
   {
