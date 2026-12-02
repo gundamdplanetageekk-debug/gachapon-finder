@@ -61,7 +61,7 @@ window.CONFIG = {
   ANALYTICS: { GA4_ID: "" },                      // e.g. "G-XXXXXXXXXX" (tracks CTA clicks)
 
   CROSS_PROMO_LINKS: [
-    { emoji: "🎿", title: "Hakuba Snow Compass", desc: "Snow, resorts and rentals in Hakuba, Japan Alps", url: "https://hakuba-snow-compass.pages.dev/" },
+    { emoji: "🎿", title: "Hakuba Snow Compass", desc: "Snow, resorts and rentals in Hakuba, Japan Alps", url: "https://hakubacompass.com/" },
     { emoji: "🆕", title: "Gacha Navi (Japanese)", desc: "The latest new capsule toy releases, updated in Japanese", url: "https://gacha-navi.pages.dev/" }
     ,{ emoji: "♨️", title: "Inked Onsen", desc: "Tattoo-friendly hot springs in Japan", url: "https://onsen.japantravellabs.com/" }
     ,{ emoji: "🛏️", title: "Tattoo-Friendly Stays", desc: "Capsule hotels and onsen stays that accept tattoos", url: "https://stays.japantravellabs.com/?ref=gachapon" }
