@@ -1,9 +1,12 @@
 {
   "name": "gachapon-finder",
+  "main": "worker.js",
   "compatibility_date": "2026-06-01",
   "workers_dev": true,
   "assets": {
     "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true,
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   }
