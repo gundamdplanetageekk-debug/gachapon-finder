@@ -141,7 +141,7 @@ HEAD_COMMON = """<meta name="google-site-verification" content="b9c7XRA2JWBz0IXN
 <script src="/config.js"></script>"""
 
 
-def head(title, desc, path, jsonld=()):
+def head(title, desc, path, jsonld=(), noindex=False):
     url = SITE + path
     ld = "".join(f'\n<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in jsonld)
     return f"""<!DOCTYPE html>
@@ -150,7 +150,7 @@ def head(title, desc, path, jsonld=()):
 {HEAD_COMMON}
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<link rel="canonical" href="{e(url)}">
+<link rel="canonical" href="{e(url)}">{'<meta name="robots" content="noindex, follow">' if noindex else ''}
 <meta property="og:type" content="website"><meta property="og:url" content="{e(url)}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:site_name" content="{e(NAME)}"><meta name="twitter:card" content="summary">{ld}
@@ -174,7 +174,7 @@ def footer():
 <footer>
   <div class="wrap">
     <h3>Browse by area</h3>
-    <div class="area-links">{''.join(f'<a class="chip" href="/{c["slug"]}/">{c["emoji"]} {e(c["name"])}</a>' for c in CITY.values())}<a class="chip" href="/new-releases/">🆕 New releases</a><a class="chip" href="/events/">🎪 Events</a><a class="chip" href="/guides/">📖 Gachapon guides</a></div>
+    <div class="area-links">{''.join(f'<a class="chip" href="/{c["slug"]}/">{c["emoji"]} {e(c["name"])}</a>' for c in CITY.values())}<a class="chip" href="/new-releases/">🆕 New releases</a><a class="chip" href="/events/">🎪 Events</a><a class="chip" href="/guides/">📖 Gachapon guides</a><a class="chip" href="/my-list/">★ My list</a></div>
     <h3>More Japan travel tools</h3>
     <div class="promo" id="promo"></div>
     <div class="fine">
@@ -184,7 +184,9 @@ def footer():
     </div>
   </div>
 </footer>
-<script src="/assets/common.js"></script>"""
+<script src="/assets/common.js"></script>
+<script src="/assets/mylist.js"></script>
+<p id="mylist-live" class="sr-only" aria-live="polite"></p>"""
 
 
 def by_size(lst):
@@ -269,7 +271,10 @@ def spot_page(s):
   <div data-ad="header"></div>
   {status_box}
   <div class="facts"><dl>{"".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts)}</dl></div>
-  <a class="map-btn" href="{e(maps_url(s["maps_query"]))}" target="_blank" rel="noopener" data-cta="maps" data-spot="{e(s["id"])}">🗺️ Get directions in Google Maps</a>
+  <div class="spot-actions">
+    <a class="map-btn" href="{e(maps_url(s["maps_query"]))}" target="_blank" rel="noopener" data-cta="maps" data-spot="{e(s["id"])}">🗺️ Get directions in Google Maps</a>
+    <button type="button" class="save-btn" data-save="{e(s["id"])}" aria-pressed="false"><span aria-hidden="true">☆</span> Save to my list</button>
+  </div>
 
   <article class="prose">
     <h2>Why visit</h2>
@@ -328,7 +333,8 @@ def area_page(key):
       <p class="ja" lang="ja">{e(s["name_ja"])}</p>
       <p class="meter-note" style="margin-top:6px">{e(s["machines_note"])}</p>
       <p class="desc">{e(s["highlights"])}</p>
-      <a class="detail-link" style="margin-left:0" href="/spots/{e(s["id"])}/">Hours, address & tips →</a>
+      <div class="spot-actions"><a class="detail-link" style="margin:0" href="/spots/{e(s["id"])}/">Hours, address & tips →</a>
+      <button type="button" class="save-btn" data-save="{e(s["id"])}" aria-pressed="false"><span aria-hidden="true">☆</span> Save to my list</button></div>
     </div></article>""" for i, s in enumerate(items))
     body = f"""{head(title, desc, path, ld)}
 {hero(f'{c["emoji"]} {e(c["title"])}', e(CITY_INTRO[key]))}
@@ -777,6 +783,27 @@ def guides_hub():
     write(path + "index.html", body)
 
 
+def mylist_page():
+    keep = ("id", "name_en", "name_ja", "city", "district", "machines", "hours", "maps_query")
+    data = json.dumps([{k: s.get(k) for k in keep} for s in SPOTS], ensure_ascii=False).replace("</", "<\\/")
+    body = f"""{head("My Gachapon List: Plan Your Capsule Toy Crawl | " + NAME,
+                 "Save the gachapon stores you want to visit in Japan, tick them off as you go, open a walking route in Google Maps and share the list.",
+                 "/my-list/", noindex=True)}
+{hero("★ My gachapon list", "Save stores you want to visit, tick them off as you go, and open a route in Google Maps.")}
+<main class="wrap" data-city="Tokyo">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › My list</nav>
+  <div id="mylist-root" class="mylist"><p>Loading your list…</p></div>
+  <noscript><p>Your list needs JavaScript turned on.</p></noscript>
+  <p class="updated-note">Your list is saved in this browser on this device only. Nothing is sent to us. Use <b>Share list</b> to move it to another phone or send it to a friend.</p>
+  <div data-ad="footer"></div>
+</main>
+{footer()}
+<script type="application/json" id="mylist-data">{data}</script>
+</body>
+</html>"""
+    write("/my-list/index.html", body)
+
+
 def guides_pages():
     for g in GUIDES:
         for r in g["related"]:
@@ -813,4 +840,5 @@ if __name__ == "__main__":
     for k in CITY:
         area_page(k)
     index_page()
+    mylist_page()
     print(f"Built {extras()} pages for {SITE}")

@@ -70,7 +70,8 @@
         <p class="desc">${esc(s.highlights)}</p>
         <div class="tags">${tags}</div>
         <a class="map-btn" href="${esc(GF.mapsUrl(s.maps_query))}" target="_blank" rel="noopener" data-cta="maps" data-spot="${esc(s.id)}">🗺️ Open in Google Maps</a>
-        <a class="detail-link" href="/spots/${esc(s.id)}/">Hours, address & tips →</a>
+        <div class="spot-actions"><a class="detail-link" style="margin:0" href="/spots/${esc(s.id)}/">Hours, address & tips →</a>
+        <button type="button" class="save-btn" data-save="${esc(s.id)}" aria-pressed="false"><span aria-hidden="true">☆</span> Save to my list</button></div>
       </div>
       <div class="cta-row"><div class="cta-head">Plan your visit</div>${primary}<div class="cta-grid">${second}${amazon}</div></div>
     </article>`;
@@ -105,6 +106,7 @@
       if ((i + 1) % every === 0 && i !== items.length - 1) list.appendChild(getInlistAd(Math.floor(i / every)));
     });
     GF.hydrate(list);
+    if (window.GFList) window.GFList.sync(list);
   }
 
   function syncURL() {
