@@ -1,0 +1,47 @@
+{
+  "note": "Hand-researched gachapon events. Weekly review adds new events and keeps details verified. Ended events drop off the hub 120 days after they close.",
+  "events": [
+    {
+      "id": "gachagacha-exhibition-osaka-2026",
+      "name": "Gachagacha Exhibition in Osaka",
+      "name_ja": "ガチャガチャ展 in 大阪",
+      "city": "Osaka",
+      "start": "2026-12-03",
+      "end": "2027-01-12",
+      "venue": "Namba Sky O, 7F Convention Hall",
+      "venue_ja": "なんばスカイオ 7階 コンベンションホール",
+      "address_en": "Namba Sky O, Chuo Ward, Osaka",
+      "access": "Directly connected to Nankai Namba Station.",
+      "hours": "10:00–19:00 (last entry 18:30). Closed January 1.",
+      "price": "General ¥1,500 (advance ¥1,300) · High school students ¥1,300 (advance ¥1,100) · Elementary and junior high students ¥1,100 (advance ¥900) · Preschoolers free. Advance prices ended Dec 2. Tickets at the venue on the day are cash only.",
+      "free": false,
+      "summary": "A big capsule-toy exhibition presented by TV Osaka for its 45th anniversary, with Osaka-exclusive content and a quiz rally. It is organized with the Gachagacha Exhibition Executive Committee, with special cooperation from the Japan Gachapon Association.",
+      "highlights": ["Quiz rally and Osaka-exclusive content", "Run by the team behind the earlier Tokyo editions", "Right at Nankai Namba Station, an easy add-on to a Nipponbashi gachapon trip"],
+      "background": "Earlier editions of the Gachagacha Exhibition ran at Marunouchi Building in Tokyo in summer 2025 and at Roppongi Museum in February and March 2026.",
+      "tip": "Tickets are not refundable unless the event is cancelled, and day-of tickets are cash only, so bring yen.",
+      "source_url": "https://www.tv-osaka.co.jp/event/gacha/",
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "gashapon-tours-2026",
+      "name": "Gashapon Friends Tours 2026",
+      "name_ja": "ガシャポンフレンズと行く！ガシャっと回してポーンツアーズ2026",
+      "city": "Tokyo",
+      "start": "2026-10-09",
+      "end": "2026-10-11",
+      "venue": "Sunshine City Cultural Center Building, 4F Exhibition Hall B",
+      "venue_ja": "サンシャインシティ 文化会館ビル4F 展示ホールB",
+      "address_en": "Sunshine City, Higashi-Ikebukuro 3-1-4, Toshima Ward, Tokyo",
+      "access": "Ikebukuro area (Higashi-Ikebukuro Station is the closest).",
+      "hours": "Fri 14:00–19:00, Sat 10:00–19:00, Sun 10:00–18:00 (last entry 30 minutes before closing).",
+      "price": "Free admission. Advance reservation gave priority entry.",
+      "free": true,
+      "summary": "Bandai's yearly standalone Gashapon event, themed around travel, with more than 350 items on display including upcoming releases.",
+      "highlights": ["350+ Gashapon items, many before their release", "Free entry", "Entrance gift charms while supplies lasted"],
+      "background": "",
+      "tip": "",
+      "source_url": "https://gashapon.jp/gashapon-tours2026/",
+      "last_verified": "2026-12-02"
+    }
+  ]
+}

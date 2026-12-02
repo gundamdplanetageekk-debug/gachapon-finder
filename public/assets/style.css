@@ -160,3 +160,8 @@
   .guide-article .phrase{margin:12px 0}
   .status-note{background:#fff7e6;border:1px solid #f0c36d;border-radius:var(--radius);padding:12px 16px;margin:18px 0;font-size:14.5px;color:#5a4000}
   .src-list{font-size:13.5px;word-break:break-all}
+  .info{width:100%;border-collapse:collapse;margin:14px 0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:14.5px}
+  .info th,.info td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  .info th{width:130px;color:var(--muted);font-weight:700;white-space:nowrap}
+  .info tr:last-child th,.info tr:last-child td{border-bottom:0}
+  @media(max-width:520px){.info th{width:96px;white-space:normal}}

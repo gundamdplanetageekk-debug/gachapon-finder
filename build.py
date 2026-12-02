@@ -16,6 +16,8 @@ OUT = ROOT / "public"
 SPOTS = json.loads((ROOT / "data/spots.json").read_text(encoding="utf-8"))
 _rel = ROOT / "data/releases.json"
 RELEASES = json.loads(_rel.read_text(encoding="utf-8"))["items"] if _rel.exists() else []
+_ev = ROOT / "data/events.json"
+EVENTS = json.loads(_ev.read_text(encoding="utf-8"))["events"] if _ev.exists() else []
 
 
 def load_config():
@@ -172,7 +174,7 @@ def footer():
 <footer>
   <div class="wrap">
     <h3>Browse by area</h3>
-    <div class="area-links">{''.join(f'<a class="chip" href="/{c["slug"]}/">{c["emoji"]} {e(c["name"])}</a>' for c in CITY.values())}<a class="chip" href="/new-releases/">🆕 New releases</a><a class="chip" href="/guides/">📖 Gachapon guides</a></div>
+    <div class="area-links">{''.join(f'<a class="chip" href="/{c["slug"]}/">{c["emoji"]} {e(c["name"])}</a>' for c in CITY.values())}<a class="chip" href="/new-releases/">🆕 New releases</a><a class="chip" href="/events/">🎪 Events</a><a class="chip" href="/guides/">📖 Gachapon guides</a></div>
     <h3>More Japan travel tools</h3>
     <div class="promo" id="promo"></div>
     <div class="fine">
@@ -411,6 +413,7 @@ def index_page():
     {guide_links([g["slug"] for g in GUIDES])}
   </section>
 
+{events_teaser()}
 {releases_teaser()}
   <section class="guide" aria-labelledby="allTitle">
     <h2 class="sec-title" id="allTitle">All store guides</h2>
@@ -528,6 +531,159 @@ def releases_pages():
              items, f'<a href="/">Home</a> › <a href="/new-releases/">New releases</a> › {e(mn)}')
 
 
+
+# ---------------------------------------------------------------- events (data/events.json)
+EVENT_KEEP_DAYS = 120
+
+
+def jst_today():
+    import datetime as _dt
+    return (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(hours=9)).date()
+
+
+def event_state(ev):
+    import datetime as _dt
+    t = jst_today()
+    st, en = _dt.date.fromisoformat(ev["start"]), _dt.date.fromisoformat(ev["end"])
+    if t < st: return "upcoming"
+    if t <= en: return "ongoing"
+    return "ended"
+
+
+def events_visible():
+    import datetime as _dt
+    t = jst_today()
+    out = []
+    for ev in EVENTS:
+        stt = event_state(ev)
+        if stt == "ended" and (t - _dt.date.fromisoformat(ev["end"])).days > EVENT_KEEP_DAYS:
+            continue
+        out.append((stt, ev))
+    order = {"ongoing": 0, "upcoming": 1, "ended": 2}
+    out.sort(key=lambda x: (order[x[0]], x[1]["start"] if x[0] != "ended" else "", ""))
+    ended = sorted([x for x in out if x[0] == "ended"], key=lambda x: x[1]["end"], reverse=True)
+    return [x for x in out if x[0] != "ended"] + ended
+
+
+def event_dates(ev):
+    a, b = nice_date(ev["start"]), nice_date(ev["end"])
+    return a if ev["start"] == ev["end"] else f"{a} – {b}"
+
+
+def event_badge(stt):
+    label = {"ongoing": "🔴 On now", "upcoming": "📅 Coming up", "ended": "Ended"}[stt]
+    return f'<span class="badge b-{"Osaka" if stt == "ongoing" else "Tokyo" if stt == "upcoming" else "Airport"}">{label}</span>'
+
+
+def event_card(stt, ev):
+    price = "Free" if ev.get("free") else "Paid"
+    return f"""
+    <article class="card" id="{e(ev["id"])}"><div class="card-body">
+      {event_badge(stt)} <span class="badge b-{e(ev["city"])}">{e(ev["city"])}</span>
+      <h2><a href="/events/{e(ev["id"])}/">{e(ev["name"])}</a></h2>
+      <p class="ja" lang="ja">{e(ev["name_ja"])}</p>
+      <p class="meter-note" style="margin-top:6px">📅 {e(event_dates(ev))} · 📍 {e(ev["venue"])} · 🎟 {price}</p>
+      <p class="desc">{e(ev["summary"])}</p>
+      <p><a class="detail-link" style="margin-left:0" href="/events/{e(ev["id"])}/">Dates, tickets &amp; how to get there →</a></p>
+    </div></article>"""
+
+
+def events_teaser():
+    live = [(s, v) for s, v in events_visible() if s != "ended"]
+    if not live:
+        return ""
+    items = "".join(f'<a href="/events/{e(v["id"])}/"><span><b>{e(v["name"])}</b><small>{e(event_dates(v))} · {e(v["city"])}</small></span>'
+                    f'<span class="n">{"ON NOW" if s == "ongoing" else "SOON"}</span></a>' for s, v in live[:3])
+    return f"""
+  <section class="guide" aria-labelledby="evTitle">
+    <h2 class="sec-title" id="evTitle">🎪 Gachapon events in Japan</h2>
+    <p class="sec-sub">Exhibitions and pop-ups worth planning a trip around.</p>
+    <div class="related">{items}</div>
+    <p><a class="detail-link" style="margin-left:0" href="/events/">See all events →</a></p>
+  </section>"""
+
+
+def event_ld(ev):
+    return {"@context": "https://schema.org", "@type": "Event", "name": ev["name"], "alternateName": ev["name_ja"],
+            "startDate": ev["start"], "endDate": ev["end"],
+            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+            "location": {"@type": "Place", "name": ev["venue"], "address": ev["address_en"]},
+            "description": ev["summary"], "url": SITE + f"/events/{ev['id']}/"}
+
+
+def events_pages():
+    vis = events_visible()
+    if not vis:
+        return
+    live = [x for x in vis if x[0] != "ended"]
+    ended = [x for x in vis if x[0] == "ended"]
+    spots_by_city = {}
+    for s in by_size(SPOTS):
+        spots_by_city.setdefault(s["city"], []).append(s)
+
+    sections = ""
+    if live:
+        sections += '<h2 class="sec-title">Happening now &amp; coming up</h2><div class="list">' + "".join(event_card(s, v) for s, v in live) + "</div>"
+    else:
+        sections += '<div class="phrase"><b>No events announced right now</b>New exhibitions are added as soon as they are announced. Check back soon.</div>'
+    if ended:
+        sections += '<h2 class="sec-title" style="margin-top:28px">Recently ended</h2><div class="related">' + "".join(
+            f'<a href="/events/{e(v["id"])}/"><span><b>{e(v["name"])}</b><small>{e(event_dates(v))} · {e(v["city"])}</small></span><span class="n">ENDED</span></a>'
+            for s, v in ended) + "</div>"
+    title = f"Gachapon Events in Japan: Exhibitions &amp; Pop-ups | {NAME}".replace("&amp;", "&")
+    desc = "Current and upcoming gachapon (capsule toy) exhibitions and events in Japan, with dates, venues, ticket prices and how to get there."
+    ld = [{"@context": "https://schema.org", "@type": "ItemList", "name": "Gachapon events in Japan",
+           "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": v["name"]} for i, (s, v) in enumerate(live)]}]
+    write("/events/index.html", f"""{head(title, desc, "/events/", ld)}
+{hero("Gachapon events in Japan", "Capsule toy exhibitions and special events, with dates, tickets and how to get there.")}
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Events</nav>
+  <div data-ad="header"></div>
+  {sections}
+  <div class="cta-box">{cta_block("Tokyo")}</div>
+  <p class="updated-note">Event details come from the organizers' announcements and are checked weekly. Dates, prices and hours can change, so confirm on the official page before you go.</p>
+  <div data-ad="footer"></div>
+</main>
+{footer()}
+</body>
+</html>""")
+
+    for stt, ev in vis:
+        city = ev["city"]
+        near = spots_by_city.get(city, [])[:4]
+        notice = ('<div class="phrase"><b>This event has ended</b>See the <a href="/events/">events page</a> for what is on now.</div>'
+                  if stt == "ended" else "")
+        hl = "".join(f"<li>{e(x)}</li>" for x in ev.get("highlights", []))
+        rows = [("Dates", event_dates(ev)), ("Hours", ev["hours"]), ("Venue", f'{ev["venue"]} ({ev["venue_ja"]})'),
+                ("Getting there", ev["access"]), ("Admission", ev["price"])]
+        info = "".join(f"<tr><th>{e(a)}</th><td>{e(b)}</td></tr>" for a, b in rows)
+        extra = "".join(f"<p>{e(ev[k])}</p>" for k in ("background", "tip") if ev.get(k))
+        maps = maps_url(f'{ev["venue"]} {ev["address_en"]}')
+        near_html = (f'<h2 class="sec-title" style="margin-top:28px">Gachapon stores in {e(city)}</h2>{related_links(near)}' if near else "")
+        t2 = f'{ev["name"]} ({ev["start"][:4]}): Dates, Tickets & Access | {NAME}'
+        d2 = f'{ev["name"]} ({ev["name_ja"]}) runs {event_dates(ev)} at {ev["venue"]}. Hours, ticket prices and how to get there.'
+        write(f'/events/{ev["id"]}/index.html', f"""{head(t2, d2, f'/events/{ev["id"]}/', [event_ld(ev)])}
+{hero(e(ev["name"]), e(ev["name_ja"]))}
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/events/">Events</a> › {e(ev["name"])}</nav>
+  <div data-ad="header"></div>
+  {notice}
+  <p>{event_badge(stt)} <span class="badge b-{e(city)}">{e(city)}</span></p>
+  <p class="desc">{e(ev["summary"])}</p>
+  <ul>{hl}</ul>
+  <table class="info">{info}</table>
+  {extra}
+  <p><a class="detail-link" style="margin-left:0" href="{e(maps)}" target="_blank" rel="noopener">Open venue in Google Maps →</a>
+  · <a class="detail-link" href="{e(ev["source_url"])}" target="_blank" rel="nofollow noopener">Official page (Japanese)</a></p>
+  <div class="cta-box">{cta_block(city)}</div>
+  {near_html}
+  <p class="updated-note">Last checked {e(nice_date(ev["last_verified"]))}. Details can change, so confirm on the official page before you go.</p>
+  <div data-ad="footer"></div>
+</main>
+{footer()}
+</body>
+</html>""")
+
 # ---------------------------------------------------------------- evergreen guides (guides.py)
 GUIDE_BY = {g["slug"]: g for g in GUIDES}
 SPOT_BY = {s["id"]: s for s in SPOTS}
@@ -632,7 +788,8 @@ def guides_pages():
 def extras():
     urls = (["/"] + [f'/{c["slug"]}/' for c in CITY.values()] + [f'/spots/{s["id"]}/' for s in SPOTS]
             + ["/guides/"] + [f'/guides/{g["slug"]}/' for g in GUIDES]
-            + (["/new-releases/"] + [f"/new-releases/{m}/" for m in release_months()] if RELEASES else []))
+            + (["/new-releases/"] + [f"/new-releases/{m}/" for m in release_months()] if RELEASES else [])
+            + (["/events/"] + [f'/events/{v["id"]}/' for _s, v in events_visible()] if events_visible() else []))
     write("/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{e(SITE + u)}</loc><lastmod>{e(UPDATED)}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     write("/robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
@@ -646,9 +803,11 @@ def extras():
 if __name__ == "__main__":
     shutil.rmtree(OUT / "spots", ignore_errors=True)
     shutil.rmtree(OUT / "new-releases", ignore_errors=True)
+    shutil.rmtree(OUT / "events", ignore_errors=True)
     shutil.rmtree(OUT / "guides", ignore_errors=True)
     guides_pages()
     releases_pages()
+    events_pages()
     for s in SPOTS:
         spot_page(s)
     for k in CITY:
