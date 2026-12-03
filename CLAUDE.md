@@ -6,3 +6,4 @@
 - 収益用のID・リンク先・スイッチは、オーナーの許可なしに変えない。
 - このリポジトリは公開。鍵や個人情報、非公開のメモをコミットしない。
 - オーナーへの報告は日本語、サイトの内容は自然な英語。
+- Google AdSense パブリッシャーID: **ca-pub-5430601809748856**（公開情報。`build.py` の HEAD_COMMON に審査用スクリプト、ads.txt は build.py が `public/ads.txt` に出力）。`public/config.js` の ADS（ENABLED/ADSENSE_CLIENT/SLOTS）はオーナー管理のまま変えない。

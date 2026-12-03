@@ -49,7 +49,7 @@
 
   /* --- ads --- */
   const adsLive = C.ADS.ENABLED && isSet(C.ADS.ADSENSE_CLIENT);
-  if (adsLive) loadScript(`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${C.ADS.ADSENSE_CLIENT}`, { crossorigin: "anonymous" });
+  if (adsLive && !document.querySelector('script[src*="adsbygoogle.js"]')) loadScript(`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${C.ADS.ADSENSE_CLIENT}`, { crossorigin: "anonymous" });
 
   /* House ads: until AdSense is live, ad slots show our own affiliate offers & sister sites. */
   let houseIdx = 0;

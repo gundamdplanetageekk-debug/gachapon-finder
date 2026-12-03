@@ -132,6 +132,7 @@ def cta_block(s_or_city):
 
 HEAD_COMMON = """<meta name="google-site-verification" content="b9c7XRA2JWBz0IXNcKzrsfeB9pHUiMDdmmQXeKGnfag" />
 <meta name="google-site-verification" content="GGKspQc_b-qxuitV6atRbqbr2g6L4U82djkk15HHZes" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5430601809748856" crossorigin="anonymous"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FF4D6D">
@@ -181,6 +182,7 @@ def footer():
     <div class="fine">
       <p id="disclosure"></p>
       <p>Store info comes from public sources and was last checked on <span id="updated">{e(UPDATED)}</span>. Machine counts are approximate and change often. Check hours and details with each store before you go.</p>
+      <p><a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/contact/">Contact</a></p>
       <p>© <span id="year"></span> <span data-site-name>{e(NAME)}</span>. Not affiliated with Bandai Namco, #C-pla, Gachagacha no Mori or any store listed.</p>
     </div>
   </div>
@@ -813,13 +815,62 @@ def guides_pages():
     guides_hub()
 
 
+
+AD_POLICY = """<h2>Advertising (Google AdSense)</h2>
+<p>We use Google AdSense to show ads on this site. Google, as a third-party vendor, uses cookies and similar technologies to serve ads based on your prior visits to this and other websites. Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the internet.</p>
+<p>You can opt out of personalized advertising in <a href="https://adssettings.google.com" rel="noopener">Google Ads Settings</a>, or opt out of some third-party vendors' use of cookies for personalized advertising at <a href="https://www.aboutads.info" rel="noopener">aboutads.info</a>. To learn how Google uses data when you use our site, see <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">How Google uses information from sites or apps that use our services</a>. Where the law requires it (for example in the EEA, UK and Switzerland), we use a consent message provided through Google's consent tools before ads are personalized.</p>"""
+
+LEGAL = {
+ "about": ("About", "About Gachapon Finder: an independent English guide to gachapon (capsule toy) stores in Japan.", """
+<p>Gachapon Finder is an independent, free English-language guide to gachapon (capsule toy) stores in Japan: where the biggest machine halls are, how to find them, and how to enjoy them as a visitor. It is part of the Japan Travel Lab network, which also includes <a href="https://stays.japantravellabs.com/">Tattoo-Friendly Stays &amp; Saunas Japan</a>, <a href="https://onsen.japantravellabs.com/">Inked Onsen Japan</a> and <a href="https://hakubacompass.com/">Hakuba Snow Compass</a>.</p>
+<h2>How we research</h2>
+<p>Store information comes from public sources such as official store pages and visitor reports. Machine counts are approximate and change often, so please check hours and details with each store before you go. We are not affiliated with any store or manufacturer listed.</p>
+<h2>How the site is funded</h2>
+<p>Some links are affiliate links (for example to Klook, Agoda or Amazon); if you book or buy through them we may earn a commission at no extra cost to you. We may also show ads through Google AdSense.</p>
+<p>Spotted a mistake or a closed store? <a href="/contact/">Let us know</a>.</p>"""),
+ "privacy": ("Privacy Policy", "Privacy policy for Gachapon Finder: data, cookies, Google AdSense advertising and affiliate links.", """
+<p>Last updated: 3 December 2026</p>
+<h2>What we collect</h2>
+<p>We do not have user accounts and do not ask for personal information. Our hosting provider (Cloudflare) processes standard technical data such as IP address and browser type to deliver and protect the site. Your saved "My list" stays in your own browser and is never sent to us.</p>
+<h2>Third-party services</h2>
+<p>Pages load fonts from Google Fonts, which receives your IP address when the page loads.</p>
+""" + AD_POLICY + """
+<h2>Affiliate links</h2>
+<p>Some links are affiliate links (for example Klook, Agoda and Amazon). If you book or buy through them we may earn a commission at no extra cost to you. Our partners may set their own cookies; their privacy policies apply on their sites. As an Amazon Associate we may earn from qualifying purchases.</p>
+<h2>Children</h2>
+<p>This site is not directed at children under 13 and we do not knowingly collect their data.</p>
+<h2>Contact</h2>
+<p>Questions about this policy: see our <a href="/contact/">contact page</a>.</p>"""),
+ "contact": ("Contact", "Contact Gachapon Finder to report a closed store, a wrong detail or a partnership question.", """
+<p>Found a closed store, a wrong address or a new machine hall we should add? Please tell us the store name and what to change.</p>
+<p>Email: <a id="mail" href="#">(enable JavaScript to see the address)</a></p>
+<p>We read every message but may not be able to reply to all of them.</p>
+<script>(function(){var a=['contact.hakubasnow','gmail.com'].join('@');var l=document.getElementById('mail');l.href='mailto:'+a;l.textContent=a;})();</script>"""),
+}
+
+
+def legal_pages():
+    for slug, (t, d, inner) in LEGAL.items():
+        write(f"/{slug}/index.html", f"""{head(t + " | " + NAME, d, f"/{slug}/")}
+{hero(t)}
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › {t}</nav>
+  <article class="prose">{inner}</article>
+</main>
+{footer()}
+</body>
+</html>""")
+
+
 def extras():
     urls = (["/"] + [f'/{c["slug"]}/' for c in CITY.values()] + [f'/spots/{s["id"]}/' for s in SPOTS]
-            + ["/guides/"] + [f'/guides/{g["slug"]}/' for g in GUIDES]
+            + ["/guides/"] + [f'/guides/{g["slug"]}/' for g in GUIDES] + [f"/{k}/" for k in LEGAL]
             + (["/new-releases/"] + [f"/new-releases/{m}/" for m in release_months()] if RELEASES else [])
             + (["/events/"] + [f'/events/{v["id"]}/' for _s, v in events_visible()] if events_visible() else []))
     write("/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{e(SITE + u)}</loc><lastmod>{e(UPDATED)}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+    write("/ads.txt", "google.com, pub-5430601809748856, DIRECT, f08c47fec0942fa0\n")
+    legal_pages()
     write("/robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     write("/404.html", f"""{head("Page not found | " + NAME, "Page not found.", "/404.html")}
 {hero("Oops — this capsule was empty.", '<a href="/" style="color:#fff">Back to all gachapon stores →</a>')}
