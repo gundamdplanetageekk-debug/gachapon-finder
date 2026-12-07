@@ -1,6 +1,6 @@
 {
- "source_updated_at": "2026-12-06T07:03:47+09:00",
- "count": 35,
+ "source_updated_at": "2026-12-08T07:21:49+09:00",
+ "count": 42,
  "items": [
   {
    "id": "bandai-shiromofu-neko",
@@ -24,6 +24,70 @@
    "translated": false
   },
   {
+   "id": "kenele-sanrio-yoiko-sofubi",
+   "name": "サンリオキャラクターズ よいこのソフビマスコット",
+   "name_ja": "サンリオキャラクターズ よいこのソフビマスコット",
+   "maker": "Kenelephant",
+   "maker_ja": "ケンエレファント",
+   "genre": "Anime & Characters",
+   "release": "2027-02",
+   "release_label": "February 2027",
+   "price": null,
+   "kinds": 4,
+   "lineup": [
+    "ハローキティ",
+    "マイメロディ",
+    "ポチャッコ",
+    "ハンギョドン"
+   ],
+   "description": "A new anime & characters capsule toy from Kenelephant with 4 designs to collect, out February 2027.",
+   "source_url": "https://kenelephant.co.jp/topics210325/",
+   "translated": false
+  },
+  {
+   "id": "kenele-uni-miniature",
+   "name": "うに ミニチュアコレクション",
+   "name_ja": "うに ミニチュアコレクション",
+   "maker": "Kenelephant",
+   "maker_ja": "ケンエレファント",
+   "genre": "Art & Creators",
+   "release": "2027-02",
+   "release_label": "February 2027",
+   "price": 500,
+   "kinds": 5,
+   "lineup": [
+    "りんご",
+    "ポットクイーン",
+    "ひまわりウマ",
+    "コウモリ",
+    "サイコロピエロ"
+   ],
+   "description": "A new art & creators capsule toy from Kenelephant with 5 designs to collect, out February 2027. ¥500 per spin.",
+   "source_url": "https://kenelephant.co.jp/topics210325/",
+   "translated": false
+  },
+  {
+   "id": "kenele-victor-goods",
+   "name": "Victor グッズコレクション",
+   "name_ja": "Victor グッズコレクション",
+   "maker": "Kenelephant",
+   "maker_ja": "ケンエレファント",
+   "genre": "Useful Goods",
+   "release": "2027-02",
+   "release_label": "February 2027",
+   "price": 400,
+   "kinds": 4,
+   "lineup": [
+    "トートバッグ",
+    "小銭入れ",
+    "缶ミラー",
+    "ポーチ"
+   ],
+   "description": "A new useful goods capsule toy from Kenelephant with 4 designs to collect, out February 2027. ¥400 per spin.",
+   "source_url": "https://kenelephant.co.jp/topics210325/",
+   "translated": false
+  },
+  {
    "id": "kenele-frozen-mammoth",
    "name": "冷凍マンモス FROZEN MAMMOTH",
    "name_ja": "冷凍マンモス FROZEN MAMMOTH",
@@ -33,9 +97,9 @@
    "release": "2027-01",
    "release_label": "January 2027",
    "price": null,
-   "kinds": null,
+   "kinds": 4,
    "lineup": [],
-   "description": "A new art & creators capsule toy from Kenelephant, out January 2027.",
+   "description": "A new art & creators capsule toy from Kenelephant with 4 designs to collect, out January 2027.",
    "source_url": "https://www.inside-games.jp/release/prtimes/20260925/309232.html",
    "translated": false
   },
@@ -49,9 +113,9 @@
    "release": "2027-01",
    "release_label": "January 2027",
    "price": null,
-   "kinds": null,
+   "kinds": 5,
    "lineup": [],
-   "description": "A new brand collabs capsule toy from Kenelephant, out January 2027.",
+   "description": "A new brand collabs capsule toy from Kenelephant with 5 designs to collect, out January 2027.",
    "source_url": "https://www.inside-games.jp/release/prtimes/20260925/309232.html",
    "translated": false
   },
@@ -65,9 +129,9 @@
    "release": "2027-01",
    "release_label": "January 2027",
    "price": null,
-   "kinds": null,
+   "kinds": 5,
    "lineup": [],
-   "description": "A new art & creators capsule toy from Kenelephant, out January 2027.",
+   "description": "A new art & creators capsule toy from Kenelephant with 5 designs to collect, out January 2027.",
    "source_url": "https://prtimes.jp/main/html/rd/p/000000142.000166988.html",
    "translated": false
   },
@@ -81,9 +145,9 @@
    "release": "2027-01",
    "release_label": "January 2027",
    "price": null,
-   "kinds": null,
+   "kinds": 4,
    "lineup": [],
-   "description": "A new art & creators capsule toy from Kenelephant, out January 2027.",
+   "description": "A new art & creators capsule toy from Kenelephant with 4 designs to collect, out January 2027.",
    "source_url": "https://prtimes.jp/main/html/rd/p/000000142.000166988.html",
    "translated": false
   },
@@ -118,9 +182,9 @@
    "release": "2027-01",
    "release_label": "January 2027",
    "price": null,
-   "kinds": null,
+   "kinds": 6,
    "lineup": [],
-   "description": "A new art & creators capsule toy from Kenelephant, out January 2027.",
+   "description": "A new art & creators capsule toy from Kenelephant with 6 designs to collect, out January 2027.",
    "source_url": "https://www.inside-games.jp/release/prtimes/20260925/309232.html",
    "translated": false
   },
@@ -154,9 +218,9 @@
    "release": "2027-01",
    "release_label": "January 2027",
    "price": null,
-   "kinds": null,
+   "kinds": 4,
    "lineup": [],
-   "description": "A new brand collabs capsule toy from Kenelephant, out January 2027.",
+   "description": "A new brand collabs capsule toy from Kenelephant with 4 designs to collect, out January 2027.",
    "source_url": "https://www.inside-games.jp/release/prtimes/20260925/309232.html",
    "translated": false
   },
@@ -215,6 +279,29 @@
    "translated": false
   },
   {
+   "id": "bandai-mizuno-glove-2",
+   "name": "ミズノ 野球グローブコレクション 第2弾",
+   "name_ja": "ミズノ 野球グローブコレクション 第2弾",
+   "maker": "Bandai",
+   "maker_ja": "バンダイ",
+   "genre": "Brand Collabs",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 400,
+   "kinds": 6,
+   "lineup": [
+    "ミズノプロ 投手用（ナチュラルライム）",
+    "ミズノプロ 投手用（オレンジ）",
+    "グローバルエリート 捕手用（ブラック）",
+    "ミズノプロ 内野手用（オレンジ）",
+    "グローバルエリート 内野手用（ブロンド）",
+    "ミズノプロプラチナ 外野手用（グレー）"
+   ],
+   "description": "A new brand collabs capsule toy from Bandai with 6 designs to collect, out December 2026. ¥400 per spin.",
+   "source_url": "https://gashapon.jp/schedule/",
+   "translated": false
+  },
+  {
    "id": "bandai-keroro-chibikero-punipuni",
    "name": "ケロロ軍曹 ちびケロぷにぷにし隊であります",
    "name_ja": "ケロロ軍曹 ちびケロぷにぷにし隊であります",
@@ -244,6 +331,29 @@
    "lineup": [],
    "description": "A new anime & characters capsule toy from Bandai, out December 2026. ¥400 per spin.",
    "source_url": "https://www.toy-people.com/jp/release-date/202612",
+   "translated": false
+  },
+  {
+   "id": "kitan-kireina-kurage-mc",
+   "name": "きれいなクラゲ マーカーチャーム",
+   "name_ja": "きれいなクラゲ マーカーチャーム",
+   "maker": "Kitan Club",
+   "maker_ja": "キタンクラブ",
+   "genre": "Animals",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 300,
+   "kinds": 6,
+   "lineup": [
+    "ブルー",
+    "パープル",
+    "レッド",
+    "グリーン",
+    "イエロー",
+    "ピンク"
+   ],
+   "description": "A new animals capsule toy from Kitan Club with 6 designs to collect, out December 2026. ¥300 per spin.",
+   "source_url": "https://kitan.jp/products/kireinakurage_mc/",
    "translated": false
   },
   {
@@ -335,6 +445,45 @@
    "description": "Vol. 10 of the detailed bust series, about 9.5 cm tall. Comes in a high-saturation pre-refit color scheme and a gray version with Phase Shift armor powered down.",
    "source_url": "https://www.toy-people.com/jp/?p=112751",
    "translated": true
+  },
+  {
+   "id": "bandai-m1-big-figure",
+   "name": "M-1グランプリ BIGフィギュアコレクション",
+   "name_ja": "M-1グランプリ BIGフィギュアコレクション",
+   "maker": "Bandai",
+   "maker_ja": "バンダイ",
+   "genre": "Brand Collabs",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 500,
+   "kinds": 4,
+   "lineup": [],
+   "description": "A new brand collabs capsule toy from Bandai with 4 designs to collect, out December 2026. ¥500 per spin.",
+   "source_url": "https://gashapon.jp/schedule/",
+   "translated": false
+  },
+  {
+   "id": "bandai-lotte-chocolate-mejirushi",
+   "name": "LOTTEチョコレート めじるしアクセサリー",
+   "name_ja": "LOTTEチョコレート めじるしアクセサリー",
+   "maker": "Bandai",
+   "maker_ja": "バンダイ",
+   "genre": "食品サンプル",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 300,
+   "kinds": 6,
+   "lineup": [
+    "コアラのマーチ",
+    "パイの実",
+    "トッポ",
+    "ガーナミルク",
+    "クランキー",
+    "チョコパイ"
+   ],
+   "description": "A new 食品サンプル capsule toy from Bandai with 6 designs to collect, out December 2026. ¥300 per spin.",
+   "source_url": "https://gashapon.jp/schedule/",
+   "translated": false
   },
   {
    "id": "kenele-kougai-kyojin",
