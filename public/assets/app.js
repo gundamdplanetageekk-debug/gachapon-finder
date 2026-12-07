@@ -9,6 +9,7 @@
     { key: "Kyoto", label: "⛩️ Kyoto" },
     { key: "Yokohama", label: "⚓ Yokohama" }, { key: "Nagoya", label: "🏯 Nagoya" }, { key: "Fukuoka", label: "🍜 Fukuoka" },
     { key: "Sapporo", label: "❄️ Sapporo" }, { key: "Hiroshima", label: "🕊️ Hiroshima" }, { key: "Okinawa", label: "🌺 Okinawa" },
+    { key: "Kobe", label: "⛵ Kobe" }, { key: "Nara", label: "🦌 Nara" }, { key: "Kanazawa", label: "🏮 Kanazawa" }, { key: "Sendai", label: "🌳 Sendai" },
     { key: "Airport", label: "✈️ Airports" }
   ];
   const GENRES = [

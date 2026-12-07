@@ -44,6 +44,10 @@ CITY = {
     "Sapporo":   {"slug": "sapporo",   "name": "Sapporo",   "emoji": "❄️", "title": "Best Gachapon Stores in Sapporo"},
     "Hiroshima": {"slug": "hiroshima", "name": "Hiroshima", "emoji": "🕊️", "title": "Best Gachapon Stores in Hiroshima"},
     "Okinawa":   {"slug": "okinawa",   "name": "Okinawa",   "emoji": "🌺", "title": "Best Gachapon Stores in Okinawa (Naha)"},
+    "Kobe":      {"slug": "kobe",      "name": "Kobe",      "emoji": "⛵", "title": "Best Gachapon Stores in Kobe"},
+    "Nara":      {"slug": "nara",      "name": "Nara",      "emoji": "🦌", "title": "Best Gachapon Stores in Nara"},
+    "Kanazawa":  {"slug": "kanazawa",  "name": "Kanazawa",  "emoji": "🏮", "title": "Best Gachapon Stores in Kanazawa"},
+    "Sendai":    {"slug": "sendai",    "name": "Sendai",    "emoji": "🌳", "title": "Best Gachapon Stores in Sendai"},
     "Airport": {"slug": "airports", "name": "Japan's Airports", "emoji": "✈️", "title": "Gachapon at Japan's Airports"},
 }
 CITY_INTRO = {
@@ -59,6 +63,14 @@ CITY_INTRO = {
     "Sapporo": "Sapporo's best gacha stores sit in the covered Tanukikoji arcade, so you can shop out of the snow. Hunt for Hokkaido-only miniatures as souvenirs.",
     "Hiroshima": "Downtown Hiroshima has a late-opening Gashapon Department Store, easy to visit after Peace Memorial Park and an okonomiyaki dinner.",
     "Okinawa": "Naha's capsule toy stores are a short walk from Kokusai-dori and in the Shintoshin mall area, handy on rainy island days.",
+    "Kobe": "Kobe's gacha stores cluster in two walkable pockets: the Sannomiya Center Gai arcade and Kobe Marui right by Sannomiya Station, and the Motomachi shopping street on the edge of Nankinmachi (Chinatown), about ten minutes west. "
+            "Both areas gained big new stores in 2025 and 2026, including a 1,000-machine Capcom store.",
+    "Nara": "Nara has no mega store at its main stations, but a 500-machine shop sits in the Mochiidono arcade between Kintetsu Nara Station and the Naramachi old town, "
+            "an easy add-on to a day with the deer. A bigger mall store is one stop west at Yamato-Saidaiji.",
+    "Kanazawa": "Kanazawa's gacha stores line the route tourists already take: Forus right at Kanazawa Station, M'za across from Omicho Market, "
+                "and a late-opening #C-pla in the Katamachi dining district, all linked by the city's loop buses.",
+    "Sendai": "Sendai's biggest capsule toy stores line the covered Clis Road and Ichibancho arcades west of the station, where #C-pla runs three large shops. "
+              "Right at Sendai Station, Bandai has stores in PARCO (west exit) and BiVi (east exit), handy before a shinkansen.",
     "Airport": "Japan's major airports have dedicated capsule toy corners, built so travelers can turn leftover yen coins into one last souvenir. "
                "Some are before security and some, like Kansai T2, even sit past passport control.",
 }
@@ -360,7 +372,7 @@ def area_page(key):
 def index_page():
     path = "/"
     title = f"{NAME} — Japan's Biggest Capsule Toy Stores"
-    desc = ("Find Japan's biggest gachapon (capsule toy) stores in Tokyo, Osaka, Kyoto, Yokohama, Nagoya, Fukuoka, Sapporo, Hiroshima, Okinawa and major airports. "
+    desc = ("Find Japan's biggest gachapon (capsule toy) stores in Tokyo, Osaka, Kyoto, Yokohama, Nagoya, Fukuoka, Sapporo, Hiroshima, Okinawa, Kobe, Nara, Kanazawa, Sendai and major airports. "
             "Machine counts, top genres, coin tips, packing advice and Google Maps links.")
     ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": SITE + "/"}]
     all_links = "".join(f'<li><a href="/spots/{e(s["id"])}/">{e(s["name_en"])}</a> <small>({e(s["district"])})</small></li>'

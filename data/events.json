@@ -10,21 +10,23 @@
       "end": "2027-01-12",
       "venue": "Namba Sky O, 7F Convention Hall",
       "venue_ja": "なんばスカイオ 7階 コンベンションホール",
-      "address_en": "Namba Sky O, Chuo Ward, Osaka",
-      "access": "Directly connected to Nankai Namba Station.",
+      "address_en": "5-1-60 Namba, Chuo Ward, Osaka (Namba SkyO)",
+      "access": "Directly connected to Nankai Namba Station; about 7 minutes' walk from Namba Station on the Osaka Metro Midosuji Line.",
       "hours": "10:00–19:00 (last entry 18:30). Closed January 1.",
       "price": "General ¥1,500 (advance ¥1,300) · High school students ¥1,300 (advance ¥1,100) · Elementary and junior high students ¥1,100 (advance ¥900) · Preschoolers free. Advance prices ended Dec 2. Tickets at the venue on the day are cash only.",
       "free": false,
       "summary": "A big capsule-toy exhibition presented by TV Osaka for its 45th anniversary, with Osaka-exclusive content and a quiz rally. It is organized with the Gachagacha Exhibition Executive Committee, with special cooperation from the Japan Gachapon Association.",
       "highlights": [
+        "Around 100 machines with some 200 capsule lines to try",
+        "A corner of gacha made by Osaka and Kansai companies, plus TV Osaka's own mascot capsules",
         "Quiz rally and Osaka-exclusive content",
-        "Run by the team behind the earlier Tokyo editions",
+        "Billed as the final stop of the 60th-anniversary touring exhibition",
         "Right at Nankai Namba Station, an easy add-on to a Nipponbashi gachapon trip"
       ],
       "background": "Earlier editions of the Gachagacha Exhibition ran at Marunouchi Building in Tokyo in summer 2025 and at Roppongi Museum in February and March 2026.",
-      "tip": "Tickets are not refundable unless the event is cancelled, and day-of tickets are cash only, so bring yen.",
+      "tip": "Advance tickets are no longer on sale, and day-of tickets at the venue are cash only, so bring yen. Entry can be paused when it gets crowded, so weekday mornings are calmest.",
       "source_url": "https://www.tv-osaka.co.jp/event/gacha/",
-      "last_verified": "2026-12-02",
+      "last_verified": "2026-12-07",
       "price_short": "From ¥1,100 (¥1,500 general)"
     },
     {
@@ -52,6 +54,33 @@
       "source_url": "https://gashapon.jp/gashapon-tours2026/",
       "last_verified": "2026-12-02",
       "price_short": "Free entry"
+    },
+    {
+      "id": "little-toy-kingdom-daimaru-suma-2026",
+      "name": "Little Toy Kingdom: Pick-Your-Own Capsule Toy Fair (Daimaru Suma, Kobe)",
+      "name_ja": "小さなおもちゃの国 2026神戸 大丸須磨店",
+      "city": "Kobe",
+      "start": "2026-12-09",
+      "end": "2026-12-21",
+      "venue": "Daimaru Suma, 2F event space",
+      "venue_ja": "大丸須磨店 2階 催事場",
+      "address_en": "2-2-4 Nakaochiai, Suma Ward, Kobe, Hyogo",
+      "access": "About 3 minutes' walk from Myodani Station on the Kobe Municipal Subway Seishin-Yamate Line (about 20 minutes from Sannomiya).",
+      "hours": "Store opening hours; the last day closes at 17:00.",
+      "price": "Entry ¥10 (donated to disaster relief). Capsule toys about ¥100–¥500 each.",
+      "price_short": "¥10 entry",
+      "free": false,
+      "summary": "A department-store fair where around 600 kinds of capsule toys are laid out loose in trays, so you choose exactly the figure you want instead of trusting your luck to the handle. A character home-goods fair runs alongside it.",
+      "highlights": [
+        "About 600 capsule toy designs you can pick by hand, no random draw",
+        "Anime and character lines including Demon Slayer, Haikyu!!, Minions and Evangelion",
+        "Stock rotates during the run and popular items can sell out",
+        "Side fair of character gadgets with Chiikawa, Kirby, Sumikko Gurashi and Tamagotchi"
+      ],
+      "background": "Little Toy Kingdom is a touring pick-your-own capsule toy fair that moves between Japanese department stores, especially over the winter holidays.",
+      "tip": "Go early in the run, and early in the day, for the widest choice. It is in suburban Suma, so pair it with Suma Beach or the Suma Aqualife Park area.",
+      "source_url": "https://www.atpress.ne.jp/news/647335",
+      "last_verified": "2026-12-07"
     }
   ]
 }

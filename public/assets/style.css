@@ -47,10 +47,10 @@
   .badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
   .b-Tokyo{background:var(--pink-soft);color:#C21E43}
   .b-Osaka{background:var(--blue-soft);color:#1D5FCC}
-  .b-Kyoto{background:var(--purple-soft);color:#5B1FB0}
-  .b-Yokohama,.b-Hiroshima{background:var(--blue-soft);color:#1D5FCC}
-  .b-Nagoya,.b-Okinawa{background:var(--yellow-soft);color:#8A6100}
-  .b-Fukuoka,.b-Sapporo{background:var(--purple-soft);color:#5B1FB0}
+  .b-Kyoto,.b-Sendai{background:var(--purple-soft);color:#5B1FB0}
+  .b-Yokohama,.b-Hiroshima,.b-Kobe{background:var(--blue-soft);color:#1D5FCC}
+  .b-Nagoya,.b-Okinawa,.b-Nara{background:var(--yellow-soft);color:#8A6100}
+  .b-Fukuoka,.b-Sapporo,.b-Kanazawa{background:var(--purple-soft);color:#5B1FB0}
   .b-Airport{background:var(--green-soft);color:#047A52}
   .card h2{font-size:19px;line-height:1.25;margin:10px 0 2px;font-weight:700}
   .ja{font-size:13px;color:var(--muted);margin:0}

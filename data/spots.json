@@ -1126,5 +1126,395 @@
    "https://bandainamco-am.co.jp/en/others/capsule-toy-store/store/apina_hiroshima/",
    "https://animeanime.jp/release/prtimes/20251225/264299.html"
   ]
+ },
+ {
+  "id": "kobe-nankinmachi-capsule-lab",
+  "city": "Kobe",
+  "district": "Motomachi / Nankinmachi",
+  "name_en": "Capsule Lab Kobe Nankinmachi",
+  "name_ja": "カプセルラボ 神戸南京町店",
+  "machines": 1000,
+  "machines_note": "1,000+ machines (per the Nankinmachi shopping street association)",
+  "location": "Toei Building 1F, by the east gate of Nankinmachi (Chinatown)",
+  "genres": [
+   "anime",
+   "miniature",
+   "kawaii"
+  ],
+  "highlights": "Capcom's capsule toy store opened in February 2025 on the edge of Kobe's Chinatown, with over a thousand machines. Look for Capcom game lines such as Monster Hunter and Street Fighter. Machines here take coins only.",
+  "tags": [
+   "Run by Capcom",
+   "Opened 2025",
+   "Cash only"
+  ],
+  "address_ja": "兵庫県神戸市中央区栄町通1-2-35 東栄大廈1階",
+  "hours": "9:30–21:00 (Sat until 21:30), irregular holidays",
+  "access": "A few minutes' walk from JR/Hanshin Motomachi Station",
+  "maps_query": "カプセルラボ 神戸南京町店",
+  "verified": "2026-12-07",
+  "sources": [
+   "https://www.nankinmachi.or.jp/shopguide/detail/97",
+   "https://kobe-journal.com/archives/5876924678.html"
+  ]
+ },
+ {
+  "id": "kobe-motomachi-gachamori",
+  "city": "Kobe",
+  "district": "Motomachi",
+  "name_en": "Gachagacha no Mori Kobe Motomachi",
+  "name_ja": "ガチャガチャの森 神戸元町店",
+  "machines": 648,
+  "machines_note": "648 machines at opening (Oct 31, 2026, per the operator's press release)",
+  "location": "Masago Building 1F, Motomachi Shopping Street (1-bangai), near Daimaru Kobe",
+  "genres": [
+   "anime",
+   "kawaii",
+   "miniature"
+  ],
+  "highlights": "Kobe's newest big gacha store opened on October 31, 2026 in the covered Motomachi shopping arcade, a short stroll from Daimaru Kobe and Chinatown. Staff are on the floor, and the chain stocks some original lines.",
+  "tags": [
+   "Opened Oct 2026",
+   "Covered arcade"
+  ],
+  "address_ja": "兵庫県神戸市中央区元町通1-8-2 眞砂ビル1F",
+  "hours": "10:00–21:00",
+  "access": "A few minutes' walk from JR/Hanshin Motomachi Station",
+  "maps_query": "ガチャガチャの森 神戸元町店",
+  "verified": "2026-12-07",
+  "sources": [
+   "https://www.value-press.com/pressrelease/382853",
+   "https://www.gachagachanomori.com/shoplist/",
+   "https://kisspress.jp/articles/66533/"
+  ]
+ },
+ {
+  "id": "kobe-sannomiya-cpla-centergai",
+  "city": "Kobe",
+  "district": "Sannomiya",
+  "name_en": "#C-pla Sannomiya Center Gai",
+  "name_ja": "＃C-pla 三宮センター街店",
+  "machines": 820,
+  "machines_note": "About 820 capsule lines (operator's store list, Dec 2026); about 800 at its Oct 2025 opening",
+  "location": "San Plaza 1F, facing the Sannomiya Center Gai arcade",
+  "genres": [
+   "anime",
+   "kawaii",
+   "miniature"
+  ],
+  "highlights": "A street-level #C-pla on Kobe's main covered shopping arcade, opened in October 2025 with Kobe-themed decor and #C-pla original lines. Easy to drop into between Sannomiya shopping and a Kobe beef lunch.",
+  "tags": [
+   "Covered arcade",
+   "Store originals",
+   "Opened 2025"
+  ],
+  "address_ja": "兵庫県神戸市中央区三宮町1-8-1 さんプラザ1F",
+  "hours": "10:00–20:30, open daily",
+  "access": "A few minutes' walk from JR Sannomiya and Hankyu/Hanshin Kobe-Sannomiya stations",
+  "maps_query": "＃C-pla 三宮センター街店",
+  "verified": "2026-12-07",
+  "sources": [
+   "https://3nomiya.net/shops/c-pla.html",
+   "https://toshin.jpn.com/「＃c-pla-三宮センター街店」がopenしました！",
+   "https://kisspress.jp/articles/58450/",
+   "https://gachaspot.jp/ja/chain/c_pla"
+  ]
+ },
+ {
+  "id": "kobe-sannomiya-cpla-marui",
+  "city": "Kobe",
+  "district": "Sannomiya",
+  "name_en": "#C-pla Kobe Marui",
+  "name_ja": "＃C-pla 神戸マルイ店",
+  "machines": 800,
+  "machines_note": "About 800 capsule lines on 4F, plus a second #C-pla of about 350 lines on 5F (operator's store list, Dec 2026)",
+  "location": "Kobe Marui 4F (second store on 5F)",
+  "genres": [
+   "anime",
+   "kawaii",
+   "miniature"
+  ],
+  "highlights": "Two #C-pla floors inside Kobe Marui right by Sannomiya Station, with a chocolate-themed interior, a photo corner for snapping your haul and a store-exclusive brand. Another #C-pla (Sannomiya Ekimae) is next door if you still have coins left.",
+  "tags": [
+   "Two floors",
+   "Photo corner",
+   "Station area"
+  ],
+  "address_ja": "兵庫県神戸市中央区三宮町1-7-2 神戸マルイ4F",
+  "hours": "Same as Kobe Marui (check the mall's website)",
+  "access": "Next to JR Sannomiya Station",
+  "maps_query": "＃C-pla 神戸マルイ店",
+  "verified": "2026-12-07",
+  "sources": [
+   "https://kisspress.jp/articles/48048/",
+   "https://gachaspot.jp/ja/chain/c_pla"
+  ]
+ },
+ {
+  "id": "sendai-cpla-chuodori3",
+  "city": "Sendai",
+  "district": "Ichibancho",
+  "name_en": "#C-pla Sendai Chuo-dori No.3",
+  "name_ja": "＃C-pla 仙台中央通り3号店",
+  "machines": 1406,
+  "machines_note": "1,406 capsule lines (operator's store list, Dec 2026); 1,400+ at its Dec 2024 opening",
+  "location": "Sendai Blouge Building 1F–2F, Ichibancho covered arcade",
+  "genres": [
+   "anime",
+   "miniature",
+   "kawaii"
+  ],
+  "highlights": "The biggest capsule toy store in central Sendai, opened in December 2024 over two floors of the covered Ichibancho arcade. It mixes the newest anime lines with niche miniatures.",
+  "tags": [
+   "Largest in Sendai",
+   "Covered arcade",
+   "Two floors"
+  ],
+  "address_ja": "宮城県仙台市青葉区一番町3-6-5 仙台ブルージュビル1・2F",
+  "hours": "Not published; check before visiting",
+  "access": "Short walk from Hirose-dori subway station; about 15 minutes on foot from Sendai Station",
+  "maps_query": "＃C-pla 仙台中央通り3号店",
+  "verified": "2026-12-07",
+  "status_note": "Opening hours for this store are not published online. Other #C-pla stores on the same arcade open from 10:00.",
+  "sources": [
+   "https://toshin.jpn.com/「＃c-pla-仙台中央通り3号店」がopenしました！",
+   "https://gachaspot.jp/ja/area/miyagi"
+  ]
+ },
+ {
+  "id": "sendai-cpla-chuodori",
+  "city": "Sendai",
+  "district": "Chuo-dori (Clis Road)",
+  "name_en": "#C-pla Sendai Chuo-dori",
+  "name_ja": "＃C-pla 仙台中央通り店",
+  "machines": 829,
+  "machines_note": "829 capsule lines (operator's store list, Dec 2026); about 800 at its Jan 2022 opening",
+  "location": "Iwama Shoes Chuo-dori Building 1F–2F, Clis Road arcade",
+  "genres": [
+   "anime",
+   "kawaii",
+   "miniature"
+  ],
+  "highlights": "The first of #C-pla's three big stores on Sendai's covered shopping streets, a short walk from the station's west exit, with a photo booth for your toys. A No.2 store (about 700 lines) sits further along the arcade.",
+  "tags": [
+   "Covered arcade",
+   "Photo booth",
+   "Near station"
+  ],
+  "address_ja": "宮城県仙台市青葉区中央2-6-2 イワマ靴店中央通ビル1・2F",
+  "hours": "10:00–22:00 (at opening)",
+  "access": "Short walk from the west exit of JR Sendai Station",
+  "maps_query": "＃C-pla 仙台中央通り店",
+  "verified": "2026-12-07",
+  "sources": [
+   "https://www.atpress.ne.jp/news/291689",
+   "https://gachaspot.jp/ja/area/miyagi"
+  ]
+ },
+ {
+  "id": "sendai-station-gashapon-bivi",
+  "city": "Sendai",
+  "district": "Sendai Station (East Exit)",
+  "name_en": "Gashapon Department Store BiVi Sendai Station East Exit",
+  "name_ja": "ガシャポンのデパート BiVi仙台駅東口店",
+  "machines": 660,
+  "machines_note": "660 machines (official chain listing, Dec 2026)",
+  "location": "BiVi Sendai Station East Exit 2F, next to namco",
+  "genres": [
+   "anime",
+   "kawaii",
+   "miniature"
+  ],
+  "highlights": "Bandai Namco's big Gashapon store opened in March 2026 right outside Sendai Station's east exit, stocking the latest Bandai releases. Handy for a quick spin before a shinkansen.",
+  "tags": [
+   "Opened 2026",
+   "Near shinkansen",
+   "Open late"
+  ],
+  "address_ja": "宮城県仙台市宮城野区榴岡2-1-25 BiVi仙台駅東口2F",
+  "hours": "10:00–22:00",
+  "access": "Steps from the east exit of JR Sendai Station",
+  "maps_query": "ガシャポンのデパート BiVi仙台駅東口店",
+  "verified": "2026-12-07",
+  "sources": [
+   "https://animeanime.jp/release/prtimes/20260305/273046.html",
+   "https://gachaspot.jp/ja/area/miyagi"
+  ]
+ },
+ {
+  "id": "sendai-parco-gashapon-official",
+  "city": "Sendai",
+  "district": "Sendai Station (West Exit)",
+  "name_en": "Gashapon Bandai Official Shop Sendai PARCO",
+  "name_ja": "ガシャポンバンダイオフィシャルショップ 仙台PARCO店",
+  "machines": 300,
+  "machines_note": "300 machines (official chain listing, Dec 2026)",
+  "location": "Sendai PARCO 7F",
+  "genres": [
+   "anime",
+   "kawaii",
+   "miniature"
+  ],
+  "highlights": "Bandai's official Gashapon shop on the 7th floor of Sendai PARCO, right by the station, carrying the full range of new Bandai lines.",
+  "tags": [
+   "Official Bandai shop",
+   "Station area"
+  ],
+  "address_ja": "宮城県仙台市青葉区中央1-2-3 仙台PARCO 7F",
+  "hours": "Same as Sendai PARCO",
+  "access": "Next to the west exit of JR Sendai Station",
+  "maps_query": "ガシャポンバンダイオフィシャルショップ 仙台PARCO店",
+  "verified": "2026-12-07",
+  "sources": [
+   "https://sendai.parco.jp/shop/detail/?cd=028570",
+   "https://gachaspot.jp/ja/area/miyagi"
+  ]
+ },
+ {
+  "id": "kanazawa-forus-gashapon",
+  "city": "Kanazawa",
+  "district": "Kanazawa Station",
+  "name_en": "Gashapon Department Store & Bandai Official Shop Kanazawa Forus",
+  "name_ja": "ガシャポンのデパート金沢フォーラス店／ガシャポンバンダイオフィシャルショップ金沢フォーラス店",
+  "machines": 800,
+  "machines_note": "About 800 machines across the two side-by-side Bandai stores (530 in the Department Store), per the official pages",
+  "location": "Kanazawa Forus 5F",
+  "genres": [
+   "anime",
+   "kawaii",
+   "miniature"
+  ],
+  "highlights": "Two Bandai Namco gacha stores side by side on the 5th floor of Forus, a one-minute walk from Kanazawa Station. The easiest big gacha stop in Hokuriku if you are arriving by shinkansen.",
+  "tags": [
+   "1 min from station",
+   "Two stores in one",
+   "Open daily"
+  ],
+  "address_ja": "石川県金沢市堀川新町3-1 金沢フォーラス5F",
+  "hours": "10:00–20:00, open daily",
+  "access": "About 1 minute's walk from JR Kanazawa Station",
+  "maps_query": "ガシャポンのデパート金沢フォーラス店",
+  "verified": "2026-12-07",
+  "sources": [
+   "https://bandainamco-am.co.jp/en/others/capsule-toy-store/store/kanazawa/",
+   "https://bandainamco-am.co.jp/en/others/gashapon-bandai-officialshop/store/kanazawa/"
+  ]
+ },
+ {
+  "id": "kanazawa-mza-gachamori",
+  "city": "Kanazawa",
+  "district": "Musashigatsuji (Omicho Market)",
+  "name_en": "Gachagacha no Mori Kanazawa M'za",
+  "name_ja": "ガチャガチャの森 金沢エムザ店",
+  "machines": 770,
+  "machines_note": "About 770 machines (operator's store list, Dec 2026); about 860 at its 2022 opening",
+  "location": "Kanazawa M'za department store 3F",
+  "genres": [
+   "anime",
+   "kawaii",
+   "miniature"
+  ],
+  "highlights": "Billed as Hokuriku's largest when it opened in 2022, this store sits inside the M'za department store across from Omicho Market, so it pairs well with a seafood lunch. There is a change machine on the floor.",
+  "tags": [
+   "Near Omicho Market",
+   "Change machine"
+  ],
+  "address_ja": "石川県金沢市武蔵町15-1 金沢エムザ3F",
+  "hours": "10:00–19:30",
+  "access": "Next to Musashigatsuji bus stop; walkable from Kanazawa Station",
+  "maps_query": "ガチャガチャの森 金沢エムザ店",
+  "verified": "2026-12-07",
+  "sources": [
+   "https://www.gachagachanomori.com/shoplist/",
+   "https://kaname-kanazawa.com/capsuletoy2026/"
+  ]
+ },
+ {
+  "id": "kanazawa-katamachi-cpla",
+  "city": "Kanazawa",
+  "district": "Katamachi / Korinbo",
+  "name_en": "#C-pla Kanazawa Katamachi",
+  "name_ja": "＃C-pla 金沢片町店",
+  "machines": 526,
+  "machines_note": "526 capsule lines (operator's store list, Dec 2026; reported as 526 machines at its Oct 2025 opening)",
+  "location": "Sunaba Building 1F, at the entrance to Tatemachi Street",
+  "genres": [
+   "kawaii",
+   "anime",
+   "miniature"
+  ],
+  "highlights": "The only #C-pla in the Hokuriku region, opened in October 2025 in Kanazawa's Katamachi nightlife district, with #C-pla originals and some store-limited colorways. Open late, so it works after dinner.",
+  "tags": [
+   "Open late",
+   "Only #C-pla in Hokuriku",
+   "Opened 2025"
+  ],
+  "address_ja": "石川県金沢市片町1-3-17 砂場ビル1F",
+  "hours": "10:00–22:00, no regular holidays",
+  "access": "Near Katamachi and Korinbo bus stops (about 15 minutes by bus from Kanazawa Station)",
+  "maps_query": "＃C-pla 金沢片町店",
+  "verified": "2026-12-07",
+  "sources": [
+   "https://ishikawa-style.com/cpla-kanazawakatamachi-open20260203/",
+   "https://gachaspot.jp/ja/area/ishikawa"
+  ]
+ },
+ {
+  "id": "nara-naramachi-pon",
+  "city": "Nara",
+  "district": "Naramachi",
+  "name_en": "Pon! Naramachi (Gachagacha no Mori)",
+  "name_ja": "Pon! ならまち店（ガチャガチャの森）",
+  "machines": 520,
+  "machines_note": "About 520 machines (operator's store list, Dec 2026)",
+  "location": "Street-level shop in the Mochiidono Center Gai arcade",
+  "genres": [
+   "japanese",
+   "miniature",
+   "anime",
+   "animals"
+  ],
+  "highlights": "Nara's go-to gacha store sits in the old Mochiidono shopping arcade between Kintetsu Nara Station and the Naramachi old town, with a golden Buddha photo panel outside and a foreign-currency exchange machine. It closes early, so visit before dinner.",
+  "tags": [
+   "Currency exchanger",
+   "Near Naramachi",
+   "Closes 18:00"
+  ],
+  "address_ja": "奈良県奈良市光明院町14-2",
+  "hours": "10:00–18:00, irregular holidays",
+  "access": "About a 10-minute walk from Kintetsu Nara Station",
+  "maps_query": "Pon! ならまち店",
+  "verified": "2026-12-07",
+  "sources": [
+   "https://www.gachagachanomori.com/shoplist/",
+   "https://yoshinomaho.com/gacha_pon_naramachi/"
+  ]
+ },
+ {
+  "id": "nara-saidaiji-cpla",
+  "city": "Nara",
+  "district": "Yamato-Saidaiji",
+  "name_en": "#C-pla Nara Family",
+  "name_ja": "＃C-pla ならファミリー店",
+  "machines": 672,
+  "machines_note": "672 capsule lines (operator's store list as compiled by gachaspot.jp, Dec 2026)",
+  "location": "Nara Family shopping mall 3F",
+  "genres": [
+   "anime",
+   "kawaii",
+   "miniature"
+  ],
+  "highlights": "A big #C-pla inside the Nara Family mall at Yamato-Saidaiji, a few minutes by Kintetsu train from Nara Park. Useful if you change trains at Saidaiji or want a rain-proof stop.",
+  "tags": [
+   "Rain-proof",
+   "By the station"
+  ],
+  "address_ja": "奈良県奈良市西大寺東町2-4-1 ならファミリー3F",
+  "hours": "Same as Nara Family mall",
+  "access": "Short walk from Kintetsu Yamato-Saidaiji Station",
+  "maps_query": "＃C-pla ならファミリー店",
+  "status_note": "We found this store on the chain's current store list but no press release or mall page, so check it is open before a special trip.",
+  "sources": [
+   "https://gachaspot.jp/ja/chain/c_pla"
+  ]
  }
 ]

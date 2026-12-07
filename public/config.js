@@ -5,7 +5,7 @@
 window.CONFIG = {
   SITE_NAME: "Gachapon Spot & Rare Item Finder",
   SITE_URL: "https://gacha.japantravellabs.com",   // your live domain (no trailing slash)
-  LAST_UPDATED: "2026-12-02",
+  LAST_UPDATED: "2026-12-07",
 
   // Awin: status only. Do NOT add Awin links (or placeholders) until the owner confirms approval.
   AWIN: { PUBLISHER_ID: "3174650", STATUS: "pending", TRIP_COM: "pending" },
@@ -36,6 +36,14 @@ window.CONFIG = {
                  url: "https://www.klook.com/en-US/search/result/?query=hiroshima%20miyajima%20tour" },
       Okinawa: { label: "Book an Okinawa Tour", sub: "Snorkeling, aquarium & island trips", provider: "Klook",
                  url: "https://www.klook.com/en-US/search/result/?query=okinawa%20tour" },
+      Kobe:    { label: "Book a Kobe Tour", sub: "Kobe beef, Chinatown & Arima Onsen", provider: "Klook",
+                 url: "https://www.klook.com/en-US/search/result/?query=kobe%20tour" },
+      Nara:    { label: "Book a Nara Tour", sub: "Nara Park deer & Todaiji", provider: "Klook",
+                 url: "https://www.klook.com/en-US/search/result/?query=nara%20tour" },
+      Kanazawa: { label: "Book a Kanazawa Tour", sub: "Kenrokuen, geisha district & Shirakawa-go", provider: "Klook",
+                 url: "https://www.klook.com/en-US/search/result/?query=kanazawa%20tour" },
+      Sendai:  { label: "Book a Sendai Tour", sub: "Matsushima, Zao & Tohoku day trips", provider: "Klook",
+                 url: "https://www.klook.com/en-US/search/result/?query=sendai%20tour" },
       Airport: { label: "Book an Airport Transfer", sub: "Skip the train with luggage", provider: "Klook",
                  url: "https://www.klook.com/en-US/search/result/?query=japan%20airport%20transfer" }
     },
