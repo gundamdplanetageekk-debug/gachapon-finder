@@ -1,6 +1,6 @@
 {
- "source_updated_at": "2026-12-10T07:51:57+09:00",
- "count": 48,
+ "source_updated_at": "2026-12-11T07:35:54+09:00",
+ "count": 50,
  "items": [
   {
    "id": "bandai-shiromofu-neko",
@@ -203,11 +203,17 @@
    "genre": "Art & Creators",
    "release": "2027-01",
    "release_label": "January 2027",
-   "price": null,
-   "kinds": null,
-   "lineup": [],
-   "description": "A new art & creators capsule toy from Kenelephant, out January 2027.",
-   "source_url": "https://koubo.jp/press-release/prtimes/c166988_r142",
+   "price": 500,
+   "kinds": 5,
+   "lineup": [
+    "招き猫",
+    "白猫",
+    "黒猫",
+    "茶トラ猫",
+    "灰色猫"
+   ],
+   "description": "A new art & creators capsule toy from Kenelephant with 5 designs to collect, out January 2027. ¥500 per spin.",
+   "source_url": "https://kenelestore.jp/products/gc0832c",
    "translated": false
   },
   {
@@ -271,11 +277,18 @@
    "genre": "Art & Creators",
    "release": "2027-01",
    "release_label": "January 2027",
-   "price": null,
-   "kinds": null,
-   "lineup": [],
-   "description": "A new art & creators capsule toy from Kenelephant, out January 2027.",
-   "source_url": "https://koubo.jp/press-release/prtimes/c166988_r142",
+   "price": 500,
+   "kinds": 6,
+   "lineup": [
+    "GRAY",
+    "SKY BLUE",
+    "BROWN",
+    "LIME GREEN",
+    "LIGHT PURPLE",
+    "IVORY"
+   ],
+   "description": "A new art & creators capsule toy from Kenelephant with 6 designs to collect, out January 2027. ¥500 per spin.",
+   "source_url": "https://kenelestore.jp/products/gc0828z",
    "translated": false
   },
   {
@@ -350,7 +363,7 @@
     "シャア専用ズゴック ver. A.N.I.M.E."
    ],
    "description": "A new mecha & robots capsule toy from Bandai with 4 designs to collect, out December 2026. ¥500 per spin.",
-   "source_url": "https://www.toy-people.com/jp/?p=113379",
+   "source_url": "https://gashapon.jp/products/detail.php?jan_code=4582770076615000",
    "translated": false
   },
   {
@@ -377,6 +390,25 @@
    "translated": false
   },
   {
+   "id": "bandai-pokemon-mega-raichu-xy",
+   "name": "ポケットモンスター 組立可動！メガライチュウX・メガライチュウY",
+   "name_ja": "ポケットモンスター 組立可動！メガライチュウX・メガライチュウY",
+   "maker": "Bandai",
+   "maker_ja": "バンダイ",
+   "genre": "Anime & Characters",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 800,
+   "kinds": 2,
+   "lineup": [
+    "メガライチュウX",
+    "メガライチュウY"
+   ],
+   "description": "A new anime & characters capsule toy from Bandai with 2 designs to collect, out December 2026. ¥800 per spin.",
+   "source_url": "https://gashapon.jp/products/detail.php?jan_code=4582770054156000",
+   "translated": false
+  },
+  {
    "id": "bandai-sanrio-miniature-candy-charm",
    "name": "サンリオキャラクターズ ミニチュアキャンディチャーム",
    "name_ja": "サンリオキャラクターズ ミニチュアキャンディチャーム",
@@ -396,7 +428,7 @@
     "ウサハナ"
    ],
    "description": "A new anime & characters capsule toy from Bandai with 6 designs to collect, out December 2026. ¥300 per spin.",
-   "source_url": "https://premium.gamepedia.jp/hobby/?p=308730",
+   "source_url": "https://gashapon.jp/products/detail.php?jan_code=4582770070729000",
    "translated": false
   },
   {
@@ -418,7 +450,7 @@
     "ドロロ兵長"
    ],
    "description": "A new anime & characters capsule toy from Bandai with 5 designs to collect, out December 2026. ¥400 per spin.",
-   "source_url": "https://www.toy-people.com/jp/?p=113385",
+   "source_url": "https://gashapon.jp/products/detail.php?jan_code=4582770130003000",
    "translated": false
   },
   {
@@ -474,6 +506,30 @@
    ],
    "description": "A new animals capsule toy from Kitan Club with 6 designs to collect, out December 2026. ¥300 per spin.",
    "source_url": "https://kitan.jp/products/kireinakurage_mc/",
+   "translated": false
+  },
+  {
+   "id": "kitan-osanpokaeru-fit-otenki",
+   "name": "おさんぽカエル Fit お天気チェック",
+   "name_ja": "おさんぽカエル Fit お天気チェック",
+   "maker": "Kitan Club",
+   "maker_ja": "キタンクラブ",
+   "genre": "Animals",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 300,
+   "kinds": 7,
+   "lineup": [
+    "青空",
+    "木漏れ日",
+    "大雨",
+    "もや",
+    "猛暑",
+    "月夜",
+    "シークレット"
+   ],
+   "description": "A new animals capsule toy from Kitan Club with 7 designs to collect, out December 2026. ¥300 per spin.",
+   "source_url": "https://kitan.jp/products/osanpokaeru_fitotenki/",
    "translated": false
   },
   {
