@@ -1727,9 +1727,9 @@
   "district": "Tokyo Station",
   "name_en": "Gashapon Bandai Official Shop at Tokyo Station",
   "name_ja": "ガシャポンバンダイオフィシャルショップ＠TOKYO STATION",
-  "machines": null,
-  "machines_note": "Machine count not published",
-  "location": "Tokyo Character Street, Tokyo Station Ichibangai",
+  "machines": 144,
+  "machines_note": "144 machines at opening (March 2025)",
+  "location": "Tokyo Character Street, B1, Yaesu side of Tokyo Station",
   "genres": [
    "anime"
   ],
@@ -1739,13 +1739,46 @@
    "Near shinkansen"
   ],
   "maps_query": "ガシャポンバンダイオフィシャルショップ＠TOKYO STATION",
-  "address_ja": "東京都千代田区丸の内1-9-1 東京駅一番街 東京キャラクターストリート",
-  "hours": "10:00–20:30",
+  "address_ja": "東京都千代田区丸の内1-9-1 東京駅一番街 地下1階 東京キャラクターストリート内",
+  "hours": "10:00–20:30 (open every day)",
   "access": "Tokyo Sta. Yaesu side, outside the ticket gates",
   "checked": "2026-12-11",
-  "verified_text": "📄 Listed as open in 2026 sources (latest: March 2026). Page checked Dec 11, 2026",
   "sources": [
+   "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/topics/20250307_tokyo_station.html",
+   "https://ampmedia.jp/2025/03/10/gashapon-bandai-officialshop-tokyo-station/",
    "https://www.gltjp.com/ja/directory/item/18777/"
+  ],
+  "verified": "2026-12-11"
+ },
+ {
+  "id": "ikebukuro-gashacoco",
+  "city": "Tokyo",
+  "district": "Ikebukuro",
+  "name_en": "gashacoco Ikebukuro",
+  "name_ja": "gashacoco池袋",
+  "machines": 1500,
+  "machines_note": "About 1,500 machines (GOOD LUCK TRIP, June 2026)",
+  "location": "Ikebukuro Kikumura Bldg 1F–B1F, East Exit side",
+  "genres": [
+   "anime",
+   "kawaii",
+   "miniature"
+  ],
+  "highlights": "A two-floor capsule toy shop close to Ikebukuro Station, open later than the Sunshine City stores. Bring cash: credit cards are reported as not accepted.",
+  "tags": [
+   "Open until 22:00",
+   "Near the station",
+   "No credit cards"
+  ],
+  "maps_query": "gashacoco池袋",
+  "address_ja": "東京都豊島区東池袋1-41-6 池袋菊村ビル 1F/B1F",
+  "hours": "11:00–22:00",
+  "access": "About 2 min from Ikebukuro Sta. East Exit",
+  "checked": "2026-12-11",
+  "verified_text": "📄 Listed as open in 2026 sources (latest: June 2026). Page checked Dec 11, 2026",
+  "sources": [
+   "https://cdn.gltjp.com/en/directory/item/17519",
+   "https://www.gltjp.com/en/article/item/21121/"
   ]
  }
 ]

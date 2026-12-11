@@ -81,6 +81,32 @@
       "tip": "Go early in the run, and early in the day, for the widest choice. It is in suburban Suma, so pair it with Suma Beach or the Suma Aqualife Park area.",
       "source_url": "https://www.atpress.ne.jp/news/647335",
       "last_verified": "2026-12-07"
+    },
+    {
+      "id": "little-toy-kingdom-kanazawa-mza-2026",
+      "name": "Little Toy Kingdom: Pick-Your-Own Capsule Toy Fair (Kanazawa M'za)",
+      "name_ja": "選べるカプセルトイ「小さなおもちゃの国」in金沢エムザ",
+      "city": "Kanazawa",
+      "start": "2026-12-18",
+      "end": "2027-01-12",
+      "venue": "Kanazawa M'za, 3F Cattleya Salon",
+      "venue_ja": "金沢エムザ 3階 カトレアサロン",
+      "address_en": "15-1 Musashimachi, Kanazawa, Ishikawa (Kanazawa M'za, across from Omicho Market)",
+      "access": "Next to the Musashigatsuji bus stop, across from Omicho Market; walkable from Kanazawa Station.",
+      "hours": "No event-only hours are listed; the 3F salon normally opens 10:00–18:30. Closes at 15:00 on December 31 and is closed January 1.",
+      "price": "Entry from ¥10 per person (a donation for disaster recovery). Capsule prices are not listed. Electronic money and QR code payments are not accepted, so bring cash.",
+      "price_short": "¥10 entry",
+      "free": false,
+      "summary": "A winter-holiday fair where you pick the capsule toy you want instead of leaving it to chance, held over the New Year period in a department store next to Omicho Market.",
+      "highlights": [
+        "Choose the exact design you want, no random draw",
+        "Runs over the New Year holidays",
+        "Stock is limited and items can sell out"
+      ],
+      "background": "Little Toy Kingdom is a touring pick-your-own capsule toy fair that moves between Japanese department stores, especially over the winter holidays.",
+      "tip": "The same building has a Gachagacha no Mori store, so you can follow a hand-picked haul with a few blind spins.",
+      "source_url": "https://www.kmza.jp/mz_event/capsuletoy_event/",
+      "last_verified": "2026-12-11"
     }
   ]
 }

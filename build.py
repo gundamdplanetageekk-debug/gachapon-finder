@@ -93,10 +93,10 @@ DISTRICTS = {
     },
     "ikebukuro": {
         "name": "Ikebukuro", "areas": ["Ikebukuro"],
-        "intro": "Ikebukuro is Tokyo's heavyweight for machine count: the Guinness-certified Gashapon Department Store in Sunshine City, plus a capsule corner of about 3,000 machines at Yodobashi by the station.",
+        "intro": "Ikebukuro is Tokyo's heavyweight for machine count: the Guinness-certified Gashapon Department Store in Sunshine City, plus a capsule corner of about 3,000 machines at Yodobashi and about 1,500 machines at gashacoco, both by the station.",
         "plan": ["Head to Sunshine City first for the World Import Mart store and the Alta branch of Gachagacha no Mori. It is about 8 minutes on foot from Ikebukuro Station.",
-                 "Spin your last coins at Yodobashi on the station's east side, which has the latest closing time of the three."],
-        "late": "Yodobashi's 5th floor, with store hours until 22:00.",
+                 "Spin your last coins at gashacoco or Yodobashi on the station's east side. Both are listed as open until 22:00."],
+        "late": "gashacoco and Yodobashi's 5th floor, both until 22:00.",
     },
     "shibuya-harajuku": {
         "name": "Shibuya & Harajuku", "areas": ["Shibuya", "Harajuku"],
