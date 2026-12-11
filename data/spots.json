@@ -1780,5 +1780,118 @@
    "https://cdn.gltjp.com/en/directory/item/17519",
    "https://www.gltjp.com/en/article/item/21121/"
   ]
+ },
+ {
+  "id": "umeda-bandai-official",
+  "city": "Osaka",
+  "district": "Umeda",
+  "name_en": "Gashapon Bandai Official Shop Umeda",
+  "name_ja": "ガシャポンバンダイオフィシャルショップ 梅田店",
+  "machines": 450,
+  "machines_note": "450 machines (official store page, Dec 2026)",
+  "location": "OS Building 1F, Komatsubara-cho",
+  "genres": [
+   "anime",
+   "kawaii"
+  ],
+  "highlights": "Bandai's own capsule toy shop on street level near Umeda Station, open until midnight every day, so it works as a last stop after dinner.",
+  "tags": [
+   "Bandai official",
+   "Open until midnight",
+   "Open daily"
+  ],
+  "maps_query": "ガシャポンバンダイオフィシャルショップ梅田店",
+  "address_ja": "大阪府大阪市北区小松原町3-3 OSビル1F",
+  "hours": "10:00–24:00",
+  "access": "5 min from JR Osaka Sta. (Midosuji Exit) or Umeda Sta. Exit 6",
+  "sources": [
+   "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/umeda/"
+  ],
+  "verified": "2026-12-11"
+ },
+ {
+  "id": "umeda-skybuilding-bandai",
+  "city": "Osaka",
+  "district": "Umeda",
+  "name_en": "Gashapon Bandai Official Shop Umeda Sky Building",
+  "name_ja": "ガシャポンバンダイオフィシャルショップ 梅田スカイビルタワーイースト3F店",
+  "machines": 320,
+  "machines_note": "320 machines (official store page, Dec 2026); opened February 2026",
+  "location": "Umeda Sky Building, Tower East 3F",
+  "genres": [
+   "anime",
+   "kawaii"
+  ],
+  "highlights": "An easy add-on if you are visiting the Umeda Sky Building observatory: a Bandai official shop on the third floor of the east tower, with more machines on the paid 40F observatory level.",
+  "tags": [
+   "Bandai official",
+   "Open daily",
+   "Sightseeing combo"
+  ],
+  "maps_query": "梅田スカイビル ガシャポンバンダイオフィシャルショップ",
+  "address_ja": "大阪府大阪市北区大淀中1-1-88 梅田スカイビルタワーイースト3F",
+  "hours": "10:30–21:30",
+  "access": "7 min walk from JR Osaka Sta. / 9 min from Umeda subway or Hankyu Osaka-umeda stations",
+  "sources": [
+   "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/umeda_skybldg/",
+   "https://animeanime.jp/release/prtimes/20260220/271295.html"
+  ],
+  "verified": "2026-12-11"
+ },
+ {
+  "id": "namba-walk-capsule-lab",
+  "city": "Osaka",
+  "district": "Namba",
+  "name_en": "CAPSULE LAB Namba Walk",
+  "name_ja": "カプセルラボ なんばウォーク店",
+  "machines": 300,
+  "machines_note": "300+ machines (mall's official shop page)",
+  "location": "Namba Walk underground mall, 3rd Avenue (Sanban-gai)",
+  "genres": [
+   "anime",
+   "kawaii"
+  ],
+  "highlights": "An underground stop in Namba Walk, the mall linking Namba's stations, so you can spin without going outside. Bring cash: the shop page lists it as cash only.",
+  "tags": [
+   "Cash only",
+   "Rain-proof"
+  ],
+  "maps_query": "カプセルラボ なんばウォーク",
+  "address_ja": "大阪府大阪市中央区 なんばウォーク三番街",
+  "hours": "10:00–21:00",
+  "access": "Inside Namba Walk, near Namba and Nipponbashi stations",
+  "sources": [
+   "https://walk.osaka-chikagai.jp/shopguide/587"
+  ],
+  "verified": "2026-12-11"
+ },
+ {
+  "id": "dotonbori-gurungurun",
+  "city": "Osaka",
+  "district": "Dotonbori",
+  "name_en": "Gurungurun Dotonbori Capsule Shotengai",
+  "name_ja": "ぐるんぐるん 大阪道頓堀カプセル商店街",
+  "machines": null,
+  "machines_note": "More than 333 kinds of capsule toys; machine count not published",
+  "location": "Nakaza Cuidaore Building 2F, Dotonbori",
+  "genres": [
+   "japanese",
+   "anime",
+   "kawaii"
+  ],
+  "highlights": "A capsule toy floor styled as a shopping street, right on Dotonbori, so it fits easily between takoyaki stalls and the Glico sign.",
+  "tags": [
+   "On Dotonbori",
+   "Open until 22:00"
+  ],
+  "maps_query": "ぐるんぐるん大阪道頓堀カプセル商店街",
+  "address_ja": "大阪府大阪市中央区道頓堀1-7-21 中座くいだおれビル2F",
+  "hours": "10:00–22:00",
+  "access": "4 min from Namba Sta. Exit 14 / 6 min from Osaka-Namba Sta. Exit 21",
+  "sources": [
+   "https://nakaza-cuidaore.com/shop/gurungurun/",
+   "https://nakaza-cuidaore.com/access/"
+  ],
+  "verified": "2026-12-11"
  }
 ]
