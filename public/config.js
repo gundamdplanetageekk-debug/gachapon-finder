@@ -5,7 +5,7 @@
 window.CONFIG = {
   SITE_NAME: "Gachapon Spot & Rare Item Finder",
   SITE_URL: "https://gacha.japantravellabs.com",   // your live domain (no trailing slash)
-  LAST_UPDATED: "2026-12-07",
+  LAST_UPDATED: "2026-12-11",
 
   // Awin: status only. Do NOT add Awin links (or placeholders) until the owner confirms approval.
   AWIN: { PUBLISHER_ID: "3174650", STATUS: "pending", TRIP_COM: "pending" },

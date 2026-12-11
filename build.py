@@ -52,7 +52,7 @@ CITY = {
 }
 CITY_INTRO = {
     "Tokyo": "Tokyo has the densest cluster of mega capsule toy stores on the planet, including the Guinness-certified world's largest in Ikebukuro. "
-             "Akihabara is the place for anime and quirky grown-up gacha, Harajuku and Shibuya lean kawaii and Japan-themed, and Ueno is panda country.",
+             "Akihabara is the place for anime and quirky grown-up gacha, Harajuku and Shibuya lean kawaii and Japan-themed, and Ueno keeps its panda theme.",
     "Osaka": "Osaka rivals Tokyo for sheer machine count. Umeda is home to West Japan's largest store, Nipponbashi's Otaroad is the otaku hub, "
              "and Namba and Shinsaibashi put big stores right on the main tourist routes from Kansai Airport.",
     "Kyoto": "Kyoto's best gachapon stores sit around Shijo-Kawaramachi, the city's main shopping crossroads, so you can work them in between temples, "
@@ -74,6 +74,48 @@ CITY_INTRO = {
     "Airport": "Japan's major airports have dedicated capsule toy corners, built so travelers can turn leftover yen coins into one last souvenir. "
                "Some are before security and some, like Kansai T2, even sit past passport control.",
 }
+# Tokyo neighborhood guides (/tokyo/<slug>/). Facts here must match data/spots.json.
+DISTRICTS = {
+    "shinjuku": {
+        "name": "Shinjuku", "areas": ["Shinjuku"],
+        "intro": "Shinjuku's big capsule toy stores sit on the east side of the station: a two-floor #C-pla near Shinjuku-sanchome and two Gachagacha no Mori shops in the Subnade underground mall.",
+        "plan": ["Do the two Subnade shops together. They are underground, so they work on rainy days, and they close at 21:00.",
+                 "Finish at #C-pla Adhoc Shinjuku, which stays open until 23:00."],
+        "late": "#C-pla Adhoc Shinjuku, until 23:00. The two Subnade shops close at 21:00.",
+    },
+    "akihabara": {
+        "name": "Akihabara", "areas": ["Akihabara"],
+        "intro": "Akihabara mixes Bandai's latest anime lines next to the station, Animate's capsule floors, and the old-school Gachapon Kaikan with its odd, grown-up picks.",
+        "plan": ["Start at Akihabara Gachapon Kaikan near Suehirocho, which closes first (20:00, or 19:00 on Sundays and holidays).",
+                 "Walk back toward the station via Animate Akihabara's ANNEX building.",
+                 "End at namco Akihabara 4F, one minute from the station and open until 23:00."],
+        "late": "The Bandai shops on namco Akihabara 4F, until 23:00.",
+    },
+    "ikebukuro": {
+        "name": "Ikebukuro", "areas": ["Ikebukuro"],
+        "intro": "Ikebukuro is Tokyo's heavyweight for machine count: the Guinness-certified Gashapon Department Store in Sunshine City, plus a capsule corner of about 3,000 machines at Yodobashi by the station.",
+        "plan": ["Head to Sunshine City first for the World Import Mart store and the Alta branch of Gachagacha no Mori. It is about 8 minutes on foot from Ikebukuro Station.",
+                 "Spin your last coins at Yodobashi on the station's east side, which has the latest closing time of the three."],
+        "late": "Yodobashi's 5th floor, with store hours until 22:00.",
+    },
+    "shibuya-harajuku": {
+        "name": "Shibuya & Harajuku", "areas": ["Shibuya", "Harajuku"],
+        "intro": "Shibuya has a three-floor #C-pla on Center-gai and two more shops within the station area. Harajuku's #C-pla+ on Takeshita Street is one stop away on the JR Yamanote Line.",
+        "plan": ["In Harajuku, spin at #C-pla+ while you walk Takeshita Street. It closes at 21:00.",
+                 "In Shibuya, go from Dream Capsule by the Hachiko exit to #C-pla Center-gai, then finish at TOYS SPOT PALO, open until 23:30."],
+        "late": "TOYS SPOT PALO Shibuya A2, until 23:30.",
+        "extra": "Smaller capsule corners listed in Tokyu's Shibuya guide (May 2026): Animate Shibuya (about 250 machines, Shibuya BEAM 3F), Yamada Denki LABI Shibuya (about 260 on 1F and 6F) and Hands Shibuya (about 150).",
+    },
+    "asakusa-ueno": {
+        "name": "Asakusa, Ueno & Tokyo Station", "areas": ["Asakusa", "Ueno", "Tokyo Station"],
+        "intro": "On Tokyo's east side you can spin beside Senso-ji temple, pick up panda capsules in Ueno, and use your last coins at Tokyo Station.",
+        "plan": ["Visit the two Hanayashiki shops in Asakusa early: they close at 18:00 and hours can change with the weather.",
+                 "Continue to Dream Capsule at Ueno Marui, a minute from Ueno Station.",
+                 "If you are leaving by shinkansen, stop at Bandai's shop on Tokyo Character Street."],
+        "late": "Bandai's Tokyo Station shop (until 20:30) and Dream Capsule Ueno Marui (until 20:00).",
+    },
+}
+DISTRICT_OF = {a: k for k, v in DISTRICTS.items() for a in v["areas"]}
 GENRE_LABEL = {"anime": "Anime & Games", "miniature": "Miniatures", "japanese": "Japanese Culture",
                "kawaii": "Kawaii Characters", "animals": "Animals", "premium": "Premium ¥500+"}
 GENRE_TEXT = {
@@ -190,6 +232,8 @@ def footer():
   <div class="wrap">
     <h3>Browse by area</h3>
     <div class="area-links">{''.join(f'<a class="chip" href="/{c["slug"]}/">{c["emoji"]} {e(c["name"])}</a>' for c in CITY.values())}<a class="chip" href="/new-releases/">🆕 New releases</a><a class="chip" href="/events/">🎪 Events</a><a class="chip" href="/guides/">📖 Gachapon guides</a><a class="chip" href="/my-list/">★ My list</a></div>
+    <h3>Tokyo by neighborhood</h3>
+    {district_chips()}
     <h3>More Japan travel tools</h3>
     <div class="promo" id="promo"></div>
     <div class="fine">
@@ -236,7 +280,8 @@ def spot_page(s):
     path = f'/spots/{s["id"]}/'
 
     genres_sentence = ", ".join(GENRE_TEXT[g] for g in s["genres"][:3])
-    size_sentence = ("It's one of the biggest capsule toy stores anywhere, so budget at least an hour." if n and n >= 2000 else
+    size_sentence = ("The operator hasn't published a machine count, so check recent photos if you want a very large selection." if not n else
+                     "It's one of the biggest capsule toy stores anywhere, so budget at least an hour." if n and n >= 2000 else
                      "With over a thousand machines, plan on 30–60 minutes to see everything." if n and n >= 1000 else
                      "It's big enough for a proper browse but quick to cover in 20–30 minutes." if n and n >= 400 else
                      "It's a quick stop, perfect for spending spare coins.")
@@ -272,11 +317,11 @@ def spot_page(s):
     facts.append(("Hours", e(s["hours"] or "Check before visiting")))
     if s["access"]: facts.append(("Access", e(s["access"])))
     facts.append(("Genres", ", ".join(e(GENRE_LABEL[g]) for g in s["genres"])))
-    facts.append(("Verified", f'✅ Confirmed open as of {e(nice_date(s["verified"]))}' if s.get("verified") else "⚠️ Not re-confirmed in 2026"))
+    facts.append(("Verified", f'✅ Confirmed open as of {e(nice_date(s["verified"]))}' if s.get("verified") else e(s.get("verified_text") or "⚠️ Not re-confirmed in 2026")))
     status_box = (f'<div class="status-note" role="note"><strong>Heads-up:</strong> {e(s["status_note"])}</div>' if s.get("status_note") else "")
     srcs = s.get("sources") or []
     sources_html = ("<h2>Sources</h2><p>Details on this page were checked against these public sources"
-                    + (f' on {e(nice_date(s["verified"]))}' if s.get("verified") else "") + ":</p><ul class=\"src-list\">"
+                    + (f' on {e(nice_date(s.get("verified") or s.get("checked")))}' if s.get("verified") or s.get("checked") else "") + ":</p><ul class=\"src-list\">"
                     + "".join(f'<li><a href="{e(u)}" target="_blank" rel="noopener nofollow">{e(urllib.parse.urlparse(u).netloc.removeprefix("www."))}</a></li>' for u in srcs)
                     + "</ul>") if srcs else ""
 
@@ -323,8 +368,9 @@ def spot_page(s):
   </article>
   {related_links(near[:4])}
   <p><a class="detail-link" style="margin-left:0" href="/{city["slug"]}/">See all {e(city["name"])} stores →</a></p>
+  {district_link(s)}
   {guides_box(SPOT_GUIDES)}
-  <p class="updated-note">Last checked {e(s.get("verified") or UPDATED)}. Machine counts and hours change. Confirm with the store before a special trip.</p>
+  <p class="updated-note">Last checked {e(s.get("verified") or s.get("checked") or UPDATED)}. Machine counts and hours change. Confirm with the store before a special trip.</p>
   <div data-ad="footer"></div>
 </main>
 {footer()}
@@ -333,13 +379,100 @@ def spot_page(s):
     write(path + "index.html", body)
 
 
+# ---------------------------------------------------------------- Tokyo neighborhood pages
+def district_link(s):
+    k = DISTRICT_OF.get(s["district"]) if s["city"] == "Tokyo" else None
+    if not k:
+        return ""
+    return f'<p><a class="detail-link" style="margin-left:0" href="/tokyo/{k}/">Gachapon in {e(DISTRICTS[k]["name"])}: neighborhood guide →</a></p>'
+
+
+def district_chips(current=""):
+    return '<div class="area-links">' + "".join(
+        f'<a class="chip" href="/tokyo/{k}/">{e(v["name"])}</a>' for k, v in DISTRICTS.items() if k != current) + "</div>"
+
+
+def store_card(i, s, key):
+    return f"""
+    <article class="card"><div class="card-body">
+      <span class="badge b-{e(key)}">#{i + 1} · {e(s["district"])}</span>
+      <h2><a href="/spots/{e(s["id"])}/" style="text-decoration:none">{e(s["name_en"])}</a></h2>
+      <p class="ja" lang="ja">{e(s["name_ja"])}</p>
+      <p class="meter-note" style="margin-top:6px">{e(s["machines_note"])}</p>
+      <p class="meter-note">🕒 {e(s["hours"] or "Check before visiting")}</p>
+      <p class="desc">{e(s["highlights"])}</p>
+      <div class="spot-actions"><a class="detail-link" style="margin:0" href="/spots/{e(s["id"])}/">Hours, address & tips →</a>
+      <button type="button" class="save-btn" data-save="{e(s["id"])}" aria-pressed="false"><span aria-hidden="true">☆</span> Save to my list</button></div>
+    </div></article>"""
+
+
+def district_page(k):
+    d = DISTRICTS[k]
+    items = by_size([s for s in SPOTS if s["city"] == "Tokyo" and s["district"] in d["areas"]])
+    path = f"/tokyo/{k}/"
+    h1 = f'Gachapon in {d["name"]}'
+    title = f'{h1}: {len(items)} Capsule Toy Stores ({UPDATED[:4]}) | {NAME}'
+    desc = f'Where to find gachapon in {d["name"]}, Tokyo: {len(items)} capsule toy stores with machine counts, opening hours, access and a suggested order to visit.'
+    top = items[0]
+    faq = [
+        (f'Which is the biggest gachapon store in {d["name"]}?', f'Of the stores listed here, {top["name_en"]} has the highest published count. {top["machines_note"]}.'),
+        (f'Which gachapon store in {d["name"]} is open latest?', d["late"]),
+        (f'Do I need cash for gachapon in {d["name"]}?', "Yes, bring cash. Most machines take ¥100 coins, and cashless machines are only available at some stores."),
+    ]
+    ld = [
+        {"@context": "https://schema.org", "@type": "ItemList", "name": h1, "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "url": f'{SITE}/spots/{s["id"]}/', "name": s["name_en"]} for i, s in enumerate(items)]},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Tokyo", "item": SITE + "/tokyo/"},
+            {"@type": "ListItem", "position": 3, "name": d["name"], "item": SITE + path}]},
+        {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
+    ]
+    write(path + "index.html", f"""{head(title, desc, path, ld)}
+{hero(e(h1), e(d["intro"]))}
+<main class="wrap" data-city="Tokyo">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/tokyo/">Tokyo</a> › {e(d["name"])}</nav>
+  <div data-ad="header"></div>
+  <article class="prose">
+    <h2>Suggested order</h2>
+    <ol>{"".join(f"<li>{e(x)}</li>" for x in d["plan"])}</ol>
+  </article>
+  <div class="list">{"".join(store_card(i, s, "Tokyo") for i, s in enumerate(items))}</div>
+  <article class="prose">
+    {f'<p>{e(d["extra"])}</p>' if d.get("extra") else ""}
+    <h2>FAQ</h2>
+    {"".join(f"<details><summary>{e(q)}</summary><div class='guide-body'><p>{e(a)}</p></div></details>" for q, a in faq)}
+    <h2>Other Tokyo neighborhoods</h2>
+  </article>
+  {district_chips(k)}
+  <p><a class="detail-link" style="margin-left:0" href="/tokyo/">All Tokyo stores →</a></p>
+  <div class="cta-box">{cta_block("Tokyo")}</div>
+  {guides_box(SPOT_GUIDES)}
+  <p class="updated-note">Machine counts and hours change. Each store page lists its sources and check date.</p>
+  <div data-ad="footer"></div>
+</main>
+{footer()}
+</body>
+</html>""")
+
+
+def city_events(key):
+    live = [(s, v) for s, v in events_visible() if s != "ended" and v["city"] == key]
+    if not live:
+        return ""
+    items = "".join(f'<a href="/events/{e(v["id"])}/"><span><b>{e(v["name"])}</b><small>{e(event_dates(v))}</small></span>'
+                    f'<span class="n">{"ON NOW" if s == "ongoing" else "SOON"}</span></a>' for s, v in live)
+    return f'<h2 class="sec-title">🎪 Gachapon events in {e(CITY[key]["name"])}</h2><div class="related">{items}</div>'
+
+
 # ---------------------------------------------------------------- area pages
 def area_page(key):
     c = CITY[key]
     items = by_size([s for s in SPOTS if s["city"] == key])
     path = f'/{c["slug"]}/'
     title = f'{c["title"]} ({len(items)} Mega Capsule Toy Shops, {UPDATED[:4]}) | {NAME}'
-    desc = f'The {len(items)} biggest gachapon (capsule toy) stores in {c["name"]}, ranked by machine count, with hours, access and tips.'
+    desc = f'{len(items)} big gachapon (capsule toy) stores in {c["name"]}, ranked by machine count, with hours, access and tips.'
     ld = [{"@context": "https://schema.org", "@type": "ItemList", "name": c["title"], "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "url": f'{SITE}/spots/{s["id"]}/', "name": s["name_en"]} for i, s in enumerate(items)]}]
     rows = "".join(f"""
@@ -358,7 +491,9 @@ def area_page(key):
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › {e(c["name"])}</nav>
   <div data-ad="header"></div>
   <div class="cta-box">{cta_block(key)}</div>
+  {('<h2 class="sec-title">Browse by neighborhood</h2>' + district_chips()) if key == "Tokyo" else ""}
   <div class="list">{rows}</div>
+  {city_events(key)}
   <p style="margin-top:20px"><a class="btn-reset" style="text-decoration:none" href="/?area={e(key)}">Search & filter all stores →</a></p>
   {guides_box(SPOT_GUIDES)}
   <div data-ad="footer"></div>
@@ -876,7 +1011,7 @@ def legal_pages():
 
 
 def extras():
-    urls = (["/"] + [f'/{c["slug"]}/' for c in CITY.values()] + [f'/spots/{s["id"]}/' for s in SPOTS]
+    urls = (["/"] + [f'/{c["slug"]}/' for c in CITY.values()] + [f"/tokyo/{k}/" for k in DISTRICTS] + [f'/spots/{s["id"]}/' for s in SPOTS]
             + ["/guides/"] + [f'/guides/{g["slug"]}/' for g in GUIDES] + [f"/{k}/" for k in LEGAL]
             + (["/new-releases/"] + [f"/new-releases/{m}/" for m in release_months()] if RELEASES else [])
             + (["/events/"] + [f'/events/{v["id"]}/' for _s, v in events_visible()] if events_visible() else []))
@@ -904,6 +1039,8 @@ if __name__ == "__main__":
         spot_page(s)
     for k in CITY:
         area_page(k)
+    for k in DISTRICTS:
+        district_page(k)
     index_page()
     mylist_page()
     print(f"Built {extras()} pages for {SITE}")

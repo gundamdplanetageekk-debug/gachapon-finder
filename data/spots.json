@@ -14,7 +14,7 @@
    "premium",
    "miniature"
   ],
-  "highlights": "The world's largest gachapon store, with Bandai's official shop inside. Anime lines are grouped by series, so you can find your fandom fast.",
+  "highlights": "The world's largest gachapon store, with Bandai's official shop inside. Anime lines are grouped by series, so you can find your fandom fast. The Gashapon Bandai Official Shop at Sunshine City was renewed in October 2026 with a reported 888 machine slots.",
   "tags": [
    "World's largest",
    "Bandai official",
@@ -28,7 +28,8 @@
   "sources": [
    "https://bandainamco-am.co.jp/others/capsule-toy-store/store/ikebukuro/",
    "https://bandainamco-am.co.jp/others/capsule-toy-store/store/ikebukuro/special/",
-   "https://www.fun-japan.jp/jp/articles/13963"
+   "https://www.fun-japan.jp/jp/articles/13963",
+   "https://www.haveagood-holiday.com/en/articles/gashapon-bandai-official-shop-ikebukuro-renewal-888-machines"
   ]
  },
  {
@@ -67,8 +68,8 @@
   "district": "Akihabara",
   "name_en": "Gashapon Department Store Akihabara",
   "name_ja": "ガシャポンのデパート 秋葉原店",
-  "machines": 500,
-  "machines_note": "About 500 machines",
+  "machines": 800,
+  "machines_note": "About 800 machines, counted together with the adjacent Gashapon Bandai Official Shop on the same floor (official page, December 2026)",
   "location": "namco Akihabara 4F, 1 min from Akihabara Sta.",
   "genres": [
    "anime",
@@ -84,8 +85,9 @@
   "address_ja": "東京都千代田区外神田1-15-9 namco秋葉原店4F",
   "hours": "10:00–23:00",
   "access": "1 min from JR Akihabara Sta.",
-  "verified": "2026-12-02",
+  "verified": "2026-12-11",
   "sources": [
+   "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/akihabara/",
    "https://bandainamco-am.co.jp/others/capsule-toy-store/store/akihabara/"
   ]
  },
@@ -220,7 +222,7 @@
    "kawaii",
    "miniature"
   ],
-  "highlights": "Sanrio, Disney and Chiikawa lines, plus tiny brand-bag and cosmetics miniatures. Many guests from nearby hotels stop by, and it's a great rainy-day option. A second branch, Subnade EAST (about 450 machines), opened in the same underground mall in March 2026.",
+  "highlights": "Sanrio, Disney and Chiikawa lines, plus tiny brand-bag and cosmetics miniatures. Many guests from nearby hotels stop by, and it's a great rainy-day option. A second branch, Subnade EAST, opened in the same underground mall in March 2026.",
   "tags": [
    "Rain-proof",
    "Near hotels"
@@ -279,7 +281,7 @@
    "kawaii",
    "anime"
   ],
-  "highlights": "Panda capsules are always in stock, which makes them a perfect Ueno Zoo souvenir. On a typical day about 70% of shoppers are visitors from overseas.",
+  "highlights": "Panda capsules are always in stock, a nod to Ueno's long love of pandas (Ueno Zoo's last giant pandas returned to China in January 2026). On a typical day about 70% of shoppers are visitors from overseas.",
   "tags": [
    "Panda specials",
    "Visitor favorite"
@@ -1515,6 +1517,235 @@
   "status_note": "We found this store on the chain's current store list but no press release or mall page, so check it is open before a special trip.",
   "sources": [
    "https://gachaspot.jp/ja/chain/c_pla"
+  ]
+ },
+ {
+  "id": "shinjuku-cpla-adhoc",
+  "city": "Tokyo",
+  "district": "Shinjuku",
+  "name_en": "#C-pla Adhoc Shinjuku",
+  "name_ja": "#C-pla アドホック新宿店",
+  "machines": 2200,
+  "machines_note": "About 2,200 capsule lines (announced for the February 2025 opening)",
+  "location": "Adhoc Shinjuku building, 1F–2F",
+  "genres": [
+   "anime",
+   "kawaii"
+  ],
+  "highlights": "A two-floor #C-pla near Shinjuku-sanchome with about 2,200 capsule lines, and the chain's 200th store. Open until 23:00, so it works after dinner.",
+  "tags": [
+   "Two floors",
+   "Open until 23:00",
+   "Opened 2025"
+  ],
+  "maps_query": "#C-pla アドホック新宿店",
+  "address_ja": "東京都新宿区新宿3-15-11 アドホック新宿1F・2F",
+  "hours": "10:00–23:00",
+  "access": "3 min from Shinjuku-sanchome Sta. / 5 min from Shinjuku Sta.",
+  "checked": "2026-12-11",
+  "verified_text": "📄 Listed as open in 2026 sources (latest: September 2026). Page checked Dec 11, 2026",
+  "sources": [
+   "https://www.atpress.ne.jp/news/426972",
+   "https://gacha-hiroba.com/guide/tokyo-large-gacha-guide.html"
+  ]
+ },
+ {
+  "id": "shinjuku-gachamori-east",
+  "city": "Tokyo",
+  "district": "Shinjuku",
+  "name_en": "Gachagacha no Mori Shinjuku Subnade EAST",
+  "name_ja": "ガチャガチャの森 新宿サブナードEAST店",
+  "machines": 502,
+  "machines_note": "502 machines at its March 6, 2026 opening",
+  "location": "Subnade underground mall",
+  "genres": [
+   "kawaii",
+   "miniature"
+  ],
+  "highlights": "The chain's second shop in the Subnade underground mall, opened in March 2026. Pair it with the larger original branch without going outside.",
+  "tags": [
+   "Rain-proof",
+   "Opened 2026"
+  ],
+  "maps_query": "ガチャガチャの森 新宿サブナードEAST店",
+  "address_ja": "東京都新宿区歌舞伎町1丁目 新宿サブナード内",
+  "hours": "10:30–21:00",
+  "access": "Inside Shinjuku Subnade, the underground mall connected to Shinjuku Sta.",
+  "checked": "2026-12-11",
+  "verified_text": "📄 Listed as open in 2026 sources (latest: March 2026). Page checked Dec 11, 2026",
+  "sources": [
+   "https://www.value-press.com/pressrelease/370090",
+   "https://www.luluarq.co.jp/news/detail/219.html"
+  ]
+ },
+ {
+  "id": "ikebukuro-yodobashi",
+  "city": "Tokyo",
+  "district": "Ikebukuro",
+  "name_en": "Yodobashi Camera Ikebukuro Capsule Toy Corner",
+  "name_ja": "ヨドバシカメラ マルチメディア池袋 カプセルトイコーナー",
+  "machines": 3000,
+  "machines_note": "About 3,000 machines on the 5th floor (as reported around the June 30, 2026 opening)",
+  "location": "Yodobashi Camera Multimedia Ikebukuro 5F",
+  "genres": [
+   "anime",
+   "miniature"
+  ],
+  "highlights": "A very large capsule corner on the toy floor of Yodobashi's flagship electronics store, which opened on June 30, 2026 at Ikebukuro Station's east exit.",
+  "tags": [
+   "By the station",
+   "Opened 2026"
+  ],
+  "maps_query": "ヨドバシカメラ マルチメディア池袋 カプセルトイコーナー",
+  "address_ja": "東京都豊島区南池袋1-28-1 ヨドバシカメラ マルチメディア池袋5F",
+  "hours": "9:30–22:00 (store hours)",
+  "access": "Ikebukuro Sta. East Exit",
+  "checked": "2026-12-11",
+  "verified_text": "📄 Listed as open in 2026 sources (latest: July 2026). Page checked Dec 11, 2026",
+  "sources": [
+   "https://www.wwdjapan.com/articles/2438229",
+   "https://www.fashionsnap.com/article/2026-06-29/yodobashi-ikebukuro-preview/",
+   "https://www.watch.impress.co.jp/docs/news/2119598.html"
+  ]
+ },
+ {
+  "id": "akiba-animate-capsule",
+  "city": "Tokyo",
+  "district": "Akihabara",
+  "name_en": "POP @P CAPSULE at Animate Akihabara",
+  "name_ja": "アニメイト秋葉原 POP @P CAPSULE -AKIHABARA-",
+  "machines": null,
+  "machines_note": "Machine count not published. The capsule floor covers B1 and 1F of the ANNEX A building",
+  "location": "Animate Akihabara ANNEX A, B1–1F",
+  "genres": [
+   "anime"
+  ],
+  "highlights": "A two-level space dedicated to capsule toys, opened on August 8, 2026 when the anime goods chain Animate renovated its Akihabara store.",
+  "tags": [
+   "Two floors",
+   "Opened 2026"
+  ],
+  "maps_query": "アニメイト秋葉原 POP @P CAPSULE -AKIHABARA-",
+  "address_ja": "東京都千代田区外神田4-3-1 アニメイト秋葉原 ANNEX A館B1・1F",
+  "hours": "Weekdays 10:00–21:00, weekends & holidays 10:00–20:00",
+  "access": "",
+  "checked": "2026-12-11",
+  "verified_text": "📄 Listed as open in 2026 sources (latest: August 2026). Page checked Dec 11, 2026",
+  "sources": [
+   "https://www.tv-tokyo.co.jp/plus/external-pr/entry/205248.html"
+  ]
+ },
+ {
+  "id": "shibuya-dreamcapsule-magnet",
+  "city": "Tokyo",
+  "district": "Shibuya",
+  "name_en": "Dream Capsule MAGNET by SHIBUYA109",
+  "name_ja": "ドリームカプセル MAGNET by SHIBUYA109",
+  "machines": 800,
+  "machines_note": "More than 800 capsule lines (Tokyu's Shibuya guide, May 2026)",
+  "location": "MAGNET by SHIBUYA109 5F",
+  "genres": [
+   "anime",
+   "kawaii"
+  ],
+  "highlights": "Right by the Hachiko exit and the Scramble Crossing, on the 5th floor of MAGNET by SHIBUYA109. Cash only, so bring coins or notes.",
+  "tags": [
+   "Station area",
+   "Cash only"
+  ],
+  "maps_query": "ドリームカプセル MAGNET by SHIBUYA109",
+  "address_ja": "東京都渋谷区神南1-23-10 MAGNET by SHIBUYA109 5F",
+  "hours": "10:00–21:00",
+  "access": "Just outside Shibuya Sta. Hachiko Exit",
+  "checked": "2026-12-11",
+  "verified_text": "📄 Listed as open in 2026 sources (latest: May 2026). Page checked Dec 11, 2026",
+  "sources": [
+   "https://www.tokyu.co.jp/area/shibuya/article/arti-01KSHG80C37HCP057C3M0PEQ44/"
+  ]
+ },
+ {
+  "id": "shibuya-toys-spot-palo",
+  "city": "Tokyo",
+  "district": "Shibuya",
+  "name_en": "TOYS SPOT PALO Shibuya A2",
+  "name_ja": "TOYS SPOT PALO 渋谷A2ビル店",
+  "machines": 240,
+  "machines_note": "About 240 machines (Tokyu's Shibuya guide, May 2026)",
+  "location": "A2 Building 2F, on Bunkamura-dori",
+  "genres": [
+   "kawaii",
+   "miniature"
+  ],
+  "highlights": "A late-opening shop on Bunkamura-dori that opened in May 2024. Some of its own machines take e-money and QR payment.",
+  "tags": [
+   "Open late",
+   "Cashless machines",
+   "Opened 2024"
+  ],
+  "maps_query": "TOYS SPOT PALO 渋谷A2ビル店",
+  "address_ja": "東京都渋谷区宇田川町28-3 アンテナGSビル（A2ビル）2F",
+  "hours": "10:00–23:30",
+  "access": "",
+  "checked": "2026-12-11",
+  "verified_text": "📄 Listed as open in 2026 sources (latest: May 2026). Page checked Dec 11, 2026",
+  "sources": [
+   "https://www.tokyu.co.jp/area/shibuya/article/arti-01KSHG80C37HCP057C3M0PEQ44/"
+  ]
+ },
+ {
+  "id": "asakusa-bandai-official",
+  "city": "Tokyo",
+  "district": "Asakusa",
+  "name_en": "Gashapon Bandai Official Shop Asakusa Hanayashiki",
+  "name_ja": "ガシャポンバンダイオフィシャルショップ 浅草花やしき店",
+  "machines": 300,
+  "machines_note": "300 machines announced for its March 4, 2026 opening",
+  "location": "Hanayashiki free-entry zone, near Senso-ji",
+  "genres": [
+   "anime",
+   "japanese"
+  ],
+  "highlights": "Bandai's own shop, opened in March 2026 outside the Hanayashiki amusement park gates, at the same site as the Gashapon Department Store. No park ticket needed.",
+  "tags": [
+   "Official Bandai shop",
+   "Free entry",
+   "Opened 2026"
+  ],
+  "maps_query": "ガシャポンバンダイオフィシャルショップ 浅草花やしき店",
+  "address_ja": "東京都台東区浅草2-28-1 浅草花やしき（園外・入園無料エリア）",
+  "hours": "10:00–18:00 (may vary with season/weather)",
+  "access": "5 min from Asakusa Sta. (Tsukuba Express), 10 min from the Ginza, Asakusa and Tobu lines",
+  "checked": "2026-12-11",
+  "verified_text": "📄 Listed as open in 2026 sources (latest: March 2026). Page checked Dec 11, 2026",
+  "sources": [
+   "https://animeanime.jp/release/prtimes/20260225/271760.html"
+  ]
+ },
+ {
+  "id": "tokyo-station-bandai-official",
+  "city": "Tokyo",
+  "district": "Tokyo Station",
+  "name_en": "Gashapon Bandai Official Shop at Tokyo Station",
+  "name_ja": "ガシャポンバンダイオフィシャルショップ＠TOKYO STATION",
+  "machines": null,
+  "machines_note": "Machine count not published",
+  "location": "Tokyo Character Street, Tokyo Station Ichibangai",
+  "genres": [
+   "anime"
+  ],
+  "highlights": "Bandai's shop on Tokyo Character Street, an easy last spin before a shinkansen. It is outside the ticket gates on the Yaesu side.",
+  "tags": [
+   "Official Bandai shop",
+   "Near shinkansen"
+  ],
+  "maps_query": "ガシャポンバンダイオフィシャルショップ＠TOKYO STATION",
+  "address_ja": "東京都千代田区丸の内1-9-1 東京駅一番街 東京キャラクターストリート",
+  "hours": "10:00–20:30",
+  "access": "Tokyo Sta. Yaesu side, outside the ticket gates",
+  "checked": "2026-12-11",
+  "verified_text": "📄 Listed as open in 2026 sources (latest: March 2026). Page checked Dec 11, 2026",
+  "sources": [
+   "https://www.gltjp.com/ja/directory/item/18777/"
   ]
  }
 ]
