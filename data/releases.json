@@ -1,6 +1,6 @@
 {
- "source_updated_at": "2026-12-13T07:30:24+09:00",
- "count": 50,
+ "source_updated_at": "2026-12-14T07:52:19+09:00",
+ "count": 58,
  "items": [
   {
    "id": "bandai-shiromofu-neko",
@@ -330,6 +330,27 @@
    "translated": false
   },
   {
+   "id": "kitan-cats-and-goldfish-2",
+   "name": "猫と金魚 ～其の二～",
+   "name_ja": "猫と金魚 ～其の二～",
+   "maker": "Kitan Club",
+   "maker_ja": "キタンクラブ",
+   "genre": "Animals",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 500,
+   "kinds": 4,
+   "lineup": [
+    "茶トラと金魚（白に赤）",
+    "黒猫と金魚（赤）",
+    "ぶち猫と金魚（赤に白）",
+    "サバトラ白猫と金魚（キャリコ）"
+   ],
+   "description": "A new animals capsule toy from Kitan Club with 4 designs to collect, out December 2026. ¥500 per spin.",
+   "source_url": "https://kitan.jp/products/cats_and_goldfish2/",
+   "translated": false
+  },
+  {
    "id": "auto-95a370418d",
    "name": "正規ライセンス プルバック スズキ キャリイ",
    "name_ja": "正規ライセンス プルバック スズキ キャリイ",
@@ -367,6 +388,27 @@
    "translated": false
   },
   {
+   "id": "kitan-komatsuzaki-iruka",
+   "name": "小松崎茂 イルカがせめてきたぞっ コレクションアソート",
+   "name_ja": "小松崎茂 イルカがせめてきたぞっ コレクションアソート",
+   "maker": "Kitan Club",
+   "maker_ja": "キタンクラブ",
+   "genre": "Art & Creators",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 400,
+   "kinds": 4,
+   "lineup": [
+    "フィギュア（組み立て式）",
+    "アクリルキーホルダー（A）",
+    "アクリルキーホルダー（B）",
+    "缶バッヂ"
+   ],
+   "description": "A new art & creators capsule toy from Kitan Club with 4 designs to collect, out December 2026. ¥400 per spin.",
+   "source_url": "https://kitan.jp/products/komatsuzaki_iruka/",
+   "translated": false
+  },
+  {
    "id": "bandai-mizuno-glove-2",
    "name": "ミズノ 野球グローブコレクション 第2弾",
    "name_ja": "ミズノ 野球グローブコレクション 第2弾",
@@ -390,6 +432,22 @@
    "translated": false
   },
   {
+   "id": "tarts-pokemon-yummy-miyabi",
+   "name": "ポケモン Yummy! スイーツマスコット ～みやびなおかし～",
+   "name_ja": "ポケモン Yummy! スイーツマスコット ～みやびなおかし～",
+   "maker": "Takara Tomy A.R.T.S",
+   "maker_ja": "タカラトミーアーツ",
+   "genre": "Anime & Characters",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 400,
+   "kinds": 4,
+   "lineup": [],
+   "description": "A new anime & characters capsule toy from Takara Tomy A.R.T.S with 4 designs to collect, out December 2026. ¥400 per spin.",
+   "source_url": "https://www.takaratomy-arts.co.jp/items/item.html?n=Y901201",
+   "translated": false
+  },
+  {
    "id": "bandai-pokemon-mega-raichu-xy",
    "name": "ポケットモンスター 組立可動！メガライチュウX・メガライチュウY",
    "name_ja": "ポケットモンスター 組立可動！メガライチュウX・メガライチュウY",
@@ -406,6 +464,28 @@
    ],
    "description": "A new anime & characters capsule toy from Bandai with 2 designs to collect, out December 2026. ¥800 per spin.",
    "source_url": "https://gashapon.jp/products/detail.php?jan_code=4582770054156000",
+   "translated": false
+  },
+  {
+   "id": "bandai-disney-bonbondrop-charm",
+   "name": "ディズニーキャラクター ボンボンドロップミニチュアチャーム",
+   "name_ja": "ディズニーキャラクター ボンボンドロップミニチュアチャーム",
+   "maker": "Bandai",
+   "maker_ja": "バンダイ",
+   "genre": "Brand Collabs",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 400,
+   "kinds": 5,
+   "lineup": [
+    "ズートピア",
+    "ベイマックス",
+    "モンスターズ・インク",
+    "スティッチ＆エンジェル",
+    "くまのプーさん"
+   ],
+   "description": "A new brand collabs capsule toy from Bandai with 5 designs to collect, out December 2026. ¥400 per spin.",
+   "source_url": "https://www.inside-games.jp/article/2026/12/01/191897.html",
    "translated": false
   },
   {
@@ -467,6 +547,27 @@
    "lineup": [],
    "description": "A new anime & characters capsule toy from Bandai, out December 2026. ¥400 per spin.",
    "source_url": "https://www.toy-people.com/jp/release-date/202612",
+   "translated": false
+  },
+  {
+   "id": "bandai-capchara-pandorobou-2",
+   "name": "カプキャラ パンどろぼう2",
+   "name_ja": "カプキャラ パンどろぼう2",
+   "maker": "Bandai",
+   "maker_ja": "バンダイ",
+   "genre": "Anime & Characters",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 500,
+   "kinds": 4,
+   "lineup": [
+    "パンどろぼう（サササッ）",
+    "パンどろぼう（ぶどうパン）",
+    "パンどろぼう（のぞいてみるか）",
+    "おにぎりぼうや"
+   ],
+   "description": "A new anime & characters capsule toy from Bandai with 4 designs to collect, out December 2026. ¥500 per spin.",
+   "source_url": "https://www.inside-games.jp/article/2026/12/02/191948.html",
    "translated": false
   },
   {
@@ -694,6 +795,45 @@
    "translated": true
   },
   {
+   "id": "sota-eldenring-magnet",
+   "name": "ELDEN RING マグネットマスコット",
+   "name_ja": "ELDEN RING マグネットマスコット",
+   "maker": "STUDIO SO-TA",
+   "maker_ja": "STUDIO SO-TA",
+   "genre": "Brand Collabs",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 500,
+   "kinds": 6,
+   "lineup": [
+    "マレニアの翼兜",
+    "ラダーンの赤髪兜",
+    "戦鬼の兜",
+    "魔女の輝石頭",
+    "しろがねの覆面",
+    "霊馬トレント"
+   ],
+   "description": "A new brand collabs capsule toy from STUDIO SO-TA with 6 designs to collect, out December 2026. ¥500 per spin.",
+   "source_url": "https://www.toy-people.com/jp/?p=112482",
+   "translated": false
+  },
+  {
+   "id": "tarts-et-meibamen",
+   "name": "E.T. 名場面コレクション -ボクたちの大好きなE.T.-",
+   "name_ja": "E.T. 名場面コレクション -ボクたちの大好きなE.T.-",
+   "maker": "Takara Tomy A.R.T.S",
+   "maker_ja": "タカラトミーアーツ",
+   "genre": "Brand Collabs",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 400,
+   "kinds": 5,
+   "lineup": [],
+   "description": "A new brand collabs capsule toy from Takara Tomy A.R.T.S with 5 designs to collect, out December 2026. ¥400 per spin.",
+   "source_url": "https://www.takaratomy-arts.co.jp/items/item.html?n=Y913075",
+   "translated": false
+  },
+  {
    "id": "kenele-cookiedog",
    "name": "Cookie Dog Mascot Charms",
    "name_ja": "クッキードッグ マスコットチャーム",
@@ -708,6 +848,22 @@
    "description": "Mascot charms in the original colors, with glitter and glow-in-the-dark versions also planned.",
    "source_url": "https://bestcalendar.jp/press/148674",
    "translated": true
+  },
+  {
+   "id": "tarts-carebears-illit",
+   "name": "Care Bears™ × ILLIT フィギュアマスコット",
+   "name_ja": "Care Bears™ × ILLIT フィギュアマスコット",
+   "maker": "Takara Tomy A.R.T.S",
+   "maker_ja": "タカラトミーアーツ",
+   "genre": "Brand Collabs",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 500,
+   "kinds": 5,
+   "lineup": [],
+   "description": "A new brand collabs capsule toy from Takara Tomy A.R.T.S with 5 designs to collect, out December 2026. ¥500 per spin.",
+   "source_url": "https://www.takaratomy-arts.co.jp/items/item.html?n=Y908521",
+   "translated": false
   },
   {
    "id": "bandai-ccsakura-sanrio-charm",
@@ -735,7 +891,7 @@
    "release": "2026-12",
    "release_label": "December 2026",
    "price": null,
-   "kinds": null,
+   "kinds": 5,
    "lineup": [],
    "description": "A brand collab that recreates the world of the American beer brand Budweiser as miniature mascots.",
    "source_url": "https://bestcalendar.jp/press/148674",
