@@ -9,6 +9,7 @@ Run:  python3 build.py        (needs Node.js only to read config.js; falls back 
 """
 import json, html, os, re, shutil, subprocess, urllib.parse
 from guides import GUIDES, SOURCES as GUIDE_SOURCES
+from best import PAGES as BEST_PAGES, select as best_select
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -251,7 +252,7 @@ def footer():
 <footer>
   <div class="wrap">
     <h3>Browse by area</h3>
-    <div class="area-links">{''.join(f'<a class="chip" href="/{c["slug"]}/">{c["emoji"]} {e(c["name"])}</a>' for c in CITY.values())}<a class="chip" href="/new-releases/">🆕 New releases</a><a class="chip" href="/events/">🎪 Events</a><a class="chip" href="/guides/">📖 Gachapon guides</a><a class="chip" href="/my-list/">★ My list</a></div>
+    <div class="area-links">{''.join(f'<a class="chip" href="/{c["slug"]}/">{c["emoji"]} {e(c["name"])}</a>' for c in CITY.values())}<a class="chip" href="/new-releases/">🆕 New releases</a><a class="chip" href="/events/">🎪 Events</a><a class="chip" href="/guides/">📖 Gachapon guides</a><a class="chip" href="/best/">🏆 Best of</a><a class="chip" href="/my-list/">★ My list</a></div>
     <h3>Tokyo by neighborhood</h3>
     {district_chips()}
     <h3>Osaka by neighborhood</h3>
@@ -391,6 +392,7 @@ def spot_page(s):
   {related_links(near[:4])}
   <p><a class="detail-link" style="margin-left:0" href="/{city["slug"]}/">See all {e(city["name"])} stores →</a></p>
   {district_link(s)}
+  {('<h2 class="sec-title">Featured in</h2>' + best_links(spot_id=s["id"])) if best_links(spot_id=s["id"]) else ""}
   {guides_box(SPOT_GUIDES)}
   <p class="updated-note">Last checked {e(s.get("verified") or s.get("checked") or UPDATED)}. Machine counts and hours change. Confirm with the store before a special trip.</p>
   <div data-ad="footer"></div>
@@ -519,6 +521,7 @@ def area_page(key):
   {('<h2 class="sec-title">Browse by neighborhood</h2>' + district_chips(key)) if key in ("Tokyo", "Osaka") else ""}
   <div class="list">{rows}</div>
   {city_events(key)}
+  <h2 class="sec-title">Choose by what you need</h2>{best_links()}
   <p style="margin-top:20px"><a class="btn-reset" style="text-decoration:none" href="/?area={e(key)}">Search & filter all stores →</a></p>
   {guides_box(SPOT_GUIDES)}
   <div data-ad="footer"></div>
@@ -595,6 +598,11 @@ def index_page():
     {guide_links([g["slug"] for g in GUIDES])}
   </section>
 
+  <section class="guide" aria-labelledby="bestTitle">
+    <h2 class="sec-title" id="bestTitle">🏆 Pick by what you need</h2>
+    <p class="sec-sub">Biggest, open late, near the station and more.</p>
+    {best_links()}
+  </section>
 {events_teaser()}
 {releases_teaser()}
   <section class="guide" aria-labelledby="allTitle">
@@ -869,6 +877,93 @@ def events_pages():
 </body>
 </html>""")
 
+# ---------------------------------------------------------------- traveler-intent lists (best.py)
+BEST = [(p, best_select(p, SPOTS)) for p in BEST_PAGES]
+
+
+def best_links(current="", spot_id=""):
+    items = [(p, lst) for p, lst in BEST if p["slug"] != current and (not spot_id or any(s["id"] == spot_id for s, _ in lst))]
+    if not items:
+        return ""
+    return '<div class="related">' + "".join(
+        f'<a href="/best/{p["slug"]}/"><span><b>{e(p["emoji"])} {e(p["h1"])}</b><small>{e(p["lead"])}</small></span><span class="n">→</span></a>'
+        for p, _ in items) + "</div>"
+
+
+def best_card(i, s, why):
+    return f"""
+    <article class="card"><div class="card-body">
+      <span class="badge b-{e(s["city"])}">#{i + 1} · {e(s["district"] if s["city"] == "Airport" or s["district"] == s["city"] else s["district"] + ", " + s["city"])}</span>
+      <h2><a href="/spots/{e(s["id"])}/" style="text-decoration:none">{e(s["name_en"])}</a></h2>
+      <p class="ja" lang="ja">{e(s["name_ja"])}</p>
+      <p class="desc">{e(why)}</p>
+      {"" if why.startswith("Listed hours") else f'<p class="meter-note">🕒 {e(s["hours"] or "Check before visiting")}</p>'}
+      <div class="spot-actions"><a class="detail-link" style="margin:0" href="/spots/{e(s["id"])}/">Hours, address & tips →</a>
+      <button type="button" class="save-btn" data-save="{e(s["id"])}" aria-pressed="false"><span aria-hidden="true">☆</span> Save to my list</button></div>
+    </div></article>"""
+
+
+def best_pages():
+    for p, lst in BEST:
+        path = f'/best/{p["slug"]}/'
+        ld = [
+            {"@context": "https://schema.org", "@type": "ItemList", "name": p["h1"], "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "url": f'{SITE}/spots/{s["id"]}/', "name": s["name_en"]} for i, (s, _) in enumerate(lst)]},
+            {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+                {"@type": "ListItem", "position": 2, "name": "Best of", "item": SITE + "/best/"},
+                {"@type": "ListItem", "position": 3, "name": p["h1"], "item": SITE + path}]},
+            {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]}]
+        if p.get("rule") == "late":  # group by city, keeping CITY order
+            cards = ""
+            for key, c in CITY.items():
+                group = [x for x in lst if x[0]["city"] == key]
+                if group:
+                    cards += (f'<h2 class="sec-title">{c["emoji"]} {e(c["name"])}</h2><div class="list">'
+                              + "".join(best_card(i, s, w) for i, (s, w) in enumerate(group)) + "</div>")
+        else:
+            cards = '<div class="list">' + "".join(best_card(i, s, w) for i, (s, w) in enumerate(lst)) + "</div>"
+        intro = "".join(f"<p>{expand_links(e(t))}</p>" for t in p["intro"])
+        write(path + "index.html", f"""{head(f'{p["title"]} | {NAME}', p["desc"], path, ld)}
+{hero(f'{e(p["emoji"])} {e(p["h1"])}', e(p["lead"]))}
+<main class="wrap" data-city="Tokyo">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/best/">Best of</a> › {e(p["h1"])}</nav>
+  <div data-ad="header"></div>
+  <article class="prose">{intro}</article>
+  {cards}
+  <article class="prose">
+    <h2>FAQ</h2>
+    {"".join(f"<details><summary>{e(q)}</summary><div class='guide-body'><p>{e(a)}</p></div></details>" for q, a in p["faq"])}
+    <h2>More lists</h2>
+  </article>
+  {best_links(p["slug"])}
+  <div class="cta-box">{cta_block("Tokyo")}</div>
+  {guides_box(SPOT_GUIDES)}
+  <p class="updated-note">Compiled from our store pages, which list their sources and check dates. Hours and counts change, so confirm before you go.</p>
+  <div data-ad="footer"></div>
+</main>
+{footer()}
+</body>
+</html>""")
+    title = f"Best Gachapon Stores in Japan by Traveler Need | {NAME}"
+    desc = "Pick a capsule toy store by what you need: the biggest, open late, near a train station, for anime fans or for a rainy day."
+    ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Best gachapon stores by need", "url": SITE + "/best/", "description": desc}]
+    write("/best/index.html", f"""{head(title, desc, "/best/", ld)}
+{hero("🏆 Pick your gachapon store", "The biggest, the latest-opening, the closest to your train, and more.")}
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Best of</nav>
+  <div data-ad="header"></div>
+  {best_links()}
+  <article class="prose"><h2>Browse by city</h2></article>
+  <div class="area-links">{''.join(f'<a class="chip" href="/{c["slug"]}/">{c["emoji"]} {e(c["name"])}</a>' for c in CITY.values())}</div>
+  <div data-ad="footer"></div>
+</main>
+{footer()}
+</body>
+</html>""")
+
+
 # ---------------------------------------------------------------- evergreen guides (guides.py)
 GUIDE_BY = {g["slug"]: g for g in GUIDES}
 SPOT_BY = {s["id"]: s for s in SPOTS}
@@ -1040,7 +1135,7 @@ def legal_pages():
 
 def extras():
     urls = (["/"] + [f'/{c["slug"]}/' for c in CITY.values()] + [district_path(k) for k in DISTRICTS] + [f'/spots/{s["id"]}/' for s in SPOTS]
-            + ["/guides/"] + [f'/guides/{g["slug"]}/' for g in GUIDES] + [f"/{k}/" for k in LEGAL]
+            + ["/best/"] + [f'/best/{p["slug"]}/' for p in BEST_PAGES] + ["/guides/"] + [f'/guides/{g["slug"]}/' for g in GUIDES] + [f"/{k}/" for k in LEGAL]
             + (["/new-releases/"] + [f"/new-releases/{m}/" for m in release_months()] if RELEASES else [])
             + (["/events/"] + [f'/events/{v["id"]}/' for _s, v in events_visible()] if events_visible() else []))
     write("/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -1060,7 +1155,9 @@ if __name__ == "__main__":
     shutil.rmtree(OUT / "new-releases", ignore_errors=True)
     shutil.rmtree(OUT / "events", ignore_errors=True)
     shutil.rmtree(OUT / "guides", ignore_errors=True)
+    shutil.rmtree(OUT / "best", ignore_errors=True)
     guides_pages()
+    best_pages()
     releases_pages()
     events_pages()
     for s in SPOTS:
