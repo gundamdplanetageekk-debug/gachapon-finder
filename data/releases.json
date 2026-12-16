@@ -1,6 +1,6 @@
 {
- "source_updated_at": "2026-12-16T07:36:59+09:00",
- "count": 131,
+ "source_updated_at": "2026-12-17T07:59:17+09:00",
+ "count": 157,
  "items": [
   {
    "id": "kenele-yokoo-tadanori-mymark",
@@ -391,6 +391,38 @@
    "translated": false
   },
   {
+   "id": "bandai-ikimono-premium-leafy-yellow",
+   "name": "いきもの大図鑑プレミアム リーフィーシードラゴン リバイスドイエロー",
+   "name_ja": "いきもの大図鑑プレミアム リーフィーシードラゴン リバイスドイエロー",
+   "maker": "Bandai",
+   "maker_ja": "バンダイ",
+   "genre": "Animals",
+   "release": "2027-03",
+   "release_label": "March 2027",
+   "price": 4950,
+   "kinds": 1,
+   "lineup": [],
+   "description": "A new animals capsule toy from Bandai with 1 designs to collect, out March 2027. ¥4950 per spin.",
+   "source_url": "https://www.toy-people.com/jp/?p=116708",
+   "translated": false
+  },
+  {
+   "id": "toyscabin-tamakero-clear",
+   "name": "Tama Kero Clear Ver.",
+   "name_ja": "Tama Kero Clear Ver.",
+   "maker": "Toys Cabin",
+   "maker_ja": "トイズキャビン",
+   "genre": "Animals",
+   "release": "2027-03",
+   "release_label": "March 2027",
+   "price": 500,
+   "kinds": 6,
+   "lineup": [],
+   "description": "A new animals capsule toy from Toys Cabin with 6 designs to collect, out March 2027. ¥500 per spin.",
+   "source_url": "https://www.toy-people.com/en/?p=116894",
+   "translated": false
+  },
+  {
    "id": "bandai-tama-drum-miniature",
    "name": "TAMA ミニチュアコレクション",
    "name_ja": "TAMA ミニチュアコレクション",
@@ -406,6 +438,43 @@
    ],
    "description": "A new brand collabs capsule toy from Bandai with 5 designs to collect, out March 2027.",
    "source_url": "https://www.toy-people.com/en/?p=117377",
+   "translated": false
+  },
+  {
+   "id": "toyscabin-psychopass-dominator",
+   "name": "PSYCHO-PASS: Providence ドミネーター ミニチュアコレクション",
+   "name_ja": "PSYCHO-PASS: Providence ドミネーター ミニチュアコレクション",
+   "maker": "Toys Cabin",
+   "maker_ja": "トイズキャビン",
+   "genre": "Anime & Characters",
+   "release": "2027-03",
+   "release_label": "March 2027",
+   "price": 500,
+   "kinds": 4,
+   "lineup": [],
+   "description": "A new anime & characters capsule toy from Toys Cabin with 4 designs to collect, out March 2027. ¥500 per spin.",
+   "source_url": "https://www.toy-people.com/en/?p=116087",
+   "translated": false
+  },
+  {
+   "id": "bandai-hg-godzilla-megaguirus",
+   "name": "HGゴジラ ゴジラ×メガギラス G消滅作戦",
+   "name_ja": "HGゴジラ ゴジラ×メガギラス G消滅作戦",
+   "maker": "Bandai",
+   "maker_ja": "バンダイ",
+   "genre": "Anime & Characters",
+   "release": "2027-03",
+   "release_label": "March 2027",
+   "price": 500,
+   "kinds": 4,
+   "lineup": [
+    "ゴジラ(2000)",
+    "メガギラス",
+    "ゴジラ(1992)",
+    "Gブレイカー"
+   ],
+   "description": "A new anime & characters capsule toy from Bandai with 4 designs to collect, out March 2027. ¥500 per spin.",
+   "source_url": "https://www.inside-games.jp/article/2026/12/08/192309.html",
    "translated": false
   },
   {
@@ -472,6 +541,43 @@
    "translated": false
   },
   {
+   "id": "bandai-patlabor-machiboke",
+   "name": "機動警察パトレイバー まちぼうけ パトレイバーの場合",
+   "name_ja": "機動警察パトレイバー まちぼうけ パトレイバーの場合",
+   "maker": "Bandai",
+   "maker_ja": "バンダイ",
+   "genre": "Mecha & Robots",
+   "release": "2027-02",
+   "release_label": "February 2027",
+   "price": 400,
+   "kinds": 4,
+   "lineup": [
+    "98式AV イングラム1号機",
+    "98式AV イングラム2号機",
+    "98式AV イングラム3号機",
+    "TYPE-J9 グリフォン"
+   ],
+   "description": "A new mecha & robots capsule toy from Bandai with 4 designs to collect, out February 2027. ¥400 per spin.",
+   "source_url": "https://www.toy-people.com/jp/?p=117484",
+   "translated": false
+  },
+  {
+   "id": "bandai-exceed-model-zaku-dom-reboot2",
+   "name": "機動戦士ガンダム EXCEED MODEL ザクヘッド&ドムヘッド リブート2",
+   "name_ja": "機動戦士ガンダム EXCEED MODEL ザクヘッド&ドムヘッド リブート2",
+   "maker": "Bandai",
+   "maker_ja": "バンダイ",
+   "genre": "Mecha & Robots",
+   "release": "2027-02",
+   "release_label": "February 2027",
+   "price": 600,
+   "kinds": 4,
+   "lineup": [],
+   "description": "A new mecha & robots capsule toy from Bandai with 4 designs to collect, out February 2027. ¥600 per spin.",
+   "source_url": "https://www.toy-people.com/en/?p=116012",
+   "translated": false
+  },
+  {
    "id": "bandai-shiromofu-neko",
    "name": "木彫り作家しろもふさんの猫の日常",
    "name_ja": "木彫り作家しろもふさんの猫の日常",
@@ -490,6 +596,22 @@
    ],
    "description": "A new art & creators capsule toy from Bandai with 4 designs to collect, out February 2027. ¥500 per spin.",
    "source_url": "https://www.toy-people.com/jp/?p=116068",
+   "translated": false
+  },
+  {
+   "id": "auto-e0d22df301",
+   "name": "プルバトゥ",
+   "name_ja": "プルバトゥ",
+   "maker": "その他メーカー",
+   "maker_ja": "その他メーカー",
+   "genre": "Useful Goods",
+   "release": "2027-02",
+   "release_label": "February 2027",
+   "price": null,
+   "kinds": 6,
+   "lineup": [],
+   "description": "A new useful goods capsule toy from その他メーカー with 6 designs to collect, out February 2027.",
+   "source_url": null,
    "translated": false
   },
   {
@@ -527,6 +649,22 @@
    ],
    "description": "A new anime & characters capsule toy from Kenelephant with 4 designs to collect, out February 2027.",
    "source_url": "https://kenelephant.co.jp/topics210325/",
+   "translated": false
+  },
+  {
+   "id": "bandai-ultimate-luminous-kabuto",
+   "name": "アルティメットルミナス 仮面ライダーカブト",
+   "name_ja": "アルティメットルミナス 仮面ライダーカブト",
+   "maker": "Bandai",
+   "maker_ja": "バンダイ",
+   "genre": "Anime & Characters",
+   "release": "2027-02",
+   "release_label": "February 2027",
+   "price": null,
+   "kinds": null,
+   "lineup": [],
+   "description": "A new anime & characters capsule toy from Bandai, out February 2027.",
+   "source_url": "https://www.toy-people.com/jp/release-date/202702-2",
    "translated": false
   },
   {
@@ -581,6 +719,38 @@
    ],
    "description": "A new art & creators capsule toy from Kenelephant with 5 designs to collect, out February 2027. ¥500 per spin.",
    "source_url": "https://kenelephant.co.jp/topics210325/",
+   "translated": false
+  },
+  {
+   "id": "bandai-ikimono-premium-cat",
+   "name": "いきもの大図鑑プレミアム 猫",
+   "name_ja": "いきもの大図鑑プレミアム 猫",
+   "maker": "Bandai",
+   "maker_ja": "バンダイ",
+   "genre": "Animals",
+   "release": "2027-02",
+   "release_label": "February 2027",
+   "price": null,
+   "kinds": null,
+   "lineup": [],
+   "description": "A new animals capsule toy from Bandai, out February 2027.",
+   "source_url": "https://www.toy-people.com/jp/release-date/202702-2",
+   "translated": false
+  },
+  {
+   "id": "bandai-ikimono-adv-kamakiri-02",
+   "name": "いきもの大図鑑アドバンス カマキリ02 マオウカレハカマキリ",
+   "name_ja": "いきもの大図鑑アドバンス カマキリ02 マオウカレハカマキリ",
+   "maker": "Bandai",
+   "maker_ja": "バンダイ",
+   "genre": "Animals",
+   "release": "2027-02",
+   "release_label": "February 2027",
+   "price": null,
+   "kinds": null,
+   "lineup": [],
+   "description": "A new animals capsule toy from Bandai, out February 2027.",
+   "source_url": "https://www.toy-people.com/jp/release-date/202702-1",
    "translated": false
   },
   {
@@ -666,6 +836,42 @@
    "lineup": [],
    "description": "A new art & creators capsule toy from Kenelephant with 4 designs to collect, out February 2027.",
    "source_url": "https://kenelephant.co.jp/topics210325/",
+   "translated": false
+  },
+  {
+   "id": "bandai-dual-face-rider-2",
+   "name": "DUAL FACE KAMEN RIDER vol.2",
+   "name_ja": "DUAL FACE KAMEN RIDER vol.2",
+   "maker": "Bandai",
+   "maker_ja": "バンダイ",
+   "genre": "Anime & Characters",
+   "release": "2027-02",
+   "release_label": "February 2027",
+   "price": 1000,
+   "kinds": 3,
+   "lineup": [
+    "仮面ライダーオーガ",
+    "ダークキバ",
+    "ヴラム"
+   ],
+   "description": "A new anime & characters capsule toy from Bandai with 3 designs to collect, out February 2027. ¥1000 per spin.",
+   "source_url": "https://www.toy-people.com/jp/release-date/202702-1",
+   "translated": false
+  },
+  {
+   "id": "bandai-mecha-bust-strike-freedom-sp",
+   "name": "機動戦士ガンダムSEED DESTINY MSメカニカルバスト ストライクフリーダムガンダム SPECIAL",
+   "name_ja": "機動戦士ガンダムSEED DESTINY MSメカニカルバスト ストライクフリーダムガンダム SPECIAL",
+   "maker": "Bandai",
+   "maker_ja": "バンダイ",
+   "genre": "Mecha & Robots",
+   "release": "2027-01",
+   "release_label": "January 2027",
+   "price": 500,
+   "kinds": 3,
+   "lineup": [],
+   "description": "A new mecha & robots capsule toy from Bandai with 3 designs to collect, out January 2027. ¥500 per spin.",
+   "source_url": "https://www.toy-people.com/jp/?p=117740",
    "translated": false
   },
   {
@@ -768,6 +974,27 @@
    "lineup": [],
    "description": "A new anime & characters capsule toy from Kenelephant with 4 designs to collect, out January 2027.",
    "source_url": "https://kenelephant.co.jp/topics210325/",
+   "translated": false
+  },
+  {
+   "id": "takara-toystory-sid",
+   "name": "トイ・ストーリー シドが来た！",
+   "name_ja": "トイ・ストーリー シドが来た！",
+   "maker": "Takara Tomy A.R.T.S",
+   "maker_ja": "タカラトミーアーツ",
+   "genre": "Anime & Characters",
+   "release": "2027-01",
+   "release_label": "January 2027",
+   "price": 500,
+   "kinds": 4,
+   "lineup": [
+    "ベイビーフェイス",
+    "ロケットに乗ったバズ・ライトイヤー",
+    "ガーガー",
+    "ジャネイ・ドール"
+   ],
+   "description": "A new anime & characters capsule toy from Takara Tomy A.R.T.S with 4 designs to collect, out January 2027. ¥500 per spin.",
+   "source_url": "https://www.toy-people.com/jp/?p=114847",
    "translated": false
   },
   {
@@ -965,6 +1192,38 @@
    "translated": false
   },
   {
+   "id": "takara-persona3r-katazun-1",
+   "name": "肩ズンFig. ペルソナ3 リロード vol.1",
+   "name_ja": "肩ズンFig. ペルソナ3 リロード vol.1",
+   "maker": "Takara Tomy A.R.T.S",
+   "maker_ja": "タカラトミーアーツ",
+   "genre": "Anime & Characters",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 500,
+   "kinds": 5,
+   "lineup": [],
+   "description": "A new anime & characters capsule toy from Takara Tomy A.R.T.S with 5 designs to collect, out December 2026. ¥500 per spin.",
+   "source_url": "https://www.takaratomy-arts.co.jp/items/item.html?n=Y901683",
+   "translated": false
+  },
+  {
+   "id": "takara-haikyu-katazun-chugaku-2",
+   "name": "肩ズンFig. ハイキュー!! 中学生 Vol.2",
+   "name_ja": "肩ズンFig. ハイキュー!! 中学生 Vol.2",
+   "maker": "Takara Tomy A.R.T.S",
+   "maker_ja": "タカラトミーアーツ",
+   "genre": "Anime & Characters",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 400,
+   "kinds": 6,
+   "lineup": [],
+   "description": "A new anime & characters capsule toy from Takara Tomy A.R.T.S with 6 designs to collect, out December 2026. ¥400 per spin.",
+   "source_url": "https://www.takaratomy-arts.co.jp/items/item.html?n=Y905780",
+   "translated": false
+  },
+  {
    "id": "auto-b0d2bdd25c",
    "name": "肩ズンFig. トイ・ストーリー5 Part2",
    "name_ja": "肩ズンFig. トイ・ストーリー5 Part2",
@@ -1113,6 +1372,22 @@
    "translated": false
   },
   {
+   "id": "takara-nyanko-dagashi-mejirushi",
+   "name": "夏目友人帳 ニャンコ先生 駄菓子めじるしガチャマスコット",
+   "name_ja": "夏目友人帳 ニャンコ先生 駄菓子めじるしガチャマスコット",
+   "maker": "Takara Tomy A.R.T.S",
+   "maker_ja": "タカラトミーアーツ",
+   "genre": "Anime & Characters",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 300,
+   "kinds": 5,
+   "lineup": [],
+   "description": "A new anime & characters capsule toy from Takara Tomy A.R.T.S with 5 designs to collect, out December 2026. ¥300 per spin.",
+   "source_url": "https://www.takaratomy-arts.co.jp/items/item.html?n=Y912641",
+   "translated": false
+  },
+  {
    "id": "unp-kamenrider-diner-miniature",
    "name": "仮面ライダー THE DINER ミニチュアコレクション",
    "name_ja": "仮面ライダー THE DINER ミニチュアコレクション",
@@ -1148,6 +1423,28 @@
    "lineup": [],
    "description": "A new art & creators capsule toy from Kenelephant with 4 designs to collect, out December 2026.",
    "source_url": "https://kenelephant.co.jp/topics210325/",
+   "translated": false
+  },
+  {
+   "id": "ip4-moomin-knit-pouch",
+   "name": "ムーミン ニットポーチ",
+   "name_ja": "ムーミン ニットポーチ",
+   "maker": "アイピーフォー",
+   "maker_ja": "アイピーフォー",
+   "genre": "Useful Goods",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 500,
+   "kinds": 5,
+   "lineup": [
+    "ムーミン",
+    "ムーミン（アングリー）",
+    "リトルミイ",
+    "スナフキン",
+    "ニョロニョロ"
+   ],
+   "description": "A new useful goods capsule toy from アイピーフォー with 5 designs to collect, out December 2026. ¥500 per spin.",
+   "source_url": "https://resemom.jp/release/prtimes/20261209/238338.html",
    "translated": false
   },
   {
@@ -1270,6 +1567,22 @@
    "lineup": [],
    "description": "A new art & creators capsule toy from Takara Tomy A.R.T.S with 5 designs to collect, out December 2026. ¥400 per spin.",
    "source_url": "https://www.takaratomy-arts.co.jp/items/item.html?n=Y908156",
+   "translated": false
+  },
+  {
+   "id": "takara-haikyu-nuitch",
+   "name": "ハイキュー!! ぬいっちマスコット キーホルダー",
+   "name_ja": "ハイキュー!! ぬいっちマスコット キーホルダー",
+   "maker": "Takara Tomy A.R.T.S",
+   "maker_ja": "タカラトミーアーツ",
+   "genre": "Anime & Characters",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 400,
+   "kinds": 4,
+   "lineup": [],
+   "description": "A new anime & characters capsule toy from Takara Tomy A.R.T.S with 4 designs to collect, out December 2026. ¥400 per spin.",
+   "source_url": "https://www.takaratomy-arts.co.jp/items/item.html?n=Y905773",
    "translated": false
   },
   {
@@ -1500,6 +1813,29 @@
    "translated": false
   },
   {
+   "id": "beneric-godzilla-sebire",
+   "name": "ゴジラ パーツコレクション 背びれ",
+   "name_ja": "ゴジラ パーツコレクション 背びれ",
+   "maker": "ベネリック",
+   "maker_ja": "ベネリック",
+   "genre": "Anime & Characters",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 400,
+   "kinds": 6,
+   "lineup": [
+    "ゴジラ1954",
+    "ゴジラ1989",
+    "ゴジラ1995",
+    "ゴジラ2001",
+    "ゴジラ2016",
+    "ゴジラ2023"
+   ],
+   "description": "A new anime & characters capsule toy from ベネリック with 6 designs to collect, out December 2026. ¥400 per spin.",
+   "source_url": "https://premium.gamepedia.jp/hobby/archives/314021",
+   "translated": false
+  },
+  {
    "id": "bandai-keroro-minipackage-new",
    "name": "ケロロ軍曹 ミニチュアパッケージチャーム NEW EDITION",
    "name_ja": "ケロロ軍曹 ミニチュアパッケージチャーム NEW EDITION",
@@ -1575,6 +1911,38 @@
    "translated": false
   },
   {
+   "id": "takara-frozen-hide-and-seek",
+   "name": "アナと雪の女王 Hide&Seek かくれんぼフィギュア",
+   "name_ja": "アナと雪の女王 Hide&Seek かくれんぼフィギュア",
+   "maker": "Takara Tomy A.R.T.S",
+   "maker_ja": "タカラトミーアーツ",
+   "genre": "Anime & Characters",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 500,
+   "kinds": 4,
+   "lineup": [],
+   "description": "A new anime & characters capsule toy from Takara Tomy A.R.T.S with 4 designs to collect, out December 2026. ¥500 per spin.",
+   "source_url": "https://www.takaratomy-arts.co.jp/items/item.html?n=Y904325",
+   "translated": false
+  },
+  {
+   "id": "takara-ironman-movie-item-dx",
+   "name": "アイアンマン -MOVIE ITEM COLLECTION DELUXE-",
+   "name_ja": "アイアンマン -MOVIE ITEM COLLECTION DELUXE-",
+   "maker": "Takara Tomy A.R.T.S",
+   "maker_ja": "タカラトミーアーツ",
+   "genre": "Anime & Characters",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 500,
+   "kinds": 6,
+   "lineup": [],
+   "description": "A new anime & characters capsule toy from Takara Tomy A.R.T.S with 6 designs to collect, out December 2026. ¥500 per spin.",
+   "source_url": "https://www.takaratomy-arts.co.jp/items/item.html?n=Y912917",
+   "translated": false
+  },
+  {
    "id": "furyu-miku-mochipiko",
    "name": "もちぴこお手玉マスコット（初音ミク）",
    "name_ja": "もちぴこお手玉マスコット（初音ミク）",
@@ -1623,6 +1991,29 @@
    "translated": false
   },
   {
+   "id": "toshin-nekoneko-shokupan-pouch",
+   "name": "ねこねこ食パンポーチ",
+   "name_ja": "ねこねこ食パンポーチ",
+   "maker": "トーシン",
+   "maker_ja": "トーシン",
+   "genre": "Useful Goods",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 500,
+   "kinds": 6,
+   "lineup": [
+    "プレーン",
+    "三毛猫",
+    "チーズ",
+    "こしあん",
+    "チョコ",
+    "いちご牛乳"
+   ],
+   "description": "A new useful goods capsule toy from トーシン with 6 designs to collect, out December 2026. ¥500 per spin.",
+   "source_url": "https://www.gamespark.jp/release/prtimes/20261111/327468.html",
+   "translated": false
+  },
+  {
    "id": "furyu-butterbear-milkyboa",
    "name": "ちょこっとミルキーボアマスコット（Butterbear）",
    "name_ja": "ちょこっとミルキーボアマスコット（Butterbear）",
@@ -1652,6 +2043,22 @@
    "lineup": [],
    "description": "A new anime & characters capsule toy from Bandai, out December 2026. ¥400 per spin.",
    "source_url": "https://www.toy-people.com/jp/release-date/202612",
+   "translated": false
+  },
+  {
+   "id": "takara-pooh-likenui",
+   "name": "くまのプーさん Likeぬいマスコット",
+   "name_ja": "くまのプーさん Likeぬいマスコット",
+   "maker": "Takara Tomy A.R.T.S",
+   "maker_ja": "タカラトミーアーツ",
+   "genre": "Anime & Characters",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 500,
+   "kinds": 4,
+   "lineup": [],
+   "description": "A new anime & characters capsule toy from Takara Tomy A.R.T.S with 4 designs to collect, out December 2026. ¥500 per spin.",
+   "source_url": "https://www.takaratomy-arts.co.jp/items/item.html?n=Y904318",
    "translated": false
   },
   {
@@ -1715,6 +2122,38 @@
    "lineup": [],
    "description": "A new anime & characters capsule toy from Takara Tomy A.R.T.S with 8 designs to collect, out December 2026. ¥400 per spin.",
    "source_url": "https://www.takaratomy-arts.co.jp/items/item.html?n=Y911293",
+   "translated": false
+  },
+  {
+   "id": "takara-usamaru-mejirushi",
+   "name": "うさまる めじるしガチャマスコット",
+   "name_ja": "うさまる めじるしガチャマスコット",
+   "maker": "Takara Tomy A.R.T.S",
+   "maker_ja": "タカラトミーアーツ",
+   "genre": "Anime & Characters",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 300,
+   "kinds": 5,
+   "lineup": [],
+   "description": "A new anime & characters capsule toy from Takara Tomy A.R.T.S with 5 designs to collect, out December 2026. ¥300 per spin.",
+   "source_url": "https://www.takaratomy-arts.co.jp/items/item.html?n=Y907609",
+   "translated": false
+  },
+  {
+   "id": "takara-mofy-flocky",
+   "name": "うさぎのモフィ フロッキーマスコットチャーム",
+   "name_ja": "うさぎのモフィ フロッキーマスコットチャーム",
+   "maker": "Takara Tomy A.R.T.S",
+   "maker_ja": "タカラトミーアーツ",
+   "genre": "Anime & Characters",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 400,
+   "kinds": 5,
+   "lineup": [],
+   "description": "A new anime & characters capsule toy from Takara Tomy A.R.T.S with 5 designs to collect, out December 2026. ¥400 per spin.",
+   "source_url": "https://www.takaratomy-arts.co.jp/items/item.html?n=Y911262",
    "translated": false
   },
   {
@@ -2009,6 +2448,28 @@
    ],
    "description": "A new anime & characters capsule toy from Bandai with 4 designs to collect, out December 2026. ¥500 per spin.",
    "source_url": "https://www.toy-people.com/jp/?p=113335",
+   "translated": false
+  },
+  {
+   "id": "toshin-guiltys-charm",
+   "name": "GUILTY'Sミニチュアチャーム",
+   "name_ja": "GUILTY'Sミニチュアチャーム",
+   "maker": "トーシン",
+   "maker_ja": "トーシン",
+   "genre": "食品サンプル",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 400,
+   "kinds": 5,
+   "lineup": [
+    "ココアマシュマロクッキー",
+    "ドバイチョコクッキー",
+    "厚切りベーコン＆じゅわっとメイプル",
+    "キャラメルアップルクランブル",
+    "ハニーベイクドフロマージュ"
+   ],
+   "description": "A new 食品サンプル capsule toy from トーシン with 5 designs to collect, out December 2026. ¥400 per spin.",
+   "source_url": "https://www.gamespark.jp/release/prtimes/20261111/327468.html",
    "translated": false
   },
   {
