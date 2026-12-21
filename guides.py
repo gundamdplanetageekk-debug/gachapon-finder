@@ -352,6 +352,46 @@ GUIDES = [
         ],
         "related": ["how-to-use-gachapon", "japan-souvenir-gachapon", "cashless-gachapon"],
     },
+    {
+        "slug": "gachapon-new-year-holidays",
+        "emoji": "🎍",
+        "title": "Gachapon Over New Year in Japan: Holiday Hours & Tips",
+        "h1": "Gachapon over New Year in Japan: holiday hours and tips",
+        "desc": "Visiting Japan around December 31 and January 1? How capsule toy stores and gacha events handle year-end hours, what is confirmed for 2026-27, and how to plan.",
+        "lead": "Most shops stay open but shorten hours on December 31 and January 1. Here is what is confirmed for 2026-27, and how to check the rest.",
+        "body": """
+<h2>The pattern to expect</h2>
+<p>Japan's big shopping complexes rarely close for long at New Year, but they often shorten hours on December 31 and on January 1 (a few close on the 1st), then return to normal hours on January 2 or 3. Gachapon stores inside malls, stations and department stores follow their host building, not their own usual schedule. That is why a store listed as open until 21:00 may close at 18:00 on New Year's Eve.</p>
+
+<h2>Confirmed for 2026-27</h2>
+<ul>
+  <li><b>Gachagacha Exhibition in Osaka</b> (Namba SkyO, to January 12): closed on January 1. Details on the <a href="/events/gachagacha-exhibition-osaka-2026/">event page</a> page.</li>
+  <li><b>Little Toy Kingdom at Kanazawa MZA</b> (to January 12): closes at 15:00 on December 31 and is closed on January 1. See <a href="/events/little-toy-kingdom-kanazawa-mza-2026/">the event page</a>.</li>
+  <li><b>Tokyo Station's Ichibangai shopping streets</b> published shortened hours for December 31 to January 3, with times given in a PDF on their notice. Their notice does not cover Tokyo Character Street, so check that shop's own sign or phone before relying on it.</li>
+  <li><b>Sunshine City, Ikebukuro</b> (home of the Gashapon Department Store): as relayed by a local tourism site, shops close early on December 31 and open from 11:00 on January 1. We could not confirm the Gashapon Department Store's own times, so treat this as a guide only.</li>
+</ul>
+
+<h2>Not yet published</h2>
+<p>For most other stores we list, including airport shops, Osaka's Nipponbashi and Umeda stores and Nagoya's Osu shops, no 2026-27 holiday notice was found when we checked on December 21. Last year's pattern at Bandai Namco's Tokyo stores was shortened hours on December 31 and January 1 with a normal reopening on January 2. That is a pattern, not a promise for this year.</p>
+
+<h2>How to plan</h2>
+<ul>
+  <li>Check the host building's holiday notice (search the mall's name plus 年末年始 営業時間), or look for the sign at the entrance.</li>
+  <li>Make January 2 or 3 your main gachapon day; stores are open but can be very busy with New Year shoppers.</li>
+  <li>On January 1, airports and big stations are the safest bets for open shops, but verify with the shop first.</li>
+  <li>Bring coins: many New Year events and machines are cash only. See the {guide:cashless-gachapon} guide.</li>
+  <li>Look for fukubukuro (lucky bags) and limited New Year capsule lines in early January, and check {guide:secret-rare-gachapon} for what to look for.</li>
+</ul>
+
+<p>Browse stores by city: {area:tokyo}, {area:osaka}, {area:kyoto}.</p>
+""",
+        "faq": [
+            ("Are gachapon stores open on January 1 in Japan?", "Many are, with shortened hours, but some malls close. Hours follow the building the store is in, so check that building's holiday notice."),
+            ("When do stores return to normal hours?", "Usually January 2 or 3. Confirm with the shop, because policies differ by building."),
+            ("Are gachapon events open at New Year?", "It varies. The Osaka exhibition and the Kanazawa event are both closed on January 1 this year."),
+        ],
+        "related": ["gachapon-tips-and-etiquette", "cashless-gachapon", "japan-souvenir-gachapon"],
+    },
 ]
 
 SOURCES = [
@@ -363,4 +403,9 @@ SOURCES = [
     ("Mynavi News: Gashapon Station W (2022)", "https://news.mynavi.jp/article/20221026-2494119/"),
     ("Bandai Namco Amusement: Namco Points app", "https://bandainamco-am.co.jp/en/others/capsule-toy-store/topics/20250331_topics01.html"),
     ("Gendai Business: capsule toy market and new chains (2025)", "https://gendai.media/articles/-/153616"),
+    ("Tokyo Station Ichibangai: year-end hours 2026-27 notice", "https://www.tokyoeki-1bangai.co.jp/news/detail/261211.html"),
+    ("Go Ikebukuro: Sunshine City year-end hours 2026-27 (third-party report)", "https://goikebukuro.com/jp/news/sunshine-city-year-end-hours-ikebukuro-2026"),
+    ("Bandai Namco Cross Store: 2025-26 year-end hours (last year)", "https://bandainamco-am.co.jp/crossstore/news/important/20251209.html"),
+    ("TV Osaka: Gachagacha Exhibition in Osaka", "https://www.tv-osaka.co.jp/event/gacha/"),
+    ("Kanazawa MZA: Little Toy Kingdom", "https://www.kmza.jp/mz_event/capsuletoy_event/"),
 ]
