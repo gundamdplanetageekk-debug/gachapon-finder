@@ -1080,7 +1080,7 @@
     "name_en": "Bandai Gashapon Official Shop Naha Main Place",
     "name_ja": "ガシャポンバンダイオフィシャルショップ 那覇メインプレイス店",
     "machines": 310,
-    "machines_note": "310 machines",
+    "machines_note": "310 machines (official store page, Dec 2026)",
     "location": "San-A Naha Main Place 2F",
     "genres": [
       "anime",
@@ -1095,10 +1095,11 @@
     "hours": "9:00–22:00",
     "access": "Near Omoromachi Sta. (Yui Rail)",
     "maps_query": "ガシャポンバンダイオフィシャルショップ 那覇メインプレイス店",
-    "verified": null,
+    "verified": "2026-12-22",
     "status_note": "We could not find a 2026 source confirming this store is still open (latest report: Sept 2023 opening). No closure has been announced, but check before a special trip.",
     "sources": [
-      "https://resemom.jp/release/prtimes/20230905/103764.html"
+      "https://resemom.jp/release/prtimes/20230905/103764.html",
+      "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/naha/"
     ]
   },
   {
@@ -1629,13 +1630,15 @@
     ],
     "maps_query": "アニメイト秋葉原 POP @P CAPSULE -AKIHABARA-",
     "address_ja": "東京都千代田区外神田4-3-1 アニメイト秋葉原 ANNEX A館B1・1F",
-    "hours": "Weekdays 10:00–21:00, weekends & holidays 10:00–20:00",
+    "hours": "10:00–21:00 (animate Akihabara store hours; the capsule floors may differ)",
     "access": "",
     "checked": "2026-12-11",
     "verified_text": "📄 Listed as open in 2026 sources (latest: August 2026). Page checked Dec 11, 2026",
     "sources": [
-      "https://www.tv-tokyo.co.jp/plus/external-pr/entry/205248.html"
-    ]
+      "https://www.tv-tokyo.co.jp/plus/external-pr/entry/205248.html",
+      "https://www.animate.co.jp/shop/akihabara/"
+    ],
+    "verified": "2026-12-22"
   },
   {
     "id": "shibuya-dreamcapsule-magnet",
@@ -1701,7 +1704,7 @@
     "name_en": "Gashapon Bandai Official Shop Asakusa Hanayashiki",
     "name_ja": "ガシャポンバンダイオフィシャルショップ 浅草花やしき店",
     "machines": 300,
-    "machines_note": "300 machines announced for its March 4, 2026 opening",
+    "machines_note": "300 machines (official store page, updated Dec 2026); announced for its March 4, 2026 opening",
     "location": "Hanayashiki free-entry zone, near Senso-ji",
     "genres": [
       "anime",
@@ -1720,8 +1723,10 @@
     "checked": "2026-12-11",
     "verified_text": "📄 Listed as open in 2026 sources (latest: March 2026). Page checked Dec 11, 2026",
     "sources": [
-      "https://animeanime.jp/release/prtimes/20260225/271760.html"
-    ]
+      "https://animeanime.jp/release/prtimes/20260225/271760.html",
+      "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/hanayashiki/"
+    ],
+    "verified": "2026-12-22"
   },
   {
     "id": "tokyo-station-bandai-official",
