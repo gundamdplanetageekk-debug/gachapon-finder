@@ -7,8 +7,9 @@ Generates:        index.html, spots/<id>/index.html, tokyo|osaka|kyoto|airports/
 
 Run:  python3 build.py        (needs Node.js only to read config.js; falls back to defaults)
 """
-import json, html, os, re, shutil, subprocess, urllib.parse
+import json, html, os, sys, re, shutil, subprocess, urllib.parse
 from guides import GUIDES, SOURCES as GUIDE_SOURCES
+from characters import CHARACTERS, MIN_ITEMS, items_for
 from best import PAGES as BEST_PAGES, select as best_select
 from pathlib import Path
 
@@ -252,7 +253,7 @@ def head(title, desc, path, jsonld=(), noindex=False):
 {HEAD_COMMON}
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<link rel="canonical" href="{e(url)}">{'<meta name="robots" content="noindex, follow">' if noindex else ''}
+<link rel="canonical" href="{e(url)}"><link rel="alternate" type="application/rss+xml" title="{e(NAME)}" href="{SITE}/pins.xml">{'<meta name="robots" content="noindex, follow">' if noindex else ''}
 <meta property="og:type" content="website"><meta property="og:url" content="{e(url)}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:site_name" content="{e(NAME)}"><meta property="og:image" content="{e(og_image(path))}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -277,7 +278,7 @@ def footer():
 <footer>
   <div class="wrap">
     <h3>Browse by area</h3>
-    <div class="area-links">{''.join(f'<a class="chip" href="/{c["slug"]}/">{c["emoji"]} {e(c["name"])}</a>' for c in CITY.values())}<a class="chip" href="/new-releases/">🆕 New releases</a><a class="chip" href="/events/">🎪 Events</a><a class="chip" href="/guides/">📖 Gachapon guides</a><a class="chip" href="/best/">🏆 Best of</a><a class="chip" href="/my-list/">★ My list</a></div>
+    <div class="area-links">{''.join(f'<a class="chip" href="/{c["slug"]}/">{c["emoji"]} {e(c["name"])}</a>' for c in CITY.values())}<a class="chip" href="/new-releases/">🆕 New releases</a><a class="chip" href="/characters/sanrio/">🎀 Sanrio</a><a class="chip" href="/characters/pokemon/">⚡ Pokémon</a><a class="chip" href="/characters/gundam/">🤖 Gundam</a><a class="chip" href="/events/">🎪 Events</a><a class="chip" href="/guides/">📖 Gachapon guides</a><a class="chip" href="/best/">🏆 Best of</a><a class="chip" href="/my-list/">★ My list</a></div>
     <h3>Tokyo by neighborhood</h3>
     {district_chips()}
     <h3>Osaka by neighborhood</h3>
@@ -668,6 +669,11 @@ def month_name(ym):
         return ym
 
 
+def month_after(ym):
+    y, m = int(ym[:4]), int(ym[5:7])
+    return f"{y + m // 12}-{m % 12 + 1:02d}"
+
+
 def where_to_find(r):
     if r["maker"] == "Bandai":
         ids = ["ikebukuro-gashapon-dept", "akiba-gashapon-dept", "umeda-hepfive", "kyoto-edion-gashapon"]
@@ -680,7 +686,7 @@ def where_to_find(r):
     return f"{lead} {links}."
 
 
-JA_LABEL = {"その他メーカー": "Other maker", "その他": "Other", "食品サンプル": "Food replicas"}
+JA_LABEL = {"その他メーカー": "Other maker", "その他": "Other", "食品サンプル": "Food replicas", "other makers": "Other maker"}
 
 
 def release_card(r):
@@ -705,16 +711,76 @@ def release_card(r):
 def releases_teaser():
     if not RELEASES:
         return ""
-    top = RELEASES[:4]
-    items = "".join(f'<a href="/new-releases/#{e(r["id"])}"><span><b>{e(r["name"])}</b><small>{e(JA_LABEL.get(r["maker"], r["maker"]))} · {e(r["release_label"])}</small></span>'
+    now = jst_today().isoformat()[:7]
+    # what is in machines this month, led by characters visitors search for
+    known = [r["id"] for c in CHARACTERS for r in items_for(c, RELEASES)[:1] if r["release"] == now] + [r["id"] for c in CHARACTERS for r in items_for(c, RELEASES) if r["release"] == now]
+    top = ([next(r for r in RELEASES if r["id"] == i) for i in dict.fromkeys(known)] or RELEASES)[:5]
+    items = "".join(f'<a href="/new-releases/{r["release"]}/#{e(r["id"])}"><span><b>{e(r["name"])}</b><small>{e(JA_LABEL.get(r["maker"], r["maker"]))} · {e(r["release_label"])}</small></span>'
                     f'<span class="n">{"¥" + str(r["price"]) if r.get("price") else "NEW"}</span></a>' for r in top)
     return f"""
   <section class="guide" aria-labelledby="newTitle">
     <h2 class="sec-title" id="newTitle">🆕 New gachapon releases</h2>
-    <p class="sec-sub">What's landing in the machines soon. Updated daily.</p>
+    <p class="sec-sub">In machines this month. Updated daily.</p>
     <div class="related">{items}</div>
     <p><a class="detail-link" style="margin-left:0" href="/new-releases/">See all new releases →</a></p>
+    <h3>By character or series</h3>
+    {character_links()}
   </section>"""
+
+
+def character_links(current=""):
+    shown = [(c, len(items_for(c, RELEASES))) for c in CHARACTERS]
+    return '<div class="area-links">' + "".join(f'<a class="chip" href="/characters/{c["slug"]}/">{c["emoji"]} {e(c["name"])} ({n})</a>'
+                                                for c, n in shown if n >= MIN_ITEMS and c["slug"] != current) + "</div>"
+
+
+def characters_pages():
+    now = jst_today().isoformat()[:7]
+    for c in CHARACTERS:
+        items = sorted(items_for(c, RELEASES), key=lambda r: ((r["release"] or "9999") < now, r["release"] or "9999", r["name"]))
+        path, n, name = f'/characters/{c["slug"]}/', len(items), c["name"]
+        out_now = [r for r in items if (r["release"] or "9999") <= now]
+        title = f"{name} Gachapon in Japan: {n} New Capsule Toys ({now[:4]}) | {NAME}"
+        desc = f"{n} current and upcoming {name} gachapon in Japan, with prices, release months, Japanese names to show staff and the stores most likely to have them."
+        prices = sorted({r["price"] for r in items if r.get("price")})
+        price_txt = (f"¥{prices[0]:,}" if len(prices) == 1 else f"¥{prices[0]:,} to ¥{prices[-1]:,}") + " a spin" if prices else ""
+        ask = f'{c.get("ask", c["ja"])}のガチャはありますか？'
+        rows = "".join(f'<tr><td><a href="#{e(r["id"])}">{e(r["name"])}</a></td><td>{e(r["release_label"])}</td><td>{"¥" + format(r["price"], ",") if r.get("price") else "–"}</td></tr>' for r in items)
+        faq = [(f"How much is {name} gachapon?", f"The {name} capsule toys listed here with a published price cost {price_txt}. Some makers have not announced a price yet." if price_txt else "Makers have not announced prices for these yet. Most new capsule toys in Japan cost ¥300 to ¥500 a spin."),
+               (f"Where can I find {name} gachapon in Japan?", "Start with the largest stores, because no shop stocks every series. Machines are refilled and swapped often, so there is no guarantee that a series is still there.")]
+        ld = [{"@context": "https://schema.org", "@type": "ItemList", "name": f"{name} gachapon in Japan", "itemListElement": [
+                  {"@type": "ListItem", "position": i + 1, "name": r["name"]} for i, r in enumerate(items)]},
+              {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
+              {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                  {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "New releases", "item": SITE + "/new-releases/"},
+                  {"@type": "ListItem", "position": 3, "name": name, "item": SITE + path}]}]
+        write(path + "index.html", f"""{head(title, desc, path, ld, noindex=n < MIN_ITEMS)}
+{hero(e(f"{name} gachapon in Japan"), e(c["intro"]))}
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/new-releases/">New releases</a> › {e(name)}</nav>
+  <div data-ad="header"></div>
+  <article class="prose">
+    <h2>{n} releases at a glance</h2>
+    <p>{len(out_now)} of these {"is" if len(out_now) == 1 else "are"} due out by the end of {e(month_name(now))}. The rest are announced for later months.</p>
+    <table class="info releases"><thead><tr><th>Capsule toy</th><th>Release</th><th>Price</th></tr></thead><tbody>{rows}</tbody></table>
+    <h2>Ask staff in Japanese</h2>
+  </article>
+  <div class="phrase"><b lang="ja">{e(ask)}</b>“Do you have any {e(name)} gachapon?” For one exact series, show its Japanese name from the list below.</div>
+  <div class="list">{"".join(release_card(r) for r in items)}</div>
+  <article class="prose">
+    <h2>FAQ</h2>
+    {"".join(f"<details><summary>{e(q)}</summary><div class='guide-body'><p>{e(a)}</p></div></details>" for q, a in faq)}
+    <h2>More characters</h2>
+  </article>
+  {character_links(c["slug"])}
+  <div class="cta-box">{cta_block("Tokyo")}</div>
+  {guides_box(SPOT_GUIDES)}
+  <p class="updated-note">Release info comes from manufacturers' announcements via <a href="https://gacha-navi.pages.dev/">Gacha Navi</a> and is refreshed daily. Dates and prices can change. This site is not affiliated with the rights holders.</p>
+  <div data-ad="footer"></div>
+</main>
+{footer()}
+</body>
+</html>""")
 
 
 def releases_pages():
@@ -735,6 +801,8 @@ def releases_pages():
   <nav class="crumbs" aria-label="Breadcrumb">{crumbs}</nav>
   <div data-ad="header"></div>
   {month_nav}
+  <h2 class="sec-title">By character or series</h2>
+  {character_links()}
   {tip}
   <div class="list">{"".join(release_card(r) for r in items)}</div>
   <div class="cta-box">{cta_block("Tokyo")}</div>
@@ -746,10 +814,15 @@ def releases_pages():
 </html>"""
         write(path + "index.html", body)
 
+    now = jst_today().isoformat()[:7]
+    known = {r["id"] for c in CHARACTERS for r in items_for(c, RELEASES)}
+    current = sorted((r for r in RELEASES if r["release"] == now), key=lambda r: r["id"] not in known)  # famous characters first
+    coming = sorted((r for r in RELEASES if (r["release"] or "") > now), key=lambda r: r["release"])
+    hub_items = (current[:50] + coming[:30]) or RELEASES[:60]
     page("/new-releases/", f"New Gachapon Releases in Japan (Updated Daily) | {NAME}",
-         f"The newest capsule toys hitting Japan's gachapon machines: {len(RELEASES)} upcoming and recent releases with prices, lineups and where to find them.",
-         "New gachapon releases in Japan", "The newest capsule toys from Bandai, Takara Tomy A.R.T.S, Kenelephant and more, translated into English and updated daily.",
-         RELEASES, '<a href="/">Home</a> › New releases')
+         f"The newest capsule toys in Japan's gachapon machines: {len(RELEASES)} recent and upcoming releases in English, with prices and where to find them.",
+         "New gachapon releases in Japan", f"{len(current)} capsule toys are out in {month_name(now)}, and {len(coming)} more are on the way. Here are the latest. Pick a month or a character to see the full lists.",
+         hub_items, '<a href="/">Home</a> › New releases')
     for m in months:
         items = [r for r in RELEASES if r["release"] == m]
         mn = month_name(m)
@@ -1195,6 +1268,7 @@ def extras():
     urls = (["/"] + [f'/{c["slug"]}/' for c in CITY.values()] + [district_path(k) for k in DISTRICTS] + [f'/spots/{s["id"]}/' for s in SPOTS]
             + ["/best/"] + [f'/best/{p["slug"]}/' for p in BEST_PAGES] + ["/guides/"] + [f'/guides/{g["slug"]}/' for g in GUIDES] + [f"/{k}/" for k in LEGAL]
             + (["/new-releases/"] + [f"/new-releases/{m}/" for m in release_months()] if RELEASES else [])
+            + [f'/characters/{c["slug"]}/' for c in CHARACTERS if len(items_for(c, RELEASES)) >= MIN_ITEMS]
             + (["/events/"] + [f'/events/{v["id"]}/' for _s, v in events_visible()] if events_visible() else []))
     dates = page_dates({u: (OUT / u.strip("/") / "index.html").read_text(encoding="utf-8") for u in urls}, ROOT / "data/lastmod.json")
     write("/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -1213,11 +1287,13 @@ if __name__ == "__main__":
     shutil.rmtree(OUT / "spots", ignore_errors=True)
     shutil.rmtree(OUT / "new-releases", ignore_errors=True)
     shutil.rmtree(OUT / "events", ignore_errors=True)
+    shutil.rmtree(OUT / "characters", ignore_errors=True)
     shutil.rmtree(OUT / "guides", ignore_errors=True)
     shutil.rmtree(OUT / "best", ignore_errors=True)
     guides_pages()
     best_pages()
     releases_pages()
+    characters_pages()
     events_pages()
     for s in SPOTS:
         spot_page(s)
@@ -1228,3 +1304,5 @@ if __name__ == "__main__":
     index_page()
     mylist_page()
     print(f"Built {extras()} pages for {SITE}")
+    import pins
+    pins.write_feed(sys.modules[__name__])

@@ -25,11 +25,19 @@ MAKERS = {
     "トイズキャビン": "Toys Cabin", "クオリア": "Qualia", "スタンド・ストーンズ": "Stand Stones",
     "海洋堂": "Kaiyodo", "SO-TA": "SO-TA", "ターリンインターナショナル": "Tarlin International",
     "ピーナッツ・クラブ": "Peanuts Club", "ビーム": "Beam", "レインボー": "Rainbow", "J.DREAM": "J.DREAM",
+    "アミューズ": "Amuse", "夢屋": "Yumeya", "ターリン・インターナショナル": "Tarlin International", "ホットライン": "Hotline",
+    "ブライトリンク": "BRIGHT LINK", "ベネリック": "Benelic", "ピーナッツクラブ": "Peanuts Club", "アイピーフォー": "IP4",
+    "フリュー": "FuRyu", "スタジオソータ": "Studio SOTA", "十影堂エンターテイメント": "Tokagedo", "東宝": "Toho",
+    "リアンキューラボ": "Lien Q Lab", "ブルーマウンテン": "Blue Mountain", "Jドリーム": "J.DREAM", "三日月うさぎ": "Mikazuki Usagi",
+    "エール": "Yell", "いきもん": "IKIMON", "エポック": "Epoch", "コトフル": "Kotofull", "マズル": "Muzzle",
+    "ウルトラニュープランニング": "Ultra New Planning", "エイチエムエー": "HMA", "トーシン": "Toshin", "イエロー": "Yellow",
+    "エス・トラスト": "S-Trust", "スタジオUG": "Studio UG", "カルビー": "Calbee", "トイズスピリッツ": "Toys Spirits",
+    "スタンドストーンズ": "Stand Stones", "その他メーカー": "other makers",
 }
 GENRES = {
     "人気キャラ": "Anime & Characters", "アート・クリエイター": "Art & Creators", "企業・作品コラボ": "Brand Collabs",
     "ミニチュア家電": "Miniature Gadgets", "メカ・ロボット": "Mecha & Robots", "動物": "Animals",
-    "雑貨・実用": "Useful Goods", "ミニチュア": "Miniatures", "食品": "Food Replicas",
+    "雑貨・実用": "Useful Goods", "ミニチュア": "Miniatures", "食品": "Food Replicas", "食品サンプル": "Food Replicas", "その他": "Capsule Toys",
 }
 
 
@@ -78,7 +86,7 @@ def translate_item(item):
 
 
 def fallback(item, maker, genre):
-    bits = [f"A new {genre.lower()} capsule toy from {maker}"]
+    bits = ["A new capsule toy" + (f" from {maker}" if maker != "other makers" else "")]
     if item.get("kinds"):
         bits.append(f"with {item['kinds']} designs to collect")
     s = " ".join(bits) + f", out {month_label(item.get('release'))}."
@@ -94,7 +102,7 @@ def main():
 
     src = json.loads(Path(args.file).read_text(encoding="utf-8")) if args.file else http_json(os.environ.get("GACHA_NAVI_URL", DEFAULT_URL))
     cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
-    changed_cache, items, untranslated = False, [], 0
+    changed_cache, items, untranslated, seen = False, [], 0, set()
 
     for it in src.get("items", []):
         maker = MAKERS.get(it.get("maker"), it.get("maker") or "Unknown maker")
@@ -112,10 +120,15 @@ def main():
         translated = bool(en)
         if not en:
             en, untranslated = fallback(it, maker, genre), untranslated + 1
+        elif not en.get("description"):  # hand-made entries may hold only the name (and lineup)
+            en = {**fallback(it, maker, genre), **en, "lineup": en.get("lineup") or []}
+        if (en["name"], maker, it.get("release")) in seen:  # the source sometimes lists the same product twice
+            continue
+        seen.add((en["name"], maker, it.get("release")))
         items.append({
             "id": it["id"], "name": en["name"], "name_ja": it["name"], "maker": maker, "maker_ja": it.get("maker"),
             "genre": genre, "release": it.get("release"), "release_label": month_label(it.get("release")),
-            "price": it.get("price"), "kinds": it.get("kinds"), "lineup": en.get("lineup") or it.get("lineup") or [],
+            "price": it.get("price"), "kinds": it.get("kinds"), "lineup": en.get("lineup") or [],
             "description": en.get("description", ""), "source_url": it.get("source_url"), "translated": translated,
         })
 
@@ -124,6 +137,8 @@ def main():
     new_text = json.dumps(out, ensure_ascii=False, indent=1)
     if not OUT.exists() or OUT.read_text(encoding="utf-8") != new_text:
         OUT.write_text(new_text, encoding="utf-8")
+        if untranslated:
+            print("! still in Japanese (add {\"name\": ...} to data/releases_en.json):", [x["id"] for x in items if not x["translated"]][:40])
         print(f"releases.json updated: {len(items)} items ({untranslated} untranslated)")
     else:
         print("releases.json unchanged")

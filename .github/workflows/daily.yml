@@ -36,6 +36,12 @@ jobs:
       - name: Rebuild static pages
         run: python build.py
 
+      - name: Draw images for new Pinterest pins, then refresh the feed
+        continue-on-error: true
+        run: |
+          pip install --quiet pillow
+          python pins.py
+
       - name: Commit if anything changed (Cloudflare redeploys on push)
         run: |
           if [ -n "$(git status --porcelain)" ]; then

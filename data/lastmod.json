@@ -1,7 +1,7 @@
 {
  "/": {
   "date": "2026-12-23",
-  "hash": "fc9fca544041"
+  "hash": "2c0f3649440a"
  },
  "/about/": {
   "date": "2026-12-23",
@@ -34,6 +34,54 @@
  "/best/station-gachapon/": {
   "date": "2026-12-23",
   "hash": "0d69af15c3a1"
+ },
+ "/characters/cats/": {
+  "date": "2026-12-23",
+  "hash": "79bdc103fe60"
+ },
+ "/characters/demon-slayer/": {
+  "date": "2026-12-23",
+  "hash": "90056f50a2b1"
+ },
+ "/characters/disney-pixar/": {
+  "date": "2026-12-23",
+  "hash": "26a5c577b28b"
+ },
+ "/characters/godzilla/": {
+  "date": "2026-12-23",
+  "hash": "124689a90d49"
+ },
+ "/characters/gundam/": {
+  "date": "2026-12-23",
+  "hash": "69097aab6c31"
+ },
+ "/characters/haikyu/": {
+  "date": "2026-12-23",
+  "hash": "7c5ee0496d26"
+ },
+ "/characters/k-pop/": {
+  "date": "2026-12-23",
+  "hash": "c376a7624754"
+ },
+ "/characters/kamen-rider-ultraman/": {
+  "date": "2026-12-23",
+  "hash": "5ef190f2659c"
+ },
+ "/characters/monchhichi/": {
+  "date": "2026-12-23",
+  "hash": "9367e6560835"
+ },
+ "/characters/pokemon/": {
+  "date": "2026-12-23",
+  "hash": "f137fcb2b549"
+ },
+ "/characters/sanrio/": {
+  "date": "2026-12-23",
+  "hash": "cdc18e6bc822"
+ },
+ "/characters/tamagotchi/": {
+  "date": "2026-12-23",
+  "hash": "c70837c5371e"
  },
  "/contact/": {
   "date": "2026-12-23",
@@ -129,43 +177,43 @@
  },
  "/new-releases/": {
   "date": "2026-12-23",
-  "hash": "0884aebad1a0"
+  "hash": "883f823d0ad0"
  },
  "/new-releases/2026-09/": {
   "date": "2026-12-23",
-  "hash": "794c35b7dabd"
+  "hash": "98f7b7eb46c1"
  },
  "/new-releases/2026-10/": {
   "date": "2026-12-23",
-  "hash": "822762203c4d"
+  "hash": "bc88e984cbcc"
  },
  "/new-releases/2026-11/": {
   "date": "2026-12-23",
-  "hash": "945c0f7b3e7d"
+  "hash": "a8fad272e128"
  },
  "/new-releases/2026-12/": {
   "date": "2026-12-23",
-  "hash": "5c494702f95f"
+  "hash": "a58d1a0888fa"
  },
  "/new-releases/2027-01/": {
   "date": "2026-12-23",
-  "hash": "0f6197b81a4a"
+  "hash": "9c206d9e18ca"
  },
  "/new-releases/2027-02/": {
   "date": "2026-12-23",
-  "hash": "66f75cd8187d"
+  "hash": "7ab085f3309d"
  },
  "/new-releases/2027-03/": {
   "date": "2026-12-23",
-  "hash": "81c4aa11d1ff"
+  "hash": "6c7c372c8180"
  },
  "/new-releases/2027-04/": {
   "date": "2026-12-23",
-  "hash": "35ae5ca90015"
+  "hash": "ddf7399e6917"
  },
  "/new-releases/2027-05/": {
   "date": "2026-12-23",
-  "hash": "986e58093478"
+  "hash": "5e66eeb4d836"
  },
  "/okinawa/": {
   "date": "2026-12-23",

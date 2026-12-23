@@ -165,6 +165,7 @@
   .info{width:100%;border-collapse:collapse;margin:14px 0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:14.5px}
   .info th,.info td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
   .info th{width:130px;color:var(--muted);font-weight:700;white-space:nowrap}
+  .info.releases th{width:auto} .info.releases th:first-child,.info.releases td:first-child{width:56%} .info.releases th,.info.releases td{padding:10px 12px}
   .info tr:last-child th,.info tr:last-child td{border-bottom:0}
   @media(max-width:520px){.info th{width:96px;white-space:normal}}
   /* My list */
