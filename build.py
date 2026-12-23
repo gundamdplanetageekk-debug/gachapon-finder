@@ -212,14 +212,38 @@ HEAD_COMMON = """<meta name="google-site-verification" content="b9c7XRA2JWBz0IXN
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FF4D6D">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%23FF4D6D'/><path d='M6 50h88a44 44 0 0 1-88 0z' fill='%23FFF'/><circle cx='50' cy='50' r='10' fill='%231B1B3A'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%23CFE8FF'/><path d='M50 16l8 18 19 2-14 13 4 19-17-9-17 9 4-19-14-13 19-2z' fill='%23FFC93C'/><path d='M6 52h88a44 44 0 0 1-88 0z' fill='%23FF4D6D'/><rect x='3' y='47' width='94' height='10' rx='5' fill='%23FF9DB0'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
 <script src="/config.js"></script>"""
 
 
+SHORT_NAME = "Gachapon Finder"
+TITLE_MAX = 62  # search results cut titles at roughly 60 characters
+
+
+def fit_title(title):
+    """Keep the page's own words visible in search results: shorten or drop the site name when the title is long."""
+    base = title.removesuffix(f" | {NAME}")
+    if base == title or len(title) <= TITLE_MAX:
+        return title
+    short = f"{base} | {SHORT_NAME}"
+    return short if len(short) <= TITLE_MAX else base
+
+
+def og_image(path):
+    """Share image: one per city or section in public/assets/og/, with a general fallback."""
+    parts = path.strip("/").split("/")
+    key = parts[0]
+    if key == "spots" and len(parts) > 1:
+        spot = next((s for s in SPOTS if s["id"] == parts[1]), None)
+        key = CITY[spot["city"]]["slug"] if spot else ""
+    return f'{SITE}/assets/og/{key if key and (OUT / "assets/og" / (key + ".jpg")).exists() else "default"}.jpg'
+
+
 def head(title, desc, path, jsonld=(), noindex=False):
+    title = fit_title(title)
     url = SITE + path
     ld = "".join(f'\n<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in jsonld)
     return f"""<!DOCTYPE html>
@@ -231,7 +255,8 @@ def head(title, desc, path, jsonld=(), noindex=False):
 <link rel="canonical" href="{e(url)}">{'<meta name="robots" content="noindex, follow">' if noindex else ''}
 <meta property="og:type" content="website"><meta property="og:url" content="{e(url)}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
-<meta property="og:site_name" content="{e(NAME)}"><meta name="twitter:card" content="summary">{ld}
+<meta property="og:site_name" content="{e(NAME)}"><meta property="og:image" content="{e(og_image(path))}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">{ld}
 </head>
 <body>"""
 
@@ -297,7 +322,8 @@ def spot_page(s):
     n = s["machines"]
     n_txt = f"{n:,}" if n else "Varies"
     place = s["district"] if s["city"] == "Airport" else f'{s["district"]}, {s["city"]}'
-    title = (f'{s["name_en"]}: {n_txt} Gachapon Machines in {place}' if n else f'{s["name_en"]} — Gachapon in {place}') + f" | {NAME}"
+    where = "" if s["city"] == "Airport" or s["city"].lower() in s["name_en"].lower() else f', {s["city"]}'
+    title = f'{s["name_en"]}{where}: {f"{n_txt} Machines, Hours" if n else "Gachapon, Hours"} & Access | {NAME}'
     desc = (f'{s["name_en"]} ({s["name_ja"]}) in {place}: ' + (f"about {n:,} capsule toy machines. " if n else "")
             + "Address, hours, access and tips for visitors, plus nearby gachapon stores.")[:300]
     path = f'/spots/{s["id"]}/'
@@ -498,7 +524,7 @@ def area_page(key):
     c = CITY[key]
     items = by_size([s for s in SPOTS if s["city"] == key])
     path = f'/{c["slug"]}/'
-    title = f'{c["title"]} ({len(items)} Mega Capsule Toy Shops, {UPDATED[:4]}) | {NAME}'
+    title = f'{c["title"]}: {len(items)} Shops ({UPDATED[:4]}) | {NAME}'
     desc = f'{len(items)} big gachapon (capsule toy) stores in {c["name"]}, ranked by machine count, with hours, access and tips.'
     ld = [{"@context": "https://schema.org", "@type": "ItemList", "name": c["title"], "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "url": f'{SITE}/spots/{s["id"]}/', "name": s["name_en"]} for i, s in enumerate(items)]}]
