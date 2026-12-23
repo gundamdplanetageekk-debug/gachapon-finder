@@ -100,10 +100,10 @@ GUIDES = [
     {
         "slug": "gachapon-prices",
         "emoji": "💴",
-        "title": "How Much Is Gachapon in Japan? Prices & Budget Guide",
+        "title": "How Much Is Gachapon in Japan? ¥300–¥500 a Spin",
         "h1": "How much does gachapon cost in Japan?",
-        "desc": "Typical gachapon prices in Japan today (¥300–¥500), premium capsules up to ¥2,500, why prices rose, and how much cash to budget for a store visit.",
-        "lead": "What one spin costs now, what premium machines charge, and how much to budget.",
+        "desc": "Most gachapon in Japan cost ¥300 to ¥500 a spin, and premium machines go up to ¥2,500. See prices by type, how much cash to bring, and why they rose.",
+        "lead": "Most gachapon cost ¥300 to ¥500 a spin. Simple ones still start at ¥200, and premium machines go up to ¥2,500.",
         "body": """
 <h2>Typical prices today</h2>
 <ul>
