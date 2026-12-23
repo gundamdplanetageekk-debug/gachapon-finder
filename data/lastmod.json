@@ -35,54 +35,6 @@
   "date": "2026-12-23",
   "hash": "5c003211af49"
  },
- "/characters/cats/": {
-  "date": "2026-12-23",
-  "hash": "79bdc103fe60"
- },
- "/characters/demon-slayer/": {
-  "date": "2026-12-23",
-  "hash": "90056f50a2b1"
- },
- "/characters/disney-pixar/": {
-  "date": "2026-12-23",
-  "hash": "26a5c577b28b"
- },
- "/characters/godzilla/": {
-  "date": "2026-12-23",
-  "hash": "124689a90d49"
- },
- "/characters/gundam/": {
-  "date": "2026-12-23",
-  "hash": "69097aab6c31"
- },
- "/characters/haikyu/": {
-  "date": "2026-12-23",
-  "hash": "7c5ee0496d26"
- },
- "/characters/k-pop/": {
-  "date": "2026-12-23",
-  "hash": "c376a7624754"
- },
- "/characters/kamen-rider-ultraman/": {
-  "date": "2026-12-23",
-  "hash": "5ef190f2659c"
- },
- "/characters/monchhichi/": {
-  "date": "2026-12-23",
-  "hash": "9367e6560835"
- },
- "/characters/pokemon/": {
-  "date": "2026-12-23",
-  "hash": "f137fcb2b549"
- },
- "/characters/sanrio/": {
-  "date": "2026-12-23",
-  "hash": "cdc18e6bc822"
- },
- "/characters/tamagotchi/": {
-  "date": "2026-12-23",
-  "hash": "c70837c5371e"
- },
  "/contact/": {
   "date": "2026-12-23",
   "hash": "8a1d4914aa73"
@@ -90,22 +42,6 @@
  "/events/": {
   "date": "2026-12-23",
   "hash": "64aba3ef9206"
- },
- "/events/gachagacha-exhibition-osaka-2026/": {
-  "date": "2026-12-23",
-  "hash": "0aaa7852f7a6"
- },
- "/events/gashapon-tours-2026/": {
-  "date": "2026-12-23",
-  "hash": "76d255f686ee"
- },
- "/events/little-toy-kingdom-daimaru-suma-2026/": {
-  "date": "2026-12-23",
-  "hash": "ce1deb9dbd81"
- },
- "/events/little-toy-kingdom-kanazawa-mza-2026/": {
-  "date": "2026-12-23",
-  "hash": "346f1af10ddf"
  },
  "/fukuoka/": {
   "date": "2026-12-23",
@@ -179,42 +115,6 @@
   "date": "2026-12-23",
   "hash": "883f823d0ad0"
  },
- "/new-releases/2026-09/": {
-  "date": "2026-12-23",
-  "hash": "98f7b7eb46c1"
- },
- "/new-releases/2026-10/": {
-  "date": "2026-12-23",
-  "hash": "bc88e984cbcc"
- },
- "/new-releases/2026-11/": {
-  "date": "2026-12-23",
-  "hash": "a8fad272e128"
- },
- "/new-releases/2026-12/": {
-  "date": "2026-12-23",
-  "hash": "a58d1a0888fa"
- },
- "/new-releases/2027-01/": {
-  "date": "2026-12-23",
-  "hash": "9c206d9e18ca"
- },
- "/new-releases/2027-02/": {
-  "date": "2026-12-23",
-  "hash": "7ab085f3309d"
- },
- "/new-releases/2027-03/": {
-  "date": "2026-12-23",
-  "hash": "6c7c372c8180"
- },
- "/new-releases/2027-04/": {
-  "date": "2026-12-23",
-  "hash": "ddf7399e6917"
- },
- "/new-releases/2027-05/": {
-  "date": "2026-12-23",
-  "hash": "5e66eeb4d836"
- },
  "/okinawa/": {
   "date": "2026-12-23",
   "hash": "4fc188a481d4"
@@ -243,301 +143,25 @@
   "date": "2026-12-23",
   "hash": "924949d16a9b"
  },
- "/spots/abeno-cpla/": {
-  "date": "2026-12-23",
-  "hash": "17651fc6e168"
- },
- "/spots/abeno-gashapon-dept/": {
-  "date": "2026-12-23",
-  "hash": "8c66aa4524d9"
- },
- "/spots/akiba-animate-capsule/": {
-  "date": "2026-12-23",
-  "hash": "fd296d166815"
- },
- "/spots/akiba-gachapon-kaikan/": {
-  "date": "2026-12-23",
-  "hash": "2864f8929f11"
- },
- "/spots/akiba-gashapon-dept/": {
-  "date": "2026-12-23",
-  "hash": "bebead709cf5"
- },
- "/spots/asakusa-bandai-official/": {
-  "date": "2026-12-23",
-  "hash": "b59708c5e40a"
- },
- "/spots/asakusa-hanayashiki/": {
-  "date": "2026-12-23",
-  "hash": "cf63b72123cd"
- },
- "/spots/dotonbori-gurungurun/": {
-  "date": "2026-12-23",
-  "hash": "13f04389450b"
- },
- "/spots/fukuoka-busterminal-gashapon/": {
-  "date": "2026-12-23",
-  "hash": "8fdf5f7617b2"
- },
- "/spots/fukuoka-canalcity-gashapon/": {
-  "date": "2026-12-23",
-  "hash": "dd03cb87b804"
- },
- "/spots/fukuoka-cpla-hakata-sta/": {
-  "date": "2026-12-23",
-  "hash": "6450dc1ac7ae"
- },
- "/spots/fukuoka-cpla-tenjin/": {
-  "date": "2026-12-23",
-  "hash": "b4dbf9647326"
- },
- "/spots/fukuoka-gachamori-tenjin/": {
-  "date": "2026-12-23",
-  "hash": "e522ad31f733"
- },
- "/spots/ginza-cpla-premium/": {
-  "date": "2026-12-23",
-  "hash": "d8c11a9a9f3a"
- },
  "/spots/haneda-airport/": {
   "date": "2026-12-23",
-  "hash": "ed278f497580"
- },
- "/spots/harajuku-cpla/": {
-  "date": "2026-12-23",
-  "hash": "1b49f724041e"
- },
- "/spots/hiroshima-hatchobori-gashapon/": {
-  "date": "2026-12-23",
-  "hash": "664c6ad7b24e"
- },
- "/spots/ikebukuro-gachamori/": {
-  "date": "2026-12-23",
-  "hash": "8e45bc72d636"
- },
- "/spots/ikebukuro-gashacoco/": {
-  "date": "2026-12-23",
-  "hash": "09fecd8d342d"
- },
- "/spots/ikebukuro-gashapon-dept/": {
-  "date": "2026-12-23",
-  "hash": "6830f9261cd0"
- },
- "/spots/ikebukuro-yodobashi/": {
-  "date": "2026-12-23",
-  "hash": "705dd17783b8"
- },
- "/spots/kanazawa-forus-gashapon/": {
-  "date": "2026-12-23",
-  "hash": "d0e9f2f32bd9"
- },
- "/spots/kanazawa-katamachi-cpla/": {
-  "date": "2026-12-23",
-  "hash": "ba494ca8cb74"
- },
- "/spots/kanazawa-mza-gachamori/": {
-  "date": "2026-12-23",
-  "hash": "e0e526407647"
+  "hash": "504e42a6fe42"
  },
  "/spots/kix-airport/": {
   "date": "2026-12-23",
-  "hash": "0f9af6022f59"
- },
- "/spots/kobe-motomachi-gachamori/": {
-  "date": "2026-12-23",
-  "hash": "d938ba23e5e6"
- },
- "/spots/kobe-nankinmachi-capsule-lab/": {
-  "date": "2026-12-23",
-  "hash": "ec2132263116"
- },
- "/spots/kobe-sannomiya-cpla-centergai/": {
-  "date": "2026-12-23",
-  "hash": "4eca6e1dcdc7"
- },
- "/spots/kobe-sannomiya-cpla-marui/": {
-  "date": "2026-12-23",
-  "hash": "8048c011b40f"
+  "hash": "d234046849ce"
  },
  "/spots/kyoto-aeonmall-gashapon/": {
   "date": "2026-12-23",
-  "hash": "b2a7d6e73845"
- },
- "/spots/kyoto-cpla-kawaramachi/": {
-  "date": "2026-12-23",
-  "hash": "94676a63a9d8"
- },
- "/spots/kyoto-cpla-teramachi/": {
-  "date": "2026-12-23",
-  "hash": "d95520f6a0ed"
- },
- "/spots/kyoto-cpla-zest-oike/": {
-  "date": "2026-12-23",
-  "hash": "9b1c8a276153"
- },
- "/spots/kyoto-edion-gashapon/": {
-  "date": "2026-12-23",
-  "hash": "2cb329406372"
- },
- "/spots/nagoya-cpla-osu/": {
-  "date": "2026-12-23",
-  "hash": "9ebd4dc45246"
- },
- "/spots/nagoya-minato-gashapon/": {
-  "date": "2026-12-23",
-  "hash": "3751eb99bf3c"
- },
- "/spots/nagoya-sakae-gashapon/": {
-  "date": "2026-12-23",
-  "hash": "16b71622d68f"
- },
- "/spots/naha-gashapon-okiei/": {
-  "date": "2026-12-23",
-  "hash": "121c8dd144b0"
- },
- "/spots/naha-mainplace-bandai/": {
-  "date": "2026-12-23",
-  "hash": "12341a66e402"
- },
- "/spots/namba-cpla/": {
-  "date": "2026-12-23",
-  "hash": "7c96f2b1de64"
- },
- "/spots/namba-walk-capsule-lab/": {
-  "date": "2026-12-23",
-  "hash": "0df63dbae5c7"
- },
- "/spots/nara-naramachi-pon/": {
-  "date": "2026-12-23",
-  "hash": "19d64ec1766c"
- },
- "/spots/nara-saidaiji-cpla/": {
-  "date": "2026-12-23",
-  "hash": "07fa6feb68a1"
+  "hash": "cee997be851d"
  },
  "/spots/narita-t2/": {
   "date": "2026-12-23",
-  "hash": "c79a920f7a13"
- },
- "/spots/nipponbashi-gachamori/": {
-  "date": "2026-12-23",
-  "hash": "75387046dc52"
- },
- "/spots/odaiba-cpla/": {
-  "date": "2026-12-23",
-  "hash": "88f01c2fda1b"
- },
- "/spots/sapporo-cpla-tanukikoji2/": {
-  "date": "2026-12-23",
-  "hash": "b7ac5e637623"
- },
- "/spots/sapporo-cpla-tanukikoji4/": {
-  "date": "2026-12-23",
-  "hash": "3f4d73d5b09e"
- },
- "/spots/sapporo-gachamori-moyuk/": {
-  "date": "2026-12-23",
-  "hash": "96024e669031"
- },
- "/spots/sapporo-gachamori-pivot/": {
-  "date": "2026-12-23",
-  "hash": "79ddade1ffc8"
- },
- "/spots/sapporo-tokyu-gashapon/": {
-  "date": "2026-12-23",
-  "hash": "70df4273b42e"
- },
- "/spots/sendai-cpla-chuodori/": {
-  "date": "2026-12-23",
-  "hash": "29e2cf694500"
- },
- "/spots/sendai-cpla-chuodori3/": {
-  "date": "2026-12-23",
-  "hash": "75d8b5c0059f"
- },
- "/spots/sendai-parco-gashapon-official/": {
-  "date": "2026-12-23",
-  "hash": "066501c385d1"
- },
- "/spots/sendai-station-gashapon-bivi/": {
-  "date": "2026-12-23",
-  "hash": "d6cb6dcfb7ac"
- },
- "/spots/shibuya-cpla-109/": {
-  "date": "2026-12-23",
-  "hash": "71023f02fa42"
- },
- "/spots/shibuya-cpla-labo/": {
-  "date": "2026-12-23",
-  "hash": "eabe60d2cdf1"
- },
- "/spots/shibuya-cpla-tokyuplaza/": {
-  "date": "2026-12-23",
-  "hash": "ebe396c35b9c"
+  "hash": "9d38a4aa4f8f"
  },
  "/spots/shibuya-cpla/": {
   "date": "2026-12-23",
-  "hash": "f6d1468bfada"
- },
- "/spots/shibuya-dreamcapsule-magnet/": {
-  "date": "2026-12-23",
-  "hash": "e94b90edfe5b"
- },
- "/spots/shibuya-toys-spot-palo/": {
-  "date": "2026-12-23",
-  "hash": "cc32f8428c5e"
- },
- "/spots/shinjuku-cpla-adhoc/": {
-  "date": "2026-12-23",
-  "hash": "b15b33883663"
- },
- "/spots/shinjuku-gachamori-east/": {
-  "date": "2026-12-23",
-  "hash": "b83221af345d"
- },
- "/spots/shinjuku-gachamori/": {
-  "date": "2026-12-23",
-  "hash": "99ce5a04ad10"
- },
- "/spots/shinsaibashi-cpla/": {
-  "date": "2026-12-23",
-  "hash": "d9c36c7f8318"
- },
- "/spots/tempozan-gachamori/": {
-  "date": "2026-12-23",
-  "hash": "098c7e91e3f3"
- },
- "/spots/tokyo-station-bandai-official/": {
-  "date": "2026-12-23",
-  "hash": "e8626922b756"
- },
- "/spots/ueno-dream-capsule/": {
-  "date": "2026-12-23",
-  "hash": "604f77e5f946"
- },
- "/spots/umeda-bandai-official/": {
-  "date": "2026-12-23",
-  "hash": "969607a88d2a"
- },
- "/spots/umeda-gachamori/": {
-  "date": "2026-12-23",
-  "hash": "2196e18191d5"
- },
- "/spots/umeda-hepfive/": {
-  "date": "2026-12-23",
-  "hash": "aa7158c06c5b"
- },
- "/spots/umeda-skybuilding-bandai/": {
-  "date": "2026-12-23",
-  "hash": "af33671b0bff"
- },
- "/spots/yokohama-vivre-gashapon/": {
-  "date": "2026-12-23",
-  "hash": "4525c247b300"
- },
- "/spots/yokohama-worldporters-gashapon/": {
-  "date": "2026-12-23",
-  "hash": "332e298586da"
+  "hash": "c484da020820"
  },
  "/tokyo/": {
   "date": "2026-12-23",

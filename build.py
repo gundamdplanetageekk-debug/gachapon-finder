@@ -243,6 +243,12 @@ def og_image(path):
     return f'{SITE}/assets/og/{key if key and (OUT / "assets/og" / (key + ".jpg")).exists() else "default"}.jpg'
 
 
+def store_indexed(s):
+    """Only store pages with real hand-written detail (two or more "sections" in spots.json) go to search engines.
+    The rest repeat what the city page already says; they stay reachable from the site with noindex."""
+    return len(s.get("sections", [])) >= 2
+
+
 def head(title, desc, path, jsonld=(), noindex=False):
     title = fit_title(title)
     url = SITE + path
@@ -382,7 +388,7 @@ def spot_page(s):
                     + "".join(f'<li><a href="{e(u)}" target="_blank" rel="noopener nofollow">{e(urllib.parse.urlparse(u).netloc.removeprefix("www."))}</a></li>' for u in srcs)
                     + "</ul>") if srcs else ""
 
-    body = f"""{head(title, desc, path, ld)}
+    body = f"""{head(title, desc, path, ld, noindex=not store_indexed(s))}
 {hero(e(s["name_en"]), f'<span lang="ja">{e(s["name_ja"])}</span> · {e(place)}')}
 <main class="wrap" data-city="{e(s["city"])}">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/{city["slug"]}/">{e(city["name"])}</a> › {e(s["name_en"])}</nav>
@@ -397,7 +403,7 @@ def spot_page(s):
   <article class="prose">
     <h2>Why visit</h2>
     <p>{e(s["highlights"])}</p>
-    <p>Expect {e(genres_sentence)}. {e(size_sentence)}</p>
+    {"" if store_indexed(s) else f"<p>Expect {e(genres_sentence)}. {e(size_sentence)}</p>"}
     <div class="tags">{"".join(f'<span class="tag">{e(t)}</span>' for t in s["tags"])}</div>
   </article>
 
@@ -754,7 +760,7 @@ def characters_pages():
               {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
                   {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "New releases", "item": SITE + "/new-releases/"},
                   {"@type": "ListItem", "position": 3, "name": name, "item": SITE + path}]}]
-        write(path + "index.html", f"""{head(title, desc, path, ld, noindex=n < MIN_ITEMS)}
+        write(path + "index.html", f"""{head(title, desc, path, ld, noindex=True)}
 {hero(e(f"{name} gachapon in Japan"), e(c["intro"]))}
 <main class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/new-releases/">New releases</a> › {e(name)}</nav>
@@ -795,7 +801,7 @@ def releases_pages():
     def page(path, title, desc, h1, lead, items, crumbs):
         ld = [{"@context": "https://schema.org", "@type": "ItemList", "name": h1, "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": r["name"]} for i, r in enumerate(items)]}]
-        body = f"""{head(title, desc, path, ld)}
+        body = f"""{head(title, desc, path, ld, noindex=path != '/new-releases/')}
 {hero(e(h1), e(lead))}
 <main class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb">{crumbs}</nav>
@@ -963,7 +969,7 @@ def events_pages():
         near_html = (f'<h2 class="sec-title" style="margin-top:28px">Gachapon stores in {e(city)}</h2>{related_links(near)}' if near else "")
         t2 = f'{ev["name"]} ({ev["start"][:4]}): Dates, Tickets & Access | {NAME}'
         d2 = f'{ev["name"]} ({ev["name_ja"]}) runs {event_dates(ev)} at {ev["venue"]}. Hours, ticket prices and how to get there.'
-        write(f'/events/{ev["id"]}/index.html', f"""{head(t2, d2, f'/events/{ev["id"]}/', [event_ld(ev)])}
+        write(f'/events/{ev["id"]}/index.html', f"""{head(t2, d2, f'/events/{ev["id"]}/', [event_ld(ev)], noindex=True)}
 {hero(e(ev["name"]), e(ev["name_ja"]))}
 <main class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/events/">Events</a> › {e(ev["name"])}</nav>
@@ -1265,11 +1271,10 @@ def page_dates(pages, store):
 
 
 def extras():
-    urls = (["/"] + [f'/{c["slug"]}/' for c in CITY.values()] + [district_path(k) for k in DISTRICTS] + [f'/spots/{s["id"]}/' for s in SPOTS]
+    urls = (["/"] + [f'/{c["slug"]}/' for c in CITY.values()] + [district_path(k) for k in DISTRICTS] + [f'/spots/{s["id"]}/' for s in SPOTS if store_indexed(s)]
             + ["/best/"] + [f'/best/{p["slug"]}/' for p in BEST_PAGES] + ["/guides/"] + [f'/guides/{g["slug"]}/' for g in GUIDES] + [f"/{k}/" for k in LEGAL]
-            + (["/new-releases/"] + [f"/new-releases/{m}/" for m in release_months()] if RELEASES else [])
-            + [f'/characters/{c["slug"]}/' for c in CHARACTERS if len(items_for(c, RELEASES)) >= MIN_ITEMS]
-            + (["/events/"] + [f'/events/{v["id"]}/' for _s, v in events_visible()] if events_visible() else []))
+            + (["/new-releases/"] if RELEASES else [])
+            + (["/events/"] if events_visible() else []))
     dates = page_dates({u: (OUT / u.strip("/") / "index.html").read_text(encoding="utf-8") for u in urls}, ROOT / "data/lastmod.json")
     write("/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{e(SITE + u)}</loc><lastmod>{dates[u]}</lastmod></url>\n" for u in urls) + "</urlset>\n")
