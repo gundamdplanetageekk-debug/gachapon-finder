@@ -618,9 +618,9 @@
     "district": "Teramachi / Shinkyogoku",
     "name_en": "#C-pla Kyoto Teramachi Kyogoku",
     "name_ja": "#C-pla 京都寺町京極店",
-    "machines": 843,
-    "machines_note": "843 machines (as reported, Dec 2023); about 800 product lines at its Jan 2023 opening",
-    "location": "Between Shinkyogoku and Teramachi arcades",
+    "machines": 844,
+    "machines_note": "844 capsule lines (store list checked December 2026)",
+    "location": "Between the Shinkyogoku and Teramachi arcades, 1F and 2F",
     "genres": [
       "japanese",
       "kawaii",
@@ -640,7 +640,14 @@
       "https://www.kyoto-teramachi.or.jp/shop/e068/",
       "https://www.gashapon.jp/shop/shop.php?shop_code=S90000821",
       "https://kyotoyoublog.jp/archives/43858322.html",
-      "https://toshin.jpn.com/%E3%80%8C%EF%BC%83c-pla-%E4%BA%AC%E9%83%BD%E5%AF%BA%E7%94%BA%E4%BA%AC%E6%A5%B5%E5%BA%97%E3%80%8D%E3%81%8Copen%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F%EF%BC%81/"
+      "https://toshin.jpn.com/%E3%80%8C%EF%BC%83c-pla-%E4%BA%AC%E9%83%BD%E5%AF%BA%E7%94%BA%E4%BA%AC%E6%A5%B5%E5%BA%97%E3%80%8D%E3%81%8Copen%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F%EF%BC%81/",
+      "https://gachaspot.jp/ja/area/kyoto"
+    ],
+    "sections": [
+      {
+        "h": "Nearby #C-pla stores",
+        "html": "<p>Open later: {spot:kyoto-cpla-kawaramachi}, until 23:00. Out of the rain: {spot:kyoto-cpla-zest-oike}, in an underground mall a walk north through the arcades.</p>"
+      }
     ]
   },
   {
@@ -709,57 +716,128 @@
     "id": "haneda-airport",
     "city": "Airport",
     "district": "Haneda (HND)",
-    "name_en": "Gacha World — Haneda Airport Terminal 3",
-    "name_ja": "ガチャワールド 羽田空港第3ターミナル",
+    "name_en": "Haneda Airport Gachapon (Terminals 1, 2 & 3)",
+    "name_ja": "羽田空港 ガチャ（第3ターミナル ガチャワールド ほか）",
     "machines": 500,
-    "machines_note": "About 500 (airport official listing; this may count product slots rather than cabinets)",
-    "location": "T3 5F, TOKYO POPTOWN (before security)",
+    "machines_note": "About 500 at Gacha World in Terminal 3 (airport listing; this may count product slots rather than cabinets). Terminals 1 and 2 have smaller corners",
+    "location": "T3: Gacha World, 5F, before security / T2: 2F departures lobby, between checkpoints C and D / T1: B1F, north wing side",
     "genres": [
       "japanese",
       "anime"
     ],
-    "highlights": "A Japanese-style capsule toy shop run by Penny, the first company in Japan to sell capsule toys. Expect around 500 machines of souvenirs, stationery and toys. There are smaller gacha corners in the T3 Keikyu station (3F) and on T2 2F.",
+    "highlights": "The main stop is Gacha World in Terminal 3, a Japanese-style shop with about 500 items on the 5th floor, before security. Terminals 1 and 2, used mostly for domestic flights, each have a smaller corner.",
     "tags": [
       "Before security",
-      "Japanese 'wa' design",
+      "All terminals",
       "Use leftover coins"
     ],
     "maps_query": "ガチャワールド 羽田空港",
     "address_ja": "東京都大田区羽田空港2-6-5 羽田空港第3ターミナル5F TOKYO POPTOWN",
-    "hours": "10:00–21:00",
-    "access": "T3 5F, before the security check",
-    "verified": "2026-12-02",
+    "hours": "T3 Gacha World 10:00–21:00 (T1 and T2 corner hours unconfirmed)",
+    "access": "T3: take the escalator up from departures to 5F. T1: B1F. T2: 2F departures lobby",
+    "verified": "2026-12-23",
     "sources": [
-      "https://tokyo-haneda.com/shop_and_dine/detail/tenant_100082.html"
+      "https://tokyo-haneda.com/shop_and_dine/detail/tenant_100082.html",
+      "https://note.com/modern_rue3694/n/n4169d879f525",
+      "https://tokyolucci.jp/haneda-himatubushi",
+      "https://x.com/tokyo_mono1964/status/1897464727674216894"
+    ],
+    "seo_title": "Gachapon at Haneda Airport: Terminal 3, 2 & 1 Locations",
+    "seo_desc": "Where to find gachapon at Haneda Airport. Terminal 3: Gacha World, 5F, 10:00-21:00, before security. Terminal 2: 2F departures. Terminal 1: B1F. Coins and late-flight tips.",
+    "sections": [
+      {
+        "h": "Which terminal are you in?",
+        "html": "<table><thead><tr><th>Terminal</th><th>Where</th><th>What to expect</th></tr></thead><tbody><tr><td><b>Terminal 3</b> (most international flights)</td><td>Gacha World, 5F, TOKYO POP TOWN</td><td>About 500 items, 10:00–21:00. The toy shop Hakuhinkan Toy Park on the same floor has machines too</td></tr><tr><td><b>Terminal 2</b> (ANA)</td><td>2F departures lobby, by the escalator between security checkpoints C and D</td><td>A smaller corner</td></tr><tr><td><b>Terminal 1</b> (JAL)</td><td>B1F, at the north wing end</td><td>A corner that sometimes sells capsules of retired JAL aircraft parts, which sell out fast</td></tr></tbody></table><p>All of these are <b>before security</b>. We have not confirmed any machines on the airside, so play before you go through.</p>"
+      },
+      {
+        "h": "Flying late from Terminal 3?",
+        "html": "<p>Many long-haul flights leave Haneda late at night, but Gacha World closes at <b>21:00</b>. If your flight leaves around midnight, go up to 5F as soon as you arrive at the airport, before you check in or eat.</p>"
+      },
+      {
+        "h": "How much time and money",
+        "html": "<p>Allow 15 to 20 minutes for Gacha World. A spin is usually ¥300 to ¥500 in ¥100 coins, and visitors report that the machines take cash only. It is a good use for coins, which exchange counters will not take back.</p>"
+      },
+      {
+        "h": "Arriving by monorail",
+        "html": "<p>Tokyo Monorail announced capsule corners inside the ticket gates at its Terminal 1 and Terminal 2 stations in 2025, including its own monorail magnets. You need to be inside the gates to reach them, so look before you exit.</p>"
+      },
+      {
+        "h": "Flying from Narita or Osaka instead?",
+        "html": "<p>See {spot:narita-t2} and {spot:kix-airport}.</p>"
+      }
+    ],
+    "faq_extra": [
+      [
+        "Where is the gachapon in Haneda Airport Terminal 3?",
+        "Gacha World is on the 5th floor in TOKYO POP TOWN, before security. It is open from 10:00 to 21:00."
+      ],
+      [
+        "Is there gachapon after security at Haneda?",
+        "We have not confirmed any. The corners we list in all three terminals are before security."
+      ]
     ]
   },
   {
     "id": "kix-airport",
     "city": "Airport",
     "district": "Kansai (KIX)",
-    "name_en": "Kansai Airport Capsule Toy Zones (T1 & T2)",
+    "name_en": "Kansai Airport Gachapon (Terminals 1 & 2)",
     "name_ja": "関西国際空港 ガチャコーナー",
     "machines": 440,
     "machines_note": "About 440: GACHA MATSURI's 155 (opened Mar 2025) + 285 at 7 older corners (Mar 2025 report)",
-    "location": "T1 4F GACHA MATSURI shop by intl departures (before security), plus corners in T1 & T2",
+    "location": "T1: GACHA MATSURI, 4F, before security / T1 airside: near gates 10, 13, 29 and 36 / T2: international departures lobby and airside",
     "genres": [
       "japanese",
       "anime"
     ],
-    "highlights": "The biggest spot is GACHA MATSURI, a dedicated capsule toy shop that opened in March 2025 on T1 4F next to international departures (before security), with about 155 machines. Smaller corners are spread around T1 and T2, and T2 even has machines past passport control, so you can spend your last coins at the gate.",
+    "highlights": "A good airport for a last spin. GACHA MATSURI on Terminal 1's 4th floor has about 155 machines and opens at 6:30, and there are more machines after international security, close to the gates.",
     "tags": [
-      "GACHA MATSURI shop (T1)",
-      "Airside machines (T2)",
+      "After security too",
+      "Opens 6:30",
       "Use leftover coins"
     ],
     "maps_query": "関西国際空港 ガチャ",
-    "access": "T2 corners: departure lobby & post-security waiting area",
+    "access": "T1 4F, next to international departures",
     "address_ja": "大阪府泉佐野市泉州空港北1 関西国際空港 第1ターミナル4F（保安検査前・国際線出発ロビー横）GACHA MATSURI ほか館内各所",
     "hours": "GACHA MATSURI (T1 4F) 6:30–22:30; other corners follow terminal hours (unconfirmed)",
-    "verified": "2026-12-02",
+    "verified": "2026-12-23",
     "sources": [
       "https://www.kansai-airport.or.jp/shop/s168",
-      "https://essential-japan.com/news/new-capsule-toy-specialty-store-opens-at-osakas-main-airport/"
+      "https://essential-japan.com/news/new-capsule-toy-specialty-store-opens-at-osakas-main-airport/",
+      "https://www.kansai-airport.or.jp/faq/376",
+      "https://prtimes.jp/main/html/rd/p/000000306.000009185.html",
+      "https://assets.kansai-airports.co.jp/9b6ee1d7-kixt1gacha.pdf",
+      "https://www.aviationwire.jp/?p=117042"
+    ],
+    "seo_title": "Gachapon at Kansai Airport (KIX): Shop, Gates & Terminal 2",
+    "seo_desc": "Where to find gachapon at Kansai Airport: GACHA MATSURI on Terminal 1 4F (6:30-22:30), machines after security near gates 10, 13, 29 and 36, and Terminal 2.",
+    "sections": [
+      {
+        "h": "Where to find the machines",
+        "html": "<table><thead><tr><th>Where</th><th>Location</th><th>Before or after security</th></tr></thead><tbody><tr><td><b>GACHA MATSURI</b> (Terminal 1)</td><td>4F, next to international departures</td><td>Before. 6:30–22:30</td></tr><tr><td>Terminal 1, 1F</td><td>Center of the arrivals floor, near door E</td><td>Before</td></tr><tr><td>Terminal 1, north wing</td><td>Near gates 10 and 13</td><td><b>After</b> international security</td></tr><tr><td>Terminal 1, south wing</td><td>Near gates 29 and 36</td><td><b>After</b> international security</td></tr><tr><td>Terminal 2 (international)</td><td>Departures lobby and the waiting area after passport control</td><td>Both, when they were installed in 2017</td></tr></tbody></table><p>The Terminal 1 list comes from the airport's own FAQ. The airport has been renovating both terminals, so a corner may have moved.</p>"
+      },
+      {
+        "h": "Before or after security?",
+        "html": "<p>For choice, go to <b>GACHA MATSURI</b> first. It has about 155 machines, against roughly 10 to 16 at each gate corner when those were installed. Then keep three to five ¥100 coins in your pocket for the gate. Of the airports we list, this is the only one where we could confirm machines after security.</p>"
+      },
+      {
+        "h": "How much time and money",
+        "html": "<p>Allow 15 minutes. A spin is usually ¥300 to ¥500 in ¥100 coins. Break notes in the terminal before security, because we could not confirm a change machine at the gate corners.</p>"
+      },
+      {
+        "h": "Landing at KIX?",
+        "html": "<p>Save your money for the city. {spot:namba-cpla} is at the Nankai station where the airport train arrives, and the {spot:umeda-gachamori} is the largest store we list in Osaka.</p>"
+      }
+    ],
+    "faq_extra": [
+      [
+        "Is there gachapon after security at Kansai Airport?",
+        "Yes. The airport lists machines near gates 10 and 13 in the north wing and gates 29 and 36 in the south wing of Terminal 1, after international security."
+      ],
+      [
+        "What time does GACHA MATSURI at Kansai Airport open?",
+        "At 6:30, and it closes at 22:30. It is on the 4th floor of Terminal 1, before security."
+      ]
     ]
   },
   {
@@ -2050,5 +2128,242 @@
       "https://nakaza-cuidaore.com/access/"
     ],
     "verified": "2026-12-11"
+  },
+  {
+    "id": "kyoto-aeonmall-gashapon",
+    "city": "Kyoto",
+    "district": "Kyoto Station",
+    "name_en": "Gashapon Department Store & Bandai Official Shop AEON MALL KYOTO",
+    "name_ja": "ガシャポンのデパート／ガシャポンバンダイオフィシャルショップ イオンモールKYOTO店",
+    "machines": 1880,
+    "machines_note": "1,880 machine slots across the two adjoining shops (AEON MALL KYOTO's store page)",
+    "location": "AEON MALL KYOTO, Sakura building 4F",
+    "genres": [
+      "anime",
+      "kawaii",
+      "miniature"
+    ],
+    "highlights": "The largest gachapon spot in Kyoto and the closest to Kyoto Station. The Gashapon Department Store and the Bandai official shop sit side by side in the Bandai Namco Cross Store, so allow time to browse.",
+    "tags": [
+      "Kyoto's largest",
+      "5 min from Kyoto Station",
+      "Bandai official"
+    ],
+    "maps_query": "ガシャポンのデパート イオンモールKYOTO店",
+    "address_ja": "京都府京都市南区西九条鳥居口町1 イオンモールKYOTO Sakura館 4F",
+    "hours": "10:00–21:00",
+    "access": "About 5 min on foot from Kyoto Station, Hachijo Exit (south side)",
+    "verified_text": "📄 Listed on the operator's and the mall's store pages. Page checked Dec 23, 2026",
+    "sources": [
+      "https://bandainamco-am.co.jp/others/capsule-toy-store/store/kyoto/",
+      "https://kyoto.aeonmall.jp/shop/1890435d-5cec-493a-bd40-d097715231d0",
+      "https://bandainamco-am.co.jp/crossstore/store/kyoto-nishikujyo/"
+    ],
+    "seo_title": "Gachapon Near Kyoto Station: AEON MALL KYOTO, 1,880 Slots",
+    "seo_desc": "Kyoto's largest gachapon spot is 5 minutes from Kyoto Station's Hachijo Exit: AEON MALL KYOTO, Sakura building 4F, 10:00-21:00. How to find it before your train.",
+    "sections": [
+      {
+        "h": "How to find it from Kyoto Station",
+        "html": "<p>Leave by the <b>Hachijo Exit</b> (<span lang=\"ja\">八条口</span>), the shinkansen side of the station, not the Kyoto Tower side. AEON MALL KYOTO is about 5 minutes on foot. The mall has two buildings, so look for the <b>Sakura</b> building and go up to 4F. The shops are inside the Bandai Namco Cross Store.</p>"
+      },
+      {
+        "h": "Is there time before the shinkansen?",
+        "html": "<p>Yes, if you have about an hour. Allow 10 minutes each way, including the escalators, and 30 minutes to look around. Put your suitcase in a station locker first, because big bags are awkward between the machines. The shops open at 10:00, so they do not suit an early train.</p>"
+      },
+      {
+        "h": "Staying around Shijo-Kawaramachi instead?",
+        "html": "<p>You do not need to come down to the station. {spot:kyoto-edion-gashapon} and {spot:kyoto-cpla-kawaramachi} are both in the city center, and the second one is open until 23:00.</p>"
+      }
+    ],
+    "faq_extra": [
+      [
+        "Is there gachapon at Kyoto Station?",
+        "The nearest large stores are in AEON MALL KYOTO, about 5 minutes on foot from the Hachijo Exit, with 1,880 machine slots on the 4th floor of the Sakura building."
+      ]
+    ],
+    "checked": "2026-12-23"
+  },
+  {
+    "id": "kyoto-cpla-zest-oike",
+    "city": "Kyoto",
+    "district": "Kyoto City Hall",
+    "name_en": "#C-pla Zest Oike",
+    "name_ja": "#C-pla ゼスト御池店",
+    "machines": 937,
+    "machines_note": "937 capsule lines (operator's store page)",
+    "location": "Zest Oike underground mall",
+    "genres": [
+      "anime",
+      "miniature",
+      "kawaii"
+    ],
+    "highlights": "A rain-themed #C-pla in the underground mall below Oike Street, joined to the subway station. A good choice on a wet day.",
+    "tags": [
+      "Underground mall",
+      "Direct from the subway",
+      "Changes large notes"
+    ],
+    "maps_query": "#C-pla ゼスト御池店",
+    "address_ja": "京都府京都市中京区御池通寺町東入下本能寺前町492-1 ゼスト御池地下街",
+    "hours": "10:30–20:00",
+    "access": "Direct from Kyoto Shiyakusho-mae Station (Tozai Line)",
+    "verified_text": "📄 Listed on the operator's and the mall's store pages. Page checked Dec 23, 2026",
+    "sources": [
+      "https://toshin.jpn.com/shop/%E3%82%BC%E3%82%B9%E3%83%88%E5%BE%A1%E6%B1%A0%E5%BA%97/",
+      "https://www.zestoike.com/floor/service/2-etc/29/c-pla/"
+    ],
+    "sections": [
+      {
+        "h": "Good to know",
+        "html": "<p>This store closes earlier than the others in central Kyoto, at 20:00, and the mall is closed on <b>1 January</b>. It has a change machine that takes large notes, so you can arrive without coins.</p><p>From here you can walk south through the covered Teramachi arcade to {spot:kyoto-cpla-teramachi}.</p>"
+      }
+    ],
+    "checked": "2026-12-23"
+  },
+  {
+    "id": "kyoto-cpla-kawaramachi",
+    "city": "Kyoto",
+    "district": "Shijo-Kawaramachi",
+    "name_en": "#C-pla Kyoto Shijo Kawaramachi",
+    "name_ja": "#C-pla 京都四条河原町店",
+    "machines": 833,
+    "machines_note": "833 capsule lines (operator's store page)",
+    "location": "Kawaramachi Street, AD-G Shijo Kawaramachi 1F",
+    "genres": [
+      "japanese",
+      "kawaii",
+      "miniature"
+    ],
+    "highlights": "A street-level store with a matcha theme, and the latest closing gachapon store we list in Kyoto. Easy to add after dinner around Pontocho or Kiyamachi.",
+    "tags": [
+      "Open until 23:00",
+      "Matcha theme",
+      "Changes large notes"
+    ],
+    "maps_query": "#C-pla 京都四条河原町店",
+    "address_ja": "京都府京都市中京区河原町通三条下る山崎町2丁目258番地 AD-G四条河原町 1階",
+    "hours": "10:00–23:00",
+    "access": "On Kawaramachi Street between Sanjo and Shijo, a short walk from Kyoto-kawaramachi Sta.",
+    "verified_text": "📄 Listed on the operator's store page. Page checked Dec 23, 2026",
+    "sources": [
+      "https://toshin.jpn.com/shop/%E4%BA%AC%E9%83%BD%E5%9B%9B%E6%9D%A1%E6%B2%B3%E5%8E%9F%E7%94%BA%E5%BA%97/",
+      "https://x.com/cpla_kyoto2"
+    ],
+    "sections": [
+      {
+        "h": "Which #C-pla is this?",
+        "html": "<p>The chain has several stores in central Kyoto with similar names. Check before you follow a map pin:</p><table><thead><tr><th>Store</th><th>Where</th><th>Capsule lines</th><th>Hours</th></tr></thead><tbody><tr><td><b>Shijo Kawaramachi</b> (this page)</td><td>Kawaramachi Street, 1F</td><td>833</td><td>10:00–23:00</td></tr><tr><td>{spot:kyoto-cpla-teramachi}</td><td>Shinkyogoku arcade, 1–2F</td><td>844</td><td>10:00–22:00</td></tr><tr><td>{spot:kyoto-cpla-zest-oike}</td><td>Underground mall by City Hall</td><td>937</td><td>10:30–20:00</td></tr><tr><td>Kyoto Kawaramachi OPA</td><td>OPA building, B1F and 4F</td><td>247</td><td>11:00–21:00</td></tr></tbody></table>"
+      }
+    ],
+    "checked": "2026-12-23"
+  },
+  {
+    "id": "sapporo-gachamori-pivot",
+    "city": "Sapporo",
+    "district": "Odori",
+    "name_en": "Gachagacha no Mori PIVOT CROSS Sapporo",
+    "name_ja": "ガチャガチャの森 ピヴォクロス店",
+    "machines": 979,
+    "machines_note": "979 machines (August 2026 opening announcement; the chain now lists about 970)",
+    "location": "PIVOT CROSS 5F",
+    "genres": [
+      "kawaii",
+      "miniature",
+      "animals"
+    ],
+    "highlights": "Opened in August 2026 as the largest Gachagacha no Mori in Hokkaido. It is close to Odori Station and stocks the chain's own original capsules as well as the big character lines.",
+    "tags": [
+      "Opened Aug 2026",
+      "Near Odori Station"
+    ],
+    "maps_query": "ガチャガチャの森 ピヴォクロス店",
+    "address_ja": "北海道札幌市中央区南1条西2丁目9-1 PIVOT CROSS 5F",
+    "hours": "10:00–20:00",
+    "access": "About 2 min on foot from Odori Station",
+    "verified_text": "📄 Listed on the chain's official store list. Page checked Dec 23, 2026",
+    "sources": [
+      "https://www.gachagachanomori.com/shoplist/",
+      "https://sapporo-sokuho.com/archives/post-107711.html"
+    ],
+    "sections": [
+      {
+        "h": "There are two in central Sapporo",
+        "html": "<p>Do not mix this up with {spot:sapporo-gachamori-moyuk}, which is a few blocks away in the basement of another building and stays open two hours later. Start here, then finish there.</p>"
+      }
+    ],
+    "checked": "2026-12-23"
+  },
+  {
+    "id": "sapporo-gachamori-moyuk",
+    "city": "Sapporo",
+    "district": "Odori / Tanukikoji",
+    "name_en": "Gachagacha no Mori moyuk SAPPORO",
+    "name_ja": "ガチャガチャの森 moyuk SAPPORO店",
+    "machines": 930,
+    "machines_note": "About 930 machines (chain's official store list)",
+    "location": "moyuk SAPPORO B1F",
+    "genres": [
+      "kawaii",
+      "miniature",
+      "anime"
+    ],
+    "highlights": "The chain's first store in Hokkaido, opened in November 2025 in the basement of the moyuk SAPPORO building on Tanukikoji. Open until 22:00, so it works after dinner.",
+    "tags": [
+      "Open until 22:00",
+      "Basement, out of the snow"
+    ],
+    "maps_query": "ガチャガチャの森 moyuk SAPPORO店",
+    "address_ja": "北海道札幌市中央区南2条西3丁目20番地 moyuk SAPPORO B1F",
+    "hours": "10:00–22:00",
+    "access": "Central Sapporo, between Odori and Susukino, by the Tanukikoji arcade",
+    "verified_text": "📄 Listed on the chain's official store list. Page checked Dec 23, 2026",
+    "sources": [
+      "https://www.gachagachanomori.com/shoplist/",
+      "https://www.value-press.com/pressrelease/364134"
+    ],
+    "sections": [
+      {
+        "h": "Combine it with",
+        "html": "<p>{spot:sapporo-cpla-tanukikoji2} and {spot:sapporo-cpla-tanukikoji4} are on the same shopping arcade, so you can visit three large stores without a long walk in the snow.</p>"
+      }
+    ],
+    "checked": "2026-12-23"
+  },
+  {
+    "id": "sapporo-tokyu-gashapon",
+    "city": "Sapporo",
+    "district": "Sapporo Station",
+    "name_en": "Gashapon Department Store & Bandai Official Shop Sapporo Tokyu",
+    "name_ja": "ガシャポンのデパート／ガシャポンバンダイオフィシャルショップ さっぽろ東急百貨店",
+    "machines": 650,
+    "machines_note": "650 machine slots at the Gashapon Department Store (store list checked December 2026), plus the Bandai official shop on the same floor",
+    "location": "Tokyu Department Store Sapporo 9F",
+    "genres": [
+      "anime",
+      "kawaii",
+      "miniature"
+    ],
+    "highlights": "The easiest large gachapon stop from JR Sapporo Station. Bandai's official shop and the Gashapon Department Store share the 9th floor with a game arcade.",
+    "tags": [
+      "By Sapporo Station",
+      "Bandai official"
+    ],
+    "maps_query": "ガシャポンのデパート さっぽろ東急百貨店",
+    "address_ja": "北海道札幌市中央区北4条西2-1 さっぽろ東急百貨店 9F",
+    "hours": "10:00–20:00",
+    "access": "2–3 min on foot from Sapporo Station",
+    "verified_text": "📄 Listed as open in November and December 2026 store lists. Page checked Dec 23, 2026",
+    "sources": [
+      "https://prtimes.jp/main/html/rd/p/000001302.000033062.html",
+      "https://gacha.joelin.cc/area/sapporo/",
+      "https://gachaspot.jp/ja/area/hokkaido"
+    ],
+    "sections": [
+      {
+        "h": "Before the airport train",
+        "html": "<p>This is the store to choose if you are leaving for New Chitose Airport by train. Use a station locker for big bags, and check the clock: the department store closes at 20:00, earlier than the shops around Tanukikoji.</p>"
+      }
+    ],
+    "checked": "2026-12-23"
   }
 ]

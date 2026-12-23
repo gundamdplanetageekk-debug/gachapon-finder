@@ -1,7 +1,7 @@
 {
  "/": {
   "date": "2026-12-23",
-  "hash": "2c0f3649440a"
+  "hash": "4278de75fcd8"
  },
  "/about/": {
   "date": "2026-12-23",
@@ -9,7 +9,7 @@
  },
  "/airports/": {
   "date": "2026-12-23",
-  "hash": "12ca8cbd560e"
+  "hash": "dec0f167053a"
  },
  "/best/": {
   "date": "2026-12-23",
@@ -21,19 +21,19 @@
  },
  "/best/biggest-gachapon-stores/": {
   "date": "2026-12-23",
-  "hash": "0f02666f84b0"
+  "hash": "ed6362de6b0c"
  },
  "/best/late-night-gachapon/": {
   "date": "2026-12-23",
-  "hash": "c52025a0407c"
+  "hash": "c3ce4822f0c9"
  },
  "/best/rainy-day-gachapon/": {
   "date": "2026-12-23",
-  "hash": "d725b2c70de4"
+  "hash": "ada6bdcff59a"
  },
  "/best/station-gachapon/": {
   "date": "2026-12-23",
-  "hash": "0d69af15c3a1"
+  "hash": "5c003211af49"
  },
  "/characters/cats/": {
   "date": "2026-12-23",
@@ -165,7 +165,7 @@
  },
  "/kyoto/": {
   "date": "2026-12-23",
-  "hash": "f8eb5bb3eb07"
+  "hash": "21808621363d"
  },
  "/nagoya/": {
   "date": "2026-12-23",
@@ -237,7 +237,7 @@
  },
  "/sapporo/": {
   "date": "2026-12-23",
-  "hash": "4c6172e31d26"
+  "hash": "8dcff37252dd"
  },
  "/sendai/": {
   "date": "2026-12-23",
@@ -301,7 +301,7 @@
  },
  "/spots/haneda-airport/": {
   "date": "2026-12-23",
-  "hash": "c0d214a7d7fa"
+  "hash": "ed278f497580"
  },
  "/spots/harajuku-cpla/": {
   "date": "2026-12-23",
@@ -341,7 +341,7 @@
  },
  "/spots/kix-airport/": {
   "date": "2026-12-23",
-  "hash": "001d15c91beb"
+  "hash": "0f9af6022f59"
  },
  "/spots/kobe-motomachi-gachamori/": {
   "date": "2026-12-23",
@@ -359,13 +359,25 @@
   "date": "2026-12-23",
   "hash": "8048c011b40f"
  },
+ "/spots/kyoto-aeonmall-gashapon/": {
+  "date": "2026-12-23",
+  "hash": "b2a7d6e73845"
+ },
+ "/spots/kyoto-cpla-kawaramachi/": {
+  "date": "2026-12-23",
+  "hash": "94676a63a9d8"
+ },
  "/spots/kyoto-cpla-teramachi/": {
   "date": "2026-12-23",
-  "hash": "7fb59932635f"
+  "hash": "d95520f6a0ed"
+ },
+ "/spots/kyoto-cpla-zest-oike/": {
+  "date": "2026-12-23",
+  "hash": "9b1c8a276153"
  },
  "/spots/kyoto-edion-gashapon/": {
   "date": "2026-12-23",
-  "hash": "7cfb9a2c9186"
+  "hash": "2cb329406372"
  },
  "/spots/nagoya-cpla-osu/": {
   "date": "2026-12-23",
@@ -405,7 +417,7 @@
  },
  "/spots/narita-t2/": {
   "date": "2026-12-23",
-  "hash": "66f39e820450"
+  "hash": "c79a920f7a13"
  },
  "/spots/nipponbashi-gachamori/": {
   "date": "2026-12-23",
@@ -417,11 +429,23 @@
  },
  "/spots/sapporo-cpla-tanukikoji2/": {
   "date": "2026-12-23",
-  "hash": "bec1ec7959d4"
+  "hash": "b7ac5e637623"
  },
  "/spots/sapporo-cpla-tanukikoji4/": {
   "date": "2026-12-23",
-  "hash": "a82c84d263b4"
+  "hash": "3f4d73d5b09e"
+ },
+ "/spots/sapporo-gachamori-moyuk/": {
+  "date": "2026-12-23",
+  "hash": "96024e669031"
+ },
+ "/spots/sapporo-gachamori-pivot/": {
+  "date": "2026-12-23",
+  "hash": "79ddade1ffc8"
+ },
+ "/spots/sapporo-tokyu-gashapon/": {
+  "date": "2026-12-23",
+  "hash": "70df4273b42e"
  },
  "/spots/sendai-cpla-chuodori/": {
   "date": "2026-12-23",

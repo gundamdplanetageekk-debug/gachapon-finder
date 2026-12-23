@@ -57,12 +57,12 @@ CITY_INTRO = {
              "Akihabara is the place for anime and quirky grown-up gacha, Harajuku and Shibuya lean kawaii and Japan-themed, and Ueno keeps its panda theme.",
     "Osaka": "Osaka rivals Tokyo for sheer machine count. Umeda is home to West Japan's largest store, Nipponbashi's Otaroad is the otaku hub, "
              "and Namba and Shinsaibashi put big stores right on the main tourist routes from Kansai Airport.",
-    "Kyoto": "Kyoto's best gachapon stores sit around Shijo-Kawaramachi, the city's main shopping crossroads, so you can work them in between temples, "
-             "Nishiki Market and dinner in Gion.",
+    "Kyoto": "Kyoto has two gachapon areas. The largest stores are in AEON MALL KYOTO, 5 minutes from Kyoto Station. The rest sit around Kawaramachi, the main shopping district, "
+             "where you can fit one in between Nishiki Market and dinner in Gion. For a late spin, #C-pla Shijo Kawaramachi is open until 23:00.",
     "Yokohama": "Yokohama, a short train ride from Tokyo, has big Gashapon Department Stores both on the Minato Mirai waterfront and around the west exit of Yokohama Station.",
     "Nagoya": "Nagoya's gacha scene centers on Osu, the city's otaku and street-shopping district, and on downtown Sakae. Look out for Tokai-only local exclusives.",
     "Fukuoka": "Fukuoka packs Kyushu's biggest capsule toy stores into Hakata and Tenjin, many right next to stations and open late. Perfect for a quick spin between ramen stalls.",
-    "Sapporo": "Sapporo's best gacha stores sit in the covered Tanukikoji arcade, so you can shop out of the snow. Hunt for Hokkaido-only miniatures as souvenirs.",
+    "Sapporo": "Sapporo's big gacha stores cluster around the covered Tanukikoji arcade and Odori Station, so you can visit several without a long walk in the snow. There is also one by Sapporo Station for a last spin before the airport train.",
     "Hiroshima": "Downtown Hiroshima has a late-opening Gashapon Department Store, easy to visit after Peace Memorial Park and an okonomiyaki dinner.",
     "Okinawa": "Naha's capsule toy stores are a short walk from Kokusai-dori and in the Shintoshin mall area, handy on rainy island days.",
     "Kobe": "Kobe's gacha stores cluster in two walkable pockets: the Sannomiya Center Gai arcade and Kobe Marui right by Sannomiya Station, and the Motomachi shopping street on the edge of Nankinmachi (Chinatown), about ten minutes west. "
@@ -74,7 +74,7 @@ CITY_INTRO = {
     "Sendai": "Sendai's biggest capsule toy stores line the covered Clis Road and Ichibancho arcades west of the station, where #C-pla runs three large shops. "
               "Right at Sendai Station, Bandai has stores in PARCO (west exit) and BiVi (east exit), handy before a shinkansen.",
     "Airport": "Japan's major airports have dedicated capsule toy corners, built so travelers can turn leftover yen coins into one last souvenir. "
-               "Some are before security and some, like Kansai T2, even sit past passport control.",
+               "Most are before security, so play before you go through. Kansai Airport also has machines near the gates.",
 }
 # Neighborhood guides (/tokyo/<slug>/, /osaka/<slug>/). "city" defaults to Tokyo. Facts here must match data/spots.json.
 DISTRICTS = {
