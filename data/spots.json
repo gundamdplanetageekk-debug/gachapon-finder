@@ -158,7 +158,7 @@
     "name_en": "#C-pla Shibuya Center-gai",
     "name_ja": "#C-pla 渋谷センター街店",
     "machines": 2251,
-    "machines_note": "2,251 capsule lines over 3 floors (operator's official page, 2026)",
+    "machines_note": "2,251 capsule lines over 3 floors (operator's figure, listed in 2026)",
     "location": "Center-gai, steps from Scramble Crossing (B1–2F)",
     "genres": [
       "japanese",
@@ -169,16 +169,45 @@
     "highlights": "#C-pla's flagship has three themed floors packed with Japan-themed capsules like sushi, ramen and omikuji. Hot new releases are on 1F and character lines on 2F.",
     "tags": [
       "Foreign currency exchanger",
+      "Changes ¥10,000 notes",
       "Flagship store"
     ],
     "maps_query": "#C-pla 渋谷センター街店",
     "address_ja": "東京都渋谷区宇田川町21-8 渋谷平和ビル B1F–2F",
-    "access": "2 min from Shibuya Sta. (Scramble Crossing side)",
+    "access": "About 3 min on foot from Shibuya Sta. Hachiko Exit, just inside Center-gai",
     "hours": "10:00–23:00 (B1F & 2F until 22:30)",
-    "verified": "2026-12-02",
+    "verified": "2026-12-23",
     "sources": [
       "https://toshin.jpn.com/shop/%E6%B8%8B%E8%B0%B7%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E8%A1%97%E5%BA%97/",
-      "https://gacha-hiroba.com/guide/cpla-store-guide.html"
+      "https://gacha-hiroba.com/guide/cpla-store-guide.html",
+      "https://ekimaemap.com/shibuya/c-pla-%E6%B8%8B%E8%B0%B7%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E8%A1%97%E5%BA%97/",
+      "https://gacha.joelin.cc/pref/tokyo/"
+    ],
+    "seo_title": "#C-pla Shibuya Center-gai: Hours, Floors & How to Find It",
+    "seo_desc": "#C-pla's 3-floor Shibuya flagship: open 10:00-23:00, 2,251 capsule lines, change machine for large notes. How to find it, plus the other #C-pla stores in Shibuya.",
+    "sections": [
+      {
+        "h": "How to find it",
+        "html": "<p>Leave Shibuya Station by the <b>Hachiko Exit</b> and cross the Scramble Crossing toward Center-gai, the pedestrian street that starts on the far side. The store is on the right soon after you enter. Show a taxi driver or a passer-by this address: <span lang=\"ja\">渋谷区宇田川町21-8 渋谷平和ビル</span>.</p>"
+      },
+      {
+        "h": "Which floor to start on",
+        "html": "<table><thead><tr><th>Floor</th><th>Hours</th></tr></thead><tbody><tr><td>1F (street level)</td><td>10:00–23:00</td></tr><tr><td>B1F and 2F</td><td>10:00–22:30</td></tr></tbody></table><p>New releases are on 1F and character lines on 2F. In the evening, do B1F and 2F first, because they close half an hour earlier.</p>"
+      },
+      {
+        "h": "Paying",
+        "html": "<p>Visitors report a change machine that takes ¥10,000 and ¥5,000 notes as well as ¥1,000, and a foreign currency exchanger. That makes this one of the easier places to start if you have only just arrived and have no coins.</p>"
+      },
+      {
+        "h": "Is this the right #C-pla?",
+        "html": "<p>The chain has several stores within a short walk of Shibuya Station, so check the name before you follow a map pin:</p><table><thead><tr><th>Store</th><th>Where</th><th>Capsule lines</th><th>Hours</th></tr></thead><tbody><tr><td><b>Center-gai</b> (this page)</td><td>Center-gai, B1–2F</td><td>2,251</td><td>10:00–23:00</td></tr><tr><td>{spot:shibuya-cpla-tokyuplaza}</td><td>Shibuya Fukuras 5F</td><td>1,285</td><td>11:00–22:00</td></tr><tr><td>{spot:shibuya-cpla-labo}</td><td>Jinnan, toward PARCO</td><td>788</td><td>10:00–21:00</td></tr><tr><td>{spot:shibuya-cpla-109}</td><td>SHIBUYA109, 8F</td><td>601</td><td>10:00–21:00</td></tr></tbody></table><p>Short on time? This one. Raining? Tokyu Plaza is beside the station's west side. Going on to Harajuku? {spot:harajuku-cpla} is one stop away on the Yamanote Line.</p>"
+      }
+    ],
+    "faq_extra": [
+      [
+        "Is there more than one #C-pla in Shibuya?",
+        "Yes. Besides the Center-gai flagship there are #C-pla stores in Tokyu Plaza Shibuya (5F), SHIBUYA109 (8F) and Jinnan (#C-pla Labo). Center-gai is the largest and stays open latest."
+      ]
     ]
   },
   {
@@ -618,16 +647,16 @@
     "id": "narita-t2",
     "city": "Airport",
     "district": "Narita (NRT)",
-    "name_en": "Narita Airport Capsule Toy Corners (T1 & T2)",
+    "name_en": "Narita Airport Gachapon (Terminals 1, 2 & 3)",
     "name_ja": "成田空港 ガチャコーナー（第1・第2ターミナル）",
     "machines": 171,
-    "machines_note": "171 machines at T2 (2017 opening report; current count unconfirmed), plus the Capsule Marche shop on T1 5F",
-    "location": "T1: Capsule Marche, Central Bldg 5F, before security / T2: B1 by the Keisei & JR gates",
+    "machines_note": "171 machines at Terminal 2 (2017 report; still a large corner in March 2026, current count not published), plus Capsule Marche in Terminal 1",
+    "location": "T2: B1F corridor between the train ticket gates and departures / T1: Capsule Marche, Central Building 5F, before security / T3: smaller corner by the food court",
     "genres": [
       "japanese",
       "anime"
     ],
-    "highlights": "Takara Tomy Arts opened its 'JAPANESE CAPSULE TOY GACHA' corner here in 2016 so visitors could turn leftover coins into toys. T1 and T2 each carry 100+ designs, and T3 (LCC) has a smaller set. In Terminal 1, the Capsule Marche shop on the Central Building 5F (before security) opens early, from 5:00, and takes cash only.",
+    "highlights": "The big one is in Terminal 2: a long run of machines in the basement corridor you walk through between the train station and departures. Terminal 1 has a staffed-hours shop, Capsule Marche, on the 5th floor. Terminal 3 has a smaller set.",
     "tags": [
       "Use leftover coins",
       "Before security",
@@ -637,11 +666,43 @@
     "access": "T2 corner is on your way from the train gates to departures",
     "address_ja": "千葉県成田市 成田国際空港 第1ターミナル中央ビル5F（保安検査前）Capsule Marche／第2ターミナル本館B1F（京成・JR改札そば）",
     "hours": "T1 Capsule Marche 5:00–23:00 (T2 corner hours unconfirmed)",
-    "verified": "2026-12-02",
+    "verified": "2026-12-23",
     "sources": [
       "https://www.narita-airport.jp/ja/shop/shop-search/t1cb5f_cm/",
       "https://www.jprime.jp/articles/-/9087",
-      "https://www.airtrip.jp/travel-column/16404"
+      "https://www.airtrip.jp/travel-column/16404",
+      "https://narita-tomisato.goguynet.jp/2026/03/30/gacha/",
+      "https://kokunai.ena.travel/kokunai/air/airport_topics/nrt/gachagacha/"
+    ],
+    "seo_title": "Gachapon at Narita Airport: Terminal 2, 1 & 3 Locations",
+    "seo_desc": "Where to find gachapon at Narita Airport. Terminal 2: B1F, just past the train ticket gates. Terminal 1: Capsule Marche, 5F. Terminal 3: by the food court. Coins and timing tips.",
+    "sections": [
+      {
+        "h": "Which terminal are you in?",
+        "html": "<table><thead><tr><th>Terminal</th><th>Where</th><th>What to expect</th></tr></thead><tbody><tr><td><b>Terminal 2</b></td><td>Main building B1F, in the corridor past the JR and Keisei ticket gates</td><td>The largest corner. Machines line the passage, with sample toys on display</td></tr><tr><td><b>Terminal 1</b></td><td>Capsule Marche, Central Building 5F</td><td>A shop, 5:00–23:00, cash only</td></tr><tr><td><b>Terminal 3</b></td><td>Between domestic departures and the food court</td><td>A smaller set</td></tr></tbody></table><p>All three are <b>before security</b>, so play before you go through. We have not confirmed any machines on the airside.</p>"
+      },
+      {
+        "h": "Finding the Terminal 2 machines",
+        "html": "<p>By train, get off at <b>Narita Airport Terminal 2·3</b> (<span lang=\"ja\">空港第2ビル</span>), not the last stop. Go through the ticket gates and walk toward the departure lobby. The machines are along that passage on B1F, near the lifts. If you came by bus or car, take a lift down from departures to B1F and follow signs for the trains.</p><p>It is a corridor, not a staffed shop. If a machine takes your coin and gives nothing back, look for the contact number posted at the corner.</p>"
+      },
+      {
+        "h": "How much time and money",
+        "html": "<p>Allow 10 to 15 minutes. Spins are usually ¥300 to ¥500 in ¥100 coins, so three to five coins buy one capsule. Break notes before you arrive if you can, for example by buying a drink at a convenience store. We could not confirm a change machine at the Terminal 2 corner.</p>"
+      },
+      {
+        "h": "Flying from Haneda instead?",
+        "html": "<p>See {spot:haneda-airport}. For Osaka, see {spot:kix-airport}.</p>"
+      }
+    ],
+    "faq_extra": [
+      [
+        "Where is the gachapon in Narita Airport Terminal 2?",
+        "On B1F of the main building, in the corridor between the JR and Keisei ticket gates and the departure lobby. It is before security."
+      ],
+      [
+        "Is there gachapon after security at Narita?",
+        "We have not confirmed any. The corners we list in all three terminals are before security, so visit them before you go through."
+      ]
     ]
   },
   {
@@ -1640,6 +1701,94 @@
       "https://www.animate.co.jp/shop/akihabara/"
     ],
     "verified": "2026-12-22"
+  },
+  {
+    "city": "Tokyo",
+    "district": "Shibuya",
+    "genres": [
+      "kawaii",
+      "miniature",
+      "anime"
+    ],
+    "checked": "2026-12-23",
+    "verified_text": "📄 Listed as open in October 2026 store lists. Page checked Dec 23, 2026",
+    "sources": [
+      "https://gacha.joelin.cc/pref/tokyo/",
+      "https://gacha-hiroba.com/guide/cpla-store-guide.html"
+    ],
+    "id": "shibuya-cpla-tokyuplaza",
+    "name_en": "#C-pla Tokyu Plaza Shibuya",
+    "name_ja": "#C-pla 東急プラザ渋谷店",
+    "machines": 1285,
+    "machines_note": "1,285 capsule lines (operator's figure, listed October 2026)",
+    "location": "Shibuya Fukuras, Tokyu Plaza Shibuya 5F",
+    "highlights": "The second-largest #C-pla in Shibuya, indoors on the 5th floor of Tokyu Plaza beside the station. A good choice in the rain, or when Center-gai is packed.",
+    "tags": [
+      "Indoors",
+      "Beside the station"
+    ],
+    "maps_query": "#C-pla 東急プラザ渋谷店",
+    "address_ja": "東京都渋谷区道玄坂1-2-3 渋谷フクラス 5F",
+    "hours": "11:00–22:00",
+    "access": "Next to Shibuya Station's west side"
+  },
+  {
+    "city": "Tokyo",
+    "district": "Shibuya",
+    "genres": [
+      "kawaii",
+      "miniature",
+      "anime"
+    ],
+    "checked": "2026-12-23",
+    "verified_text": "📄 Listed as open in October 2026 store lists. Page checked Dec 23, 2026",
+    "sources": [
+      "https://gacha.joelin.cc/pref/tokyo/",
+      "https://gacha-hiroba.com/guide/cpla-store-guide.html"
+    ],
+    "id": "shibuya-cpla-labo",
+    "name_en": "#C-pla Labo Shibuya",
+    "name_ja": "#C-pla Labo",
+    "machines": 788,
+    "machines_note": "788 capsule lines (operator's figure, listed October 2026)",
+    "location": "Frame Jinnanzaka, B1F and 1F",
+    "highlights": "A two-floor #C-pla on the slope toward Shibuya PARCO, handy if you are visiting the character stores there.",
+    "tags": [
+      "Near Shibuya PARCO"
+    ],
+    "maps_query": "#C-pla Labo 渋谷 神南",
+    "address_ja": "東京都渋谷区神南1-18-2 フレーム神南坂 B1F・1F",
+    "hours": "10:00–21:00",
+    "access": ""
+  },
+  {
+    "city": "Tokyo",
+    "district": "Shibuya",
+    "genres": [
+      "kawaii",
+      "miniature",
+      "anime"
+    ],
+    "checked": "2026-12-23",
+    "verified_text": "📄 Listed as open in October 2026 store lists. Page checked Dec 23, 2026",
+    "sources": [
+      "https://gacha.joelin.cc/pref/tokyo/",
+      "https://gacha-hiroba.com/guide/cpla-store-guide.html"
+    ],
+    "id": "shibuya-cpla-109",
+    "name_en": "#C-pla SHIBUYA109",
+    "name_ja": "#C-pla 渋谷109店",
+    "machines": 601,
+    "machines_note": "601 capsule lines (operator's figure, listed October 2026)",
+    "location": "SHIBUYA109 8F",
+    "highlights": "On the 8th floor of the SHIBUYA109 fashion building, so it is easy to combine with shopping.",
+    "tags": [
+      "Inside SHIBUYA109"
+    ],
+    "maps_query": "#C-pla SHIBUYA109渋谷店",
+    "address_ja": "東京都渋谷区道玄坂2-29-1 SHIBUYA109渋谷 8F",
+    "hours": "10:00–21:00",
+    "access": ""
   },
   {
     "id": "shibuya-dreamcapsule-magnet",

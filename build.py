@@ -101,9 +101,9 @@ DISTRICTS = {
     },
     "shibuya-harajuku": {
         "name": "Shibuya & Harajuku", "areas": ["Shibuya", "Harajuku"],
-        "intro": "Shibuya has a three-floor #C-pla on Center-gai and two more shops within the station area. Harajuku's #C-pla+ on Takeshita Street is one stop away on the JR Yamanote Line.",
+        "intro": "Shibuya has four #C-pla stores, led by the three-floor flagship on Center-gai, and two more shops close to the station. Harajuku's #C-pla+ on Takeshita Street is one stop away on the JR Yamanote Line.",
         "plan": ["In Harajuku, spin at #C-pla+ while you walk Takeshita Street. It closes at 21:00.",
-                 "In Shibuya, go from Dream Capsule by the Hachiko exit to #C-pla Center-gai, then finish at TOYS SPOT PALO, open until 23:30."],
+                 "In Shibuya, go from Dream Capsule by the Hachiko exit to #C-pla Center-gai, then finish at TOYS SPOT PALO, open until 23:30. If it rains, #C-pla in Tokyu Plaza is indoors beside the station."],
         "late": "TOYS SPOT PALO Shibuya A2, until 23:30.",
         "extra": "Smaller capsule corners listed in Tokyu's Shibuya guide (May 2026): Animate Shibuya (about 250 machines, Shibuya BEAM 3F), Yamada Denki LABI Shibuya (about 260 on 1F and 6F) and Hands Shibuya (about 150).",
     },
@@ -326,6 +326,8 @@ def spot_page(s):
     title = f'{s["name_en"]}{where}: {f"{n_txt} Machines, Hours" if n else "Gachapon, Hours"} & Access | {NAME}'
     desc = (f'{s["name_en"]} ({s["name_ja"]}) in {place}: ' + (f"about {n:,} capsule toy machines. " if n else "")
             + "Address, hours, access and tips for visitors, plus nearby gachapon stores.")[:300]
+    title = f'{s["seo_title"]} | {NAME}' if s.get("seo_title") else title
+    desc = s.get("seo_desc") or desc
     path = f'/spots/{s["id"]}/'
 
     genres_sentence = ", ".join(GENRE_TEXT[g] for g in s["genres"][:3])
@@ -343,6 +345,11 @@ def spot_page(s):
             + (" This store has a foreign currency exchanger." if "Foreign currency exchanger" in s["tags"] else "")
             + (" This store has cashless Smart Gashapon machines." if "Cashless machines" in s["tags"] else "")),
     ]
+
+    faq = [tuple(x) for x in s.get("faq_extra", [])] + faq
+    # "sections": hand-written, sourced detail for stores people search for by name. {spot:id} becomes a link.
+    detail = "".join(f'<h2>{e(x["h"])}</h2>' + re.sub(r"\{spot:([\w-]+)\}", lambda m: f'<a href="/spots/{m.group(1)}/">{e(next(q["name_en"] for q in SPOTS if q["id"] == m.group(1)))}</a>', x["html"]) for x in s.get("sections", []))
+    detail = f'<article class="prose">{detail}</article>' if detail else ""
 
     same = [x for x in by_size(SPOTS) if x["city"] == s["city"] and x["id"] != s["id"]]
     near = [x for x in same if x["district"] == s["district"]] + [x for x in same if x["district"] != s["district"]]
@@ -393,12 +400,14 @@ def spot_page(s):
     <div class="tags">{"".join(f'<span class="tag">{e(t)}</span>' for t in s["tags"])}</div>
   </article>
 
+  {detail}
+
   <div class="cta-box">{cta_block(s)}</div>
 
   <article class="prose">
     <h2>Tips for your visit</h2>
     <ul>
-      <li>Bring ¥100 coins, or break a ¥1,000 note at the store's change machine.</li>
+      <li>{"Bring ¥100 coins. Break a note at a shop on the way if you can." if s["city"] == "Airport" else "Bring ¥100 coins, or break a ¥1,000 note at the store's change machine."}</li>
       <li>Open capsules away from the machines and drop the empties in the recycling box.</li>
       <li>{"Airport corners are perfect for using up leftover coins, so empty your pockets before you fly." if s["city"] == "Airport" else "Weekday mornings mean fuller machines and shorter lines."}</li>
       <li>Keep fragile figures in their capsules and pack them in your carry-on. <a href="{e(amazon_url("packing"))}" data-aff="amazon" data-q="packing" data-cta="amazon_packing" target="_blank" rel="sponsored noopener">Storage cases on Amazon</a></li>

@@ -1,7 +1,7 @@
 {
  "/": {
   "date": "2026-12-23",
-  "hash": "46127d42ff3a"
+  "hash": "fc9fca544041"
  },
  "/about/": {
   "date": "2026-12-23",
@@ -9,7 +9,7 @@
  },
  "/airports/": {
   "date": "2026-12-23",
-  "hash": "d58d46c150f6"
+  "hash": "12ca8cbd560e"
  },
  "/best/": {
   "date": "2026-12-23",
@@ -21,11 +21,11 @@
  },
  "/best/biggest-gachapon-stores/": {
   "date": "2026-12-23",
-  "hash": "94b5e3966bfb"
+  "hash": "0f02666f84b0"
  },
  "/best/late-night-gachapon/": {
   "date": "2026-12-23",
-  "hash": "0b622b61eab2"
+  "hash": "c52025a0407c"
  },
  "/best/rainy-day-gachapon/": {
   "date": "2026-12-23",
@@ -253,7 +253,7 @@
  },
  "/spots/haneda-airport/": {
   "date": "2026-12-23",
-  "hash": "22f3b484a0df"
+  "hash": "c0d214a7d7fa"
  },
  "/spots/harajuku-cpla/": {
   "date": "2026-12-23",
@@ -293,7 +293,7 @@
  },
  "/spots/kix-airport/": {
   "date": "2026-12-23",
-  "hash": "4679eee2de6b"
+  "hash": "001d15c91beb"
  },
  "/spots/kobe-motomachi-gachamori/": {
   "date": "2026-12-23",
@@ -357,7 +357,7 @@
  },
  "/spots/narita-t2/": {
   "date": "2026-12-23",
-  "hash": "086e4d70545b"
+  "hash": "66f39e820450"
  },
  "/spots/nipponbashi-gachamori/": {
   "date": "2026-12-23",
@@ -391,17 +391,29 @@
   "date": "2026-12-23",
   "hash": "d6cb6dcfb7ac"
  },
+ "/spots/shibuya-cpla-109/": {
+  "date": "2026-12-23",
+  "hash": "71023f02fa42"
+ },
+ "/spots/shibuya-cpla-labo/": {
+  "date": "2026-12-23",
+  "hash": "eabe60d2cdf1"
+ },
+ "/spots/shibuya-cpla-tokyuplaza/": {
+  "date": "2026-12-23",
+  "hash": "ebe396c35b9c"
+ },
  "/spots/shibuya-cpla/": {
   "date": "2026-12-23",
-  "hash": "d89f183c04db"
+  "hash": "f6d1468bfada"
  },
  "/spots/shibuya-dreamcapsule-magnet/": {
   "date": "2026-12-23",
-  "hash": "3f416bfa5524"
+  "hash": "e94b90edfe5b"
  },
  "/spots/shibuya-toys-spot-palo/": {
   "date": "2026-12-23",
-  "hash": "607a8a3f102f"
+  "hash": "cc32f8428c5e"
  },
  "/spots/shinjuku-cpla-adhoc/": {
   "date": "2026-12-23",
@@ -413,7 +425,7 @@
  },
  "/spots/shinjuku-gachamori/": {
   "date": "2026-12-23",
-  "hash": "94359d858504"
+  "hash": "99ce5a04ad10"
  },
  "/spots/shinsaibashi-cpla/": {
   "date": "2026-12-23",
@@ -457,7 +469,7 @@
  },
  "/tokyo/": {
   "date": "2026-12-23",
-  "hash": "384a72374039"
+  "hash": "43c7ad4ac7a9"
  },
  "/tokyo/akihabara/": {
   "date": "2026-12-23",
@@ -473,7 +485,7 @@
  },
  "/tokyo/shibuya-harajuku/": {
   "date": "2026-12-23",
-  "hash": "77197cd0f00c"
+  "hash": "88c7a15a259e"
  },
  "/tokyo/shinjuku/": {
   "date": "2026-12-23",
