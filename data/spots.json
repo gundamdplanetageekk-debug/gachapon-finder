@@ -807,7 +807,7 @@
     "hours": "10:00–23:00",
     "access": "Sakae Station area",
     "maps_query": "ガシャポンのデパート アピナ名古屋栄店",
-    "verified": "2026-12-02",
+    "verified": "2026-12-23",
     "sources": [
       "https://bandainamco-am.co.jp/en/others/capsule-toy-store/store/apina_nagoyasakae/"
     ]
@@ -835,7 +835,7 @@
     "hours": "10:00–20:00",
     "access": "Near Minato-ku Yakusho Sta.",
     "maps_query": "ガシャポンのデパート ららぽーと名古屋みなとアクルス店",
-    "verified": "2026-12-02",
+    "verified": "2026-12-23",
     "sources": [
       "https://bandainamco-am.co.jp/en/others/capsule-toy-store/store/nagoyaminato-aquls/",
       "https://bandainamco-am.co.jp/en/others/capsule-toy-store/news/information/lnma_open_20201009.html",
@@ -1066,7 +1066,7 @@
     "hours": "10:00–21:00",
     "access": "Near Makishi / Miebashi (Yui Rail)",
     "maps_query": "ガシャポンのデパート 駿河屋 那覇沖映通り店",
-    "verified": "2026-12-02",
+    "verified": "2026-12-23",
     "sources": [
       "https://bandainamco-am.co.jp/en/others/capsule-toy-store/store/j_naha/",
       "https://ryukyushimpo.jp/prtimes/entry-4609976.html",
@@ -1124,7 +1124,7 @@
     "hours": "10:00–23:00",
     "access": "Near Hatchobori tram stop",
     "maps_query": "ガシャポンのデパート アピナ広島八丁堀西店",
-    "verified": "2026-12-02",
+    "verified": "2026-12-23",
     "sources": [
       "https://bandainamco-am.co.jp/en/others/capsule-toy-store/store/apina_hiroshima/",
       "https://animeanime.jp/release/prtimes/20251225/264299.html"
@@ -1337,7 +1337,7 @@
     "hours": "10:00–22:00",
     "access": "Steps from the east exit of JR Sendai Station",
     "maps_query": "ガシャポンのデパート BiVi仙台駅東口店",
-    "verified": "2026-12-07",
+    "verified": "2026-12-23",
     "sources": [
       "https://animeanime.jp/release/prtimes/20260305/273046.html",
       "https://gachaspot.jp/ja/area/miyagi"
@@ -1363,13 +1363,14 @@
       "Station area"
     ],
     "address_ja": "宮城県仙台市青葉区中央1-2-3 仙台PARCO 7F",
-    "hours": "Same as Sendai PARCO",
+    "hours": "10:00–20:00 (open daily)",
     "access": "Next to the west exit of JR Sendai Station",
     "maps_query": "ガシャポンバンダイオフィシャルショップ 仙台PARCO店",
-    "verified": "2026-12-07",
+    "verified": "2026-12-23",
     "sources": [
       "https://sendai.parco.jp/shop/detail/?cd=028570",
-      "https://gachaspot.jp/ja/area/miyagi"
+      "https://gachaspot.jp/ja/area/miyagi",
+      "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/sendai_p/"
     ]
   },
   {
@@ -1396,7 +1397,7 @@
     "hours": "10:00–20:00, open daily",
     "access": "About 1 minute's walk from JR Kanazawa Station",
     "maps_query": "ガシャポンのデパート金沢フォーラス店",
-    "verified": "2026-12-07",
+    "verified": "2026-12-23",
     "sources": [
       "https://bandainamco-am.co.jp/en/others/capsule-toy-store/store/kanazawa/",
       "https://bandainamco-am.co.jp/en/others/gashapon-bandai-officialshop/store/kanazawa/"
