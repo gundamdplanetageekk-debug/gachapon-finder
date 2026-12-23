@@ -1159,13 +1159,37 @@ def legal_pages():
 </html>""")
 
 
+
+def page_dates(pages, store):
+    """Real "last changed" date per URL for the sitemap. The date moves only when the page text changes,
+    not on every rebuild (Google ignores <lastmod> when it is always today). pages: {url: html}."""
+    import hashlib
+    from datetime import datetime, timedelta, timezone
+    today = datetime.now(timezone(timedelta(hours=9))).date().isoformat()
+    try:
+        with open(store, encoding="utf-8") as fh: old = json.load(fh)
+    except (OSError, ValueError):
+        old = {}
+    new = {}
+    for url, h in pages.items():
+        main = re.search(r"<main.*</main>", h, re.S)
+        text = re.sub(r"<script.*?</script>|<[^>]+>", " ", main[0] if main else h, flags=re.S)
+        text = re.sub(r"\d{4}-\d\d-\d\d|(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, \d{4}", "", text)
+        digest = hashlib.sha1(" ".join(text.split()).encode()).hexdigest()[:12]
+        prev = old.get(url, {})
+        new[url] = {"hash": digest, "date": prev["date"] if prev.get("hash") == digest else today}
+    with open(store, "w", encoding="utf-8") as fh: json.dump(new, fh, indent=1, sort_keys=True)
+    return {u: v["date"] for u, v in new.items()}
+
+
 def extras():
     urls = (["/"] + [f'/{c["slug"]}/' for c in CITY.values()] + [district_path(k) for k in DISTRICTS] + [f'/spots/{s["id"]}/' for s in SPOTS]
             + ["/best/"] + [f'/best/{p["slug"]}/' for p in BEST_PAGES] + ["/guides/"] + [f'/guides/{g["slug"]}/' for g in GUIDES] + [f"/{k}/" for k in LEGAL]
             + (["/new-releases/"] + [f"/new-releases/{m}/" for m in release_months()] if RELEASES else [])
             + (["/events/"] + [f'/events/{v["id"]}/' for _s, v in events_visible()] if events_visible() else []))
+    dates = page_dates({u: (OUT / u.strip("/") / "index.html").read_text(encoding="utf-8") for u in urls}, ROOT / "data/lastmod.json")
     write("/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-          + "".join(f"  <url><loc>{e(SITE + u)}</loc><lastmod>{e(UPDATED)}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+          + "".join(f"  <url><loc>{e(SITE + u)}</loc><lastmod>{dates[u]}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     write("/ads.txt", "google.com, pub-5430601809748856, DIRECT, f08c47fec0942fa0\n")
     legal_pages()
     write("/robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
