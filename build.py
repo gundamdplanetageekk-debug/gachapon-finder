@@ -9,8 +9,9 @@ Run:  python3 build.py        (needs Node.js only to read config.js; falls back 
 """
 import json, html, os, sys, re, shutil, subprocess, urllib.parse
 from guides import GUIDES, SOURCES as GUIDE_SOURCES
+from city_plans import CITY_PLANS, DISTRICT_PICK, BEST_INTRO, GUIDES_INTRO
 from characters import CHARACTERS, MIN_ITEMS, items_for
-from best import PAGES as BEST_PAGES, select as best_select
+from best import PAGES as BEST_PAGES, select as best_select, latest_close
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -515,6 +516,9 @@ def district_page(k):
     <h2>Suggested order</h2>
     <ol>{"".join(f"<li>{e(x)}</li>" for x in d["plan"])}</ol>
   </article>
+  {plan_html(DISTRICT_PICK[k], "Which shop for what")}
+  {compare_table(items, d["name"])}
+  <h2 class="sec-title">Store by store</h2>
   <div class="list">{"".join(store_card(i, s, city) for i, s in enumerate(items))}</div>
   <article class="prose">
     {f'<p>{e(d["extra"])}</p>' if d.get("extra") else ""}
@@ -544,6 +548,18 @@ def city_events(key):
 
 
 # ---------------------------------------------------------------- area pages
+def plan_html(pairs, h2):
+    return f'<article class="prose"><h2>{e(h2)}</h2>' + "".join(f"<h3>{e(a)}</h3><p>{e(b)}</p>" for a, b in pairs) + "</article>" if pairs else ""
+
+
+def compare_table(items, name):
+    if len(items) < 2:
+        return ""
+    area = len({s["district"] for s in items}) > 1
+    rows = "".join(f'<tr><td><a href="/spots/{e(s["id"])}/">{e(s["name_en"])}</a></td>{"<td>" + e(s["district"]) + "</td>" if area else ""}<td>{format(s["machines"], ",") if s["machines"] else "Not published"}</td><td>{e(s["hours"] or "Not published")}</td></tr>' for s in items)
+    return f'<article class="prose"><h2>{e(name)} stores compared</h2><div style="overflow-x:auto"><table><thead><tr><th>Store</th>{"<th>Area</th>" if area else ""}<th>Machines (approx.)</th><th>Hours</th></tr></thead><tbody>{rows}</tbody></table></div></article>'
+
+
 def area_page(key):
     c = CITY[key]
     items = by_size([s for s in SPOTS if s["city"] == key])
@@ -567,11 +583,14 @@ def area_page(key):
 <main class="wrap" data-city="{e(key)}">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › {e(c["name"])}</nav>
   <div data-ad="header"></div>
-  <div class="cta-box">{cta_block(key)}</div>
   {('<h2 class="sec-title">Browse by neighborhood</h2>' + district_chips(key)) if key in ("Tokyo", "Osaka") else ""}
+  {plan_html(CITY_PLANS[key], "Which airport and when" if key == "Airport" else f'How to plan it in {c["name"]}')}
+  {compare_table(items, "Airport" if key == "Airport" else c["name"])}
+  <h2 class="sec-title">Store by store</h2>
   <div class="list">{rows}</div>
+  <div class="cta-box">{cta_block(key)}</div>
   {city_events(key)}
-  <h2 class="sec-title">Choose by what you need</h2>{best_links()}
+  <p>Looking across cities? See <a href="/best/">stores by need</a>: biggest, latest, closest to a station.</p>
   <p style="margin-top:20px"><a class="btn-reset" style="text-decoration:none" href="/?area={e(key)}">Search & filter all stores →</a></p>
   {guides_box(SPOT_GUIDES)}
   <div data-ad="footer"></div>
@@ -1071,13 +1090,28 @@ def best_pages():
     title = f"Best Gachapon Stores in Japan by Traveler Need | {NAME}"
     desc = "Pick a capsule toy store by what you need: the biggest, open late, near a train station, for anime fans or for a rainy day."
     ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Best gachapon stores by need", "url": SITE + "/best/", "description": desc}]
+    city_rows = ""
+    for k, c in CITY.items():
+        if k == "Airport":
+            continue
+        its = by_size([x for x in SPOTS if x["city"] == k])
+        big = its[0]
+        late = max(its, key=lambda x: latest_close(x["hours"]) or 0)
+        lt = latest_close(late["hours"])
+        link = lambda x: f'<a href="/spots/{e(x["id"])}/">{e(x["name_en"])}</a>'
+        city_rows += (f'<tr><td><a href="/{c["slug"]}/">{e(c["name"])}</a></td><td>{len(its)}</td><td>{link(big)}, about {big["machines"]:,}</td>'
+                      f'<td>{link(late)}, until {lt // 60}:{lt % 60:02d}{"" if all(latest_close(x["hours"]) for x in its) else "*"}</td></tr>')
     write("/best/index.html", f"""{head(title, desc, "/best/", ld)}
 {hero("🏆 Pick your gachapon store", "The biggest, the latest-opening, the closest to your train, and more.")}
 <main class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Best of</nav>
   <div data-ad="header"></div>
+  {plan_html(BEST_INTRO, "How to choose")}
+  <h2 class="sec-title">Lists by need</h2>
   {best_links()}
-  <article class="prose"><h2>Browse by city</h2></article>
+  <article class="prose"><h2>The biggest and the latest in each city</h2>
+  <p>Counts are the published figures and are approximate. Hours can change, most often around New Year. An asterisk means at least one store in that city does not publish its hours, so another may close later.</p>
+  <div style="overflow-x:auto"><table><thead><tr><th>City</th><th>Stores listed</th><th>Biggest</th><th>Open latest</th></tr></thead><tbody>{city_rows}</tbody></table></div></article>
   <div class="area-links">{''.join(f'<a class="chip" href="/{c["slug"]}/">{c["emoji"]} {e(c["name"])}</a>' for c in CITY.values())}</div>
   <div data-ad="footer"></div>
 </main>
@@ -1168,6 +1202,8 @@ def guides_hub():
 <main class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Guides</nav>
   <div data-ad="header"></div>
+  {plan_html(GUIDES_INTRO, "Where to start")}
+  <h2 class="sec-title">All guides</h2>
   {guide_links([g["slug"] for g in GUIDES])}
   <section class="prose"><h2>Ready to spin?</h2><p>Find the biggest capsule toy stores near you:</p></section>
   <div class="area-links">{''.join(f'<a class="chip" href="/{c["slug"]}/">{c["emoji"]} {e(c["name"])}</a>' for c in CITY.values())}</div>
@@ -1216,8 +1252,11 @@ AD_POLICY = """<h2>Advertising (Google AdSense)</h2>
 LEGAL = {
  "about": ("About", "About Gachapon Finder: an independent English guide to gachapon (capsule toy) stores in Japan.", """
 <p>Gachapon Finder is an independent, free English-language guide to gachapon (capsule toy) stores in Japan: where the biggest machine halls are, how to find them, and how to enjoy them as a visitor. It is part of the Japan Travel Lab network, which also includes <a href="https://stays.japantravellabs.com/">Tattoo-Friendly Stays &amp; Saunas Japan</a>, <a href="https://onsen.japantravellabs.com/">Inked Onsen Japan</a> and <a href="https://hakubacompass.com/">Hakuba Snow Compass</a>.</p>
+<h2>What we list, and what we leave out</h2>
+<p>We look for stores with a few hundred machines or more that a visitor can reach without a car. Smaller corners are included only at airports and major stations, where they are useful before a trip home. Two or three machines outside a supermarket do not make the list, and neither does a store we cannot confirm is still open. When a store closes, we remove it from the lists.</p>
 <h2>How we research</h2>
-<p>Store information comes from public sources such as official store pages and visitor reports. Machine counts are approximate and change often, so please check hours and details with each store before you go. We are not affiliated with any store or manufacturer listed.</p>
+<p>We start with the store's or the chain's own page for the address, hours and size. When the operator publishes no figure, we use a dated news report or local source and say so next to the number. Each store page names its sources and the date we last checked them.</p>
+<p>Machine counts need care. Some companies count machines, others count product lines, and many figures date from opening day. We keep the original wording instead of turning everything into one number. We use automated tools to collect new-release announcements and to help translate them. We are not affiliated with any store or manufacturer listed.</p>
 <h2>How the site is funded</h2>
 <p>Some links are affiliate links (for example to Klook, Agoda or Amazon); if you book or buy through them we may earn a commission at no extra cost to you. We may also show ads through Google AdSense.</p>
 <p>Spotted a mistake or a closed store? <a href="/contact/">Let us know</a>.</p>"""),
