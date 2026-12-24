@@ -243,6 +243,14 @@ def og_image(path):
     return f'{SITE}/assets/og/{key if key and (OUT / "assets/og" / (key + ".jpg")).exists() else "default"}.jpg'
 
 
+ADSENSE_TAG = re.compile(r'<script async src="https://pagead2\.googlesyndication\.com[^>]*></script>\n?')
+
+
+def head_common(noindex):
+    """Pages kept out of search repeat other pages, so they carry no AdSense code (owner approved 2026-12-24)."""
+    return ADSENSE_TAG.sub("", HEAD_COMMON) if noindex else HEAD_COMMON
+
+
 def store_indexed(s):
     """Only store pages with real hand-written detail (two or more "sections" in spots.json) go to search engines.
     The rest repeat what the city page already says; they stay reachable from the site with noindex."""
@@ -256,7 +264,7 @@ def head(title, desc, path, jsonld=(), noindex=False):
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
-{HEAD_COMMON}
+{head_common(noindex)}
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{e(url)}"><link rel="alternate" type="application/rss+xml" title="{e(NAME)}" href="{SITE}/pins.xml">{'<meta name="robots" content="noindex, follow">' if noindex else ''}
@@ -1281,7 +1289,7 @@ def extras():
     write("/ads.txt", "google.com, pub-5430601809748856, DIRECT, f08c47fec0942fa0\n")
     legal_pages()
     write("/robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
-    write("/404.html", f"""{head("Page not found | " + NAME, "Page not found.", "/404.html")}
+    write("/404.html", f"""{head("Page not found | " + NAME, "Page not found.", "/404.html", noindex=True)}
 {hero("Oops — this capsule was empty.", '<a href="/" style="color:#fff">Back to all gachapon stores →</a>')}
 {footer()}
 </body></html>""")
