@@ -1,6 +1,6 @@
 {
- "source_updated_at": "2026-12-28T06:49:58+09:00",
- "count": 507,
+ "source_updated_at": "2026-12-29T12:53:10+09:00",
+ "count": 518,
  "items": [
   {
    "id": "kenele-yokoo-tadanori-mymark",
@@ -2470,6 +2470,29 @@
    "translated": true
   },
   {
+   "id": "kitan-chibimaruko-yunomi2",
+   "name": "ちびまる子ちゃん ミニゆのみ２",
+   "name_ja": "ちびまる子ちゃん ミニゆのみ２",
+   "maker": "Kitan Club",
+   "maker_ja": "キタンクラブ",
+   "genre": "Anime & Characters",
+   "release": "2027-01",
+   "release_label": "January 2027",
+   "price": 500,
+   "kinds": 6,
+   "lineup": [
+    "まる子＆たまちゃん",
+    "大野君＆杉山君",
+    "はまじ＆ブー太郎",
+    "まる子Ａ",
+    "まる子Ｂ",
+    "まる子Ｃ"
+   ],
+   "description": "A new capsule toy from Kitan Club with 6 designs to collect, out January 2027. ¥500 per spin.",
+   "source_url": "https://kitan.jp/products/chibimaruko_yunomi2/",
+   "translated": false
+  },
+  {
    "id": "kenele-beco81-kogao-nyanzu",
    "name": "beco+81 Small-Face Clinic Figure Charms: Cat Ver.",
    "name_ja": "beco+81 小顔矯正 フィギュアチャーム にゃんずVer.",
@@ -4599,6 +4622,145 @@
    "translated": true
   },
   {
+   "id": "tarts-katazun-mha-villain",
+   "name": "肩ズンFig. 僕のヒーローアカデミア 敵＜ヴィラン＞",
+   "name_ja": "肩ズンFig. 僕のヒーローアカデミア 敵＜ヴィラン＞",
+   "maker": "Takara Tomy A.R.T.S",
+   "maker_ja": "タカラトミーアーツ",
+   "genre": "Anime & Characters",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 400,
+   "kinds": 4,
+   "lineup": [
+    "死柄木 弔",
+    "オール・フォー・ワン",
+    "荼毘",
+    "トガヒミコ"
+   ],
+   "description": "A new capsule toy from Takara Tomy A.R.T.S with 4 designs to collect, out December 2026. ¥400 per spin.",
+   "source_url": "https://www.takaratomy-arts.co.jp/items/item.html?n=Y907333",
+   "translated": false
+  },
+  {
+   "id": "tarts-kaibutsuen-mejirushi",
+   "name": "怪物園 めじるしガチャマスコット",
+   "name_ja": "怪物園 めじるしガチャマスコット",
+   "maker": "Takara Tomy A.R.T.S",
+   "maker_ja": "タカラトミーアーツ",
+   "genre": "Art & Creators",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 400,
+   "kinds": 5,
+   "lineup": [
+    "怪物A",
+    "怪物B",
+    "怪物C",
+    "怪物D",
+    "怪物E&F"
+   ],
+   "description": "A new capsule toy from Takara Tomy A.R.T.S with 5 designs to collect, out December 2026. ¥400 per spin.",
+   "source_url": "https://www.takaratomy-arts.co.jp/items/item.html?n=Y904752",
+   "translated": false
+  },
+  {
+   "id": "tarts-potatohead-mejirushi",
+   "name": "ミスター＆ミセス・ポテトヘッド ぷっくりドロップ めじるしガチャマスコット",
+   "name_ja": "ミスター＆ミセス・ポテトヘッド ぷっくりドロップ めじるしガチャマスコット",
+   "maker": "Takara Tomy A.R.T.S",
+   "maker_ja": "タカラトミーアーツ",
+   "genre": "Anime & Characters",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 300,
+   "kinds": 6,
+   "lineup": [],
+   "description": "A new capsule toy from Takara Tomy A.R.T.S with 6 designs to collect, out December 2026. ¥300 per spin.",
+   "source_url": "https://www.takaratomy-arts.co.jp/items/item.html?n=Y912467",
+   "translated": false
+  },
+  {
+   "id": "tarts-nyanchuu-mejirushi2",
+   "name": "ニャンちゅう めじるしガチャマスコット2",
+   "name_ja": "ニャンちゅう めじるしガチャマスコット2",
+   "maker": "Takara Tomy A.R.T.S",
+   "maker_ja": "タカラトミーアーツ",
+   "genre": "Anime & Characters",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 300,
+   "kinds": 5,
+   "lineup": [],
+   "description": "A new capsule toy from Takara Tomy A.R.T.S with 5 designs to collect, out December 2026. ¥300 per spin.",
+   "source_url": "https://www.takaratomy-arts.co.jp/items/item.html?n=Y906909",
+   "translated": false
+  },
+  {
+   "id": "tarts-coleman-lantern",
+   "name": "コールマン ランタンコレクション",
+   "name_ja": "コールマン ランタンコレクション",
+   "maker": "Takara Tomy A.R.T.S",
+   "maker_ja": "タカラトミーアーツ",
+   "genre": "Brand Collabs",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 500,
+   "kinds": 5,
+   "lineup": [
+    "Model 200A（前期）",
+    "Model 200A（後期）",
+    "Model 286A（現行モデル）",
+    "クリスマスリミテッド2025（サンタクロース）",
+    "クリスマスリミテッド2025（トナカイ）"
+   ],
+   "description": "A new capsule toy from Takara Tomy A.R.T.S with 5 designs to collect, out December 2026. ¥500 per spin.",
+   "source_url": "https://www.takaratomy-arts.co.jp/items/item.html?n=Y909290",
+   "translated": false
+  },
+  {
+   "id": "tarts-kurohige-minna",
+   "name": "ガチャ 黒ひげ危機一発 みんなで勝負!!",
+   "name_ja": "ガチャ 黒ひげ危機一発 みんなで勝負!!",
+   "maker": "Takara Tomy A.R.T.S",
+   "maker_ja": "タカラトミーアーツ",
+   "genre": "Brand Collabs",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 300,
+   "kinds": 4,
+   "lineup": [
+    "黒ひげ危機一発 6代目（2011年）",
+    "黒ひげ危機一発ゲーム（初代/1975年）",
+    "黒ひげ危機一発2000 金の剣（2000年）",
+    "黒ひげ危機一発2000 銀の剣（2000年）"
+   ],
+   "description": "A new capsule toy from Takara Tomy A.R.T.S with 4 designs to collect, out December 2026. ¥300 per spin.",
+   "source_url": "https://www.takaratomy-arts.co.jp/items/item.html?n=Y913686",
+   "translated": false
+  },
+  {
+   "id": "tarts-mugyutto-kusuriya",
+   "name": "むぎゅっと! 薬屋のひとりごと",
+   "name_ja": "むぎゅっと! 薬屋のひとりごと",
+   "maker": "Takara Tomy A.R.T.S",
+   "maker_ja": "タカラトミーアーツ",
+   "genre": "Anime & Characters",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 500,
+   "kinds": 4,
+   "lineup": [
+    "猫猫1",
+    "猫猫2",
+    "壬氏1",
+    "壬氏2"
+   ],
+   "description": "A new capsule toy from Takara Tomy A.R.T.S with 4 designs to collect, out December 2026. ¥500 per spin.",
+   "source_url": "https://www.takaratomy-arts.co.jp/items/item.html?n=Y093142",
+   "translated": false
+  },
+  {
    "id": "kenele-umao-ghost-bear",
    "name": "umao MY GHOST BEAR Charm Collection",
    "name_ja": "umao MY GHOST BEAR チャームコレクション",
@@ -6433,6 +6595,27 @@
    "translated": true
   },
   {
+   "id": "tarts-moomin-lamp-4",
+   "name": "MOOMIN ミニチュアランプ Part4",
+   "name_ja": "MOOMIN ミニチュアランプ Part4",
+   "maker": "Takara Tomy A.R.T.S",
+   "maker_ja": "タカラトミーアーツ",
+   "genre": "Anime & Characters",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 500,
+   "kinds": 4,
+   "lineup": [
+    "ムーミン",
+    "リトルミイ",
+    "モラン",
+    "水あび小屋"
+   ],
+   "description": "A new capsule toy from Takara Tomy A.R.T.S with 4 designs to collect, out December 2026. ¥500 per spin.",
+   "source_url": "https://www.takaratomy-arts.co.jp/items/item.html?n=Y906657",
+   "translated": false
+  },
+  {
    "id": "tarts-momorei-face-kinchaku",
    "name": "MOMOREI Face Drawstring Bags",
    "name_ja": "MOMOREI フェイスきんちゃく",
@@ -6630,6 +6813,50 @@
    "description": "A new capsule toy from Bandai with 6 designs to collect, out December 2026. ¥300 per spin.",
    "source_url": "https://gashapon.jp/schedule/",
    "translated": true
+  },
+  {
+   "id": "tarts-lesserafim-mymelody",
+   "name": "LE SSERAFIM × MY MELODY フィギュアマスコット",
+   "name_ja": "LE SSERAFIM × MY MELODY フィギュアマスコット",
+   "maker": "Takara Tomy A.R.T.S",
+   "maker_ja": "タカラトミーアーツ",
+   "genre": "Brand Collabs",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 500,
+   "kinds": 5,
+   "lineup": [
+    "KIM CHAEWON",
+    "SAKURA",
+    "HUH YUNJIN",
+    "KAZUHA",
+    "HONG EUNCHAE"
+   ],
+   "description": "A new capsule toy from Takara Tomy A.R.T.S with 5 designs to collect, out December 2026. ¥500 per spin.",
+   "source_url": "https://www.takaratomy-arts.co.jp/items/item.html?n=Y908507",
+   "translated": false
+  },
+  {
+   "id": "tarts-lesserafim-kuromi",
+   "name": "LE SSERAFIM × KUROMI フィギュアマスコット",
+   "name_ja": "LE SSERAFIM × KUROMI フィギュアマスコット",
+   "maker": "Takara Tomy A.R.T.S",
+   "maker_ja": "タカラトミーアーツ",
+   "genre": "Brand Collabs",
+   "release": "2026-12",
+   "release_label": "December 2026",
+   "price": 500,
+   "kinds": 5,
+   "lineup": [
+    "KIM CHAEWON",
+    "SAKURA",
+    "HUH YUNJIN",
+    "KAZUHA",
+    "HONG EUNCHAE"
+   ],
+   "description": "A new capsule toy from Takara Tomy A.R.T.S with 5 designs to collect, out December 2026. ¥500 per spin.",
+   "source_url": "https://www.takaratomy-arts.co.jp/items/item.html?n=Y908514",
+   "translated": false
   },
   {
    "id": "toysspirits-ef1e6e4a",
